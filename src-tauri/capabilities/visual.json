@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "visual",
+  "description": "Listen for visual state on the three auxiliary surfaces",
+  "windows": ["presentation", "lyrics-overlay", "lighting-overlay"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+}

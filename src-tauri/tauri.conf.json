@@ -1,0 +1,50 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Lyricz",
+  "version": "0.1.0",
+  "identifier": "app.lyricz.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Lyricz",
+        "width": 1120,
+        "height": 760,
+        "minWidth": 360,
+        "minHeight": 320,
+        "decorations": false,
+        "center": true,
+        "shadow": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' blob: http://lyriczmedia.localhost; media-src 'self' http://lyriczmedia.localhost",
+      "devCsp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' ipc: http://ipc.localhost ws://127.0.0.1:1420; img-src 'self' blob: http://lyriczmedia.localhost; media-src 'self' http://lyriczmedia.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "Lyricz",
+    "shortDescription": "Lyrics, artwork and ambient lighting for Windows",
+    "resources": [
+      "licenses/Unicode-3.0.txt",
+      "licenses/THIRD_PARTY_NOTICES.txt"
+    ],
+    "icon": ["icons/lyricz.ico"],
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper", "silent": false },
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/lyricz.ico",
+        "uninstallerIcon": "icons/lyricz.ico"
+      }
+    }
+  }
+}

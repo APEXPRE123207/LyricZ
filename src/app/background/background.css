@@ -1,0 +1,115 @@
+.bg-buffer,
+.bg-layer,
+.bg-art,
+.bg-layer > img,
+.bg-layer > video,
+.field-canvas,
+.bg-grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.bg-layer {
+  background: #060608;
+}
+.bg-art canvas {
+  object-position: var(--art-pos);
+}
+.bg-grain {
+  background-image: var(--grain);
+  opacity: 0.055;
+  mix-blend-mode: soft-light;
+}
+.bg-error {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  pointer-events: none;
+  color: white;
+  background: #111b;
+  padding: 0.55rem 0.9rem;
+  border-radius: 0.6rem;
+}
+.presentation .live-lyrics {
+  max-width: calc(100vw - 2 * var(--safe));
+  translate: 0 var(--offset);
+  text-shadow: 0 2px 14px #0009;
+}
+.mini-album {
+  position: absolute;
+  left: var(--safe);
+  bottom: 6vh;
+  width: clamp(3rem, 7vw, 7rem);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 14%;
+  box-shadow: 0 4px 32px #0007;
+}
+.mini-album img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.scene-progress {
+  position: absolute;
+  bottom: 1rem;
+  left: var(--safe);
+  width: calc(100% - 2 * var(--safe));
+  height: 3px;
+  accent-color: white;
+  opacity: 0.8;
+}
+.presentation[data-awake="false"]
+  :is(.presentation-header:not(:focus-within), .presentation-key) {
+  opacity: 0;
+  pointer-events: none;
+}
+.presentation-header,
+.presentation-key {
+  transition: opacity 0.35s;
+}
+@keyframes scene-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes scene-out {
+  0%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes scene-black {
+  0% {
+    opacity: 0;
+    filter: brightness(0);
+  }
+  45% {
+    opacity: 1;
+    filter: brightness(0);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+@keyframes scene-soft {
+  from {
+    opacity: 0;
+    filter: blur(18px);
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "lyrics-editor",
+  "description": "Native drag gesture for lyrics and Minimal Player",
+  "windows": ["lyrics-overlay", "presentation"],
+  "permissions": ["core:window:allow-start-dragging"]
+}

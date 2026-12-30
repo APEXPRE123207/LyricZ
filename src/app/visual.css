@@ -1,0 +1,383 @@
+@layer layout {
+  .titlebar .emergency-hide {
+    align-self: center;
+    border: 1px solid var(--border);
+    background: var(--raised);
+    border-radius: 6px;
+    margin-inline: 0.4rem;
+    padding: 0.27rem 0.5rem;
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+  .visual-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .visual-geometry {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+  .visual-geometry input[type="number"] {
+    background: var(--raised);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.3rem 0.45rem;
+    width: 100%;
+  }
+  .primary-action {
+    box-shadow: inset 0 -2px var(--accent);
+  }
+}
+
+:root[data-surface] {
+  color-scheme: dark;
+  background: transparent;
+  color: #f5f4f2;
+}
+:root[data-surface] body,
+:root[data-surface] #root {
+  background: transparent;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.presentation {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100dvh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(0.6rem, 2.5vh, 1.5rem);
+  padding: 3.2rem 1rem 5.5rem;
+  overflow: auto;
+  background: #060608;
+  text-align: center;
+}
+.presentation-header {
+  position: absolute;
+  z-index: 3;
+  inset: 0.85rem 1.15rem auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: #eeecea;
+  text-shadow: 0 1px 8px #000;
+}
+.presentation-exit,
+.lyrics-edit-actions button {
+  background: #141416;
+  color: #f5f4f2;
+  border: 1px solid #5e5e64;
+  border-radius: 8px;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.75rem;
+}
+.presentation-exit:hover,
+.lyrics-edit-actions button:hover {
+  background: #2b2b30;
+}
+.visual-backdrop,
+.visual-dimmer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.visual-backdrop {
+  opacity: var(--cover-opacity);
+  overflow: hidden;
+  filter: blur(var(--cover-blur)) saturate(var(--cover-saturation));
+}
+.visual-dimmer {
+  background: rgb(0 0 0 / var(--cover-dim));
+}
+.art-frame {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  animation: visual-fade 460ms ease both;
+}
+.art-fit {
+  object-fit: contain;
+}
+.art-fill {
+  object-fit: cover;
+}
+@keyframes visual-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.minimal-cover {
+  position: relative;
+  width: min(65vw, 45vh, 26rem);
+  aspect-ratio: 1;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #161519;
+  box-shadow: 0 0 42px color-mix(in srgb, var(--art-glow) 34%, transparent);
+}
+.visual-cover-fallback {
+  width: 100%;
+  height: 100%;
+}
+.visual-clock {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  text-shadow:
+    0 1px 10px #000,
+    0 2px 24px #000;
+}
+.visual-clock time {
+  font-size: clamp(1.5rem, 7vh, 4.25rem);
+  line-height: 1;
+  font-weight: 570;
+  font-variant-numeric: tabular-nums;
+}
+.visual-clock span {
+  font-size: clamp(0.75rem, 2vh, 1rem);
+  color: #f1efee;
+}
+.diagnostic-lines {
+  display: grid;
+  gap: 0.48rem;
+  color: white;
+  font-weight: 675;
+  letter-spacing: -0.035em;
+  text-shadow:
+    0 2px 9px #000,
+    0 1px 2px #000;
+  overflow-wrap: anywhere;
+}
+.presentation .diagnostic-lines {
+  font-size: clamp(1.4rem, min(6vw, 7vh), 4.5rem);
+}
+.diagnostic-lines p {
+  margin: 0;
+}
+.diagnostic-lines p + p {
+  font-weight: 510;
+  color: #e0dfdf;
+}
+.presentation-track {
+  display: grid;
+  gap: 0.2rem;
+  max-width: 90%;
+  text-shadow:
+    0 1px 4px #000,
+    0 1px 14px #000;
+  overflow-wrap: anywhere;
+}
+.presentation-track strong {
+  font-size: clamp(1rem, 3vh, 1.6rem);
+}
+.presentation-track span {
+  color: #e0dfdf;
+  font-size: 0.85rem;
+}
+.mode-artwork .presentation-track,
+.mode-lyrics .presentation-track {
+  position: absolute;
+  inset: auto 1rem 4.7rem;
+  margin: auto;
+}
+.mode-artwork .visual-clock,
+.mode-lyrics .visual-clock {
+  position: absolute;
+  inset: 12% 1rem auto;
+}
+.presentation-dock {
+  position: absolute;
+  inset: auto 0 1.2rem;
+  width: fit-content;
+  margin-inline: auto;
+  border-radius: 30px;
+  background: #131316e8;
+  border: 1px solid #55545b;
+  padding: 0.26rem 0.55rem;
+  transition: opacity 200ms ease;
+}
+.presentation-dock[data-visible="false"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.presentation-dock .play-controls {
+  margin: 0;
+  gap: 0.25rem;
+}
+.presentation-dock .play-controls button {
+  border: 0;
+  border-radius: 100%;
+  width: 2rem;
+  height: 2rem;
+  background: transparent;
+  color: #fff;
+}
+.presentation-dock .play-controls button:disabled {
+  opacity: 0.45;
+}
+.presentation-dock .play-controls button:hover:not(:disabled) {
+  background: #34343c;
+}
+.presentation-key {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.85rem;
+  font-size: 0.67rem;
+  color: #d5d3d3;
+  text-shadow: 0 1px 8px #000;
+}
+.art-unavailable {
+  font-size: 0.9rem;
+  color: #c1bfc3;
+}
+.visual-error {
+  padding: 1rem;
+  background: #211c25;
+  color: #fff;
+}
+
+.floating-lyrics {
+  display: grid;
+  align-items: center;
+  text-align: center;
+  height: 100dvh;
+  min-height: 0;
+  padding: 0.4rem 0.7rem;
+  overflow: hidden;
+}
+.floating-lyrics .diagnostic-lines {
+  font-size: clamp(0.9rem, min(6vw, 16vh), 2.6rem);
+  line-height: 1.08;
+  gap: 0.2rem;
+}
+.floating-lyrics.editing {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: #111117f2;
+  border: 2px solid #9d8dff;
+  border-radius: 7px;
+  align-items: stretch;
+}
+.lyrics-edit-bar {
+  app-region: drag;
+  padding: 0.45rem 0;
+  font-size: 0.72rem;
+  color: #e7e2ff;
+  user-select: none;
+}
+.floating-text {
+  align-self: center;
+}
+.lyrics-edit-actions {
+  display: flex;
+  gap: 0.4rem;
+  justify-content: center;
+}
+.editing .diagnostic-lines {
+  font-size: clamp(0.7rem, min(4vw, 11vh), 2rem);
+}
+
+.light-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.light-field canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+[data-surface="lighting-overlay"] .light-field {
+  position: fixed;
+}
+
+[data-reduced="true"] .art-frame {
+  animation: none;
+}
+
+[data-reduced="true"] .presentation-dock {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .art-frame {
+    animation: none;
+  }
+
+  .presentation-dock {
+    transition: none;
+  }
+}
+@media (max-height: 420px) {
+  .presentation {
+    padding-block: 2.5rem 4rem;
+  }
+  .presentation-clock {
+    inset-block-start: 8%;
+  }
+  .minimal-cover {
+    width: min(47vw, 35vh);
+  }
+}
+.standalone-cover {
+  position: relative;
+  width: min(78vw, 65vh);
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.light-left,
+.light-sections {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  align-content: start;
+}
+.light-preview {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.5rem;
+  aspect-ratio: 16/9;
+  background: #07080d;
+  color: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.light-preview small {
+  color: #bfbfcb;
+}
+.light-sections summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.light-sections details[open] summary {
+  margin-bottom: 1rem;
+}
+.light-sections .controls {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 960px) {
+  .light-left {
+    position: sticky;
+    top: 1rem;
+    align-self: start;
+  }
+}

@@ -1,0 +1,40 @@
+.audio-monitor {
+  min-width: 0;
+  align-self: start;
+  overflow-wrap: anywhere;
+}
+.audio-monitor canvas {
+  display: block;
+  width: 100%;
+  background: #101411;
+  border-radius: 8px;
+  padding: 8px;
+}
+.audio-row,
+.audio-level {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+}
+.audio-level {
+  display: grid;
+  grid-template-columns: 5rem 1fr 4rem;
+}
+.audio-level meter {
+  width: 100%;
+  min-width: 0;
+}
+.audio-level output {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.audio-pulse {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: middle;
+}

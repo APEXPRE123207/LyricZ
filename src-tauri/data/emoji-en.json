@@ -1,0 +1,2300 @@
+{
+  "cldrVersion": "48.2",
+  "emojiVersion": "17.0",
+  "sourceSha256": {
+    "annotations": "8511aadd046fdba2f0ffe590266ced8bbf48175ad139b2675d85d7141057b235",
+    "sequences": "1d8a944f88d7952f7ef7c5167fef3c67995bcae24543949710231b03a201acda"
+  },
+  "entries": [
+    {
+      "emoji": "❤️",
+      "name": "red heart",
+      "category": "Smileys & Emotion",
+      "keywords": [
+        {
+          "term": "heart",
+          "cldr": true
+        },
+        {
+          "term": "love",
+          "cldr": true
+        },
+        {
+          "term": "red heart",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "💕",
+      "name": "two hearts",
+      "category": "Smileys & Emotion",
+      "keywords": [
+        {
+          "term": "love",
+          "cldr": true
+        },
+        {
+          "term": "affection",
+          "cldr": false
+        },
+        {
+          "term": "two hearts",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "💔",
+      "name": "broken heart",
+      "category": "Smileys & Emotion",
+      "keywords": [
+        {
+          "term": "broken heart",
+          "cldr": true
+        },
+        {
+          "term": "heartbreak",
+          "cldr": false
+        },
+        {
+          "term": "brokenhearted",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "❤️‍🔥",
+      "name": "heart on fire",
+      "category": "Smileys & Emotion",
+      "keywords": [
+        {
+          "term": "heart on fire",
+          "cldr": true
+        },
+        {
+          "term": "burning love",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "💖",
+      "name": "sparkling heart",
+      "category": "Smileys & Emotion",
+      "keywords": [
+        {
+          "term": "sparkling heart",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "💞",
+      "name": "revolving hearts",
+      "category": "Smileys & Emotion",
+      "keywords": [
+        {
+          "term": "revolving hearts",
+          "cldr": true
+        },
+        {
+          "term": "fall in love",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "🤍",
+      "name": "white heart",
+      "category": "Smileys & Emotion",
+      "keywords": [
+        {
+          "term": "white heart",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "😊",
+      "name": "smiling face with smiling eyes",
+      "category": "Smileys & Emotion",
+      "keywords": [
+        {
+          "term": "smile",
+          "cldr": true
+        },
+        {
+          "term": "smiling",
+          "cldr": true
+        },
+        {
+          "term": "joy",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "😂",
+      "name": "face with tears of joy",
+      "category": "Smileys & Emotion",
+      "keywords": [
+        {
+          "term": "tears of joy",
+          "cldr": false
+        },
+        {
+          "term": "laughing",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "😢",
+      "name": "crying face",
+      "category": "Smileys & Emotion",
+      "keywords": [
+        {
+          "term": "tear",
+          "cldr": true
+        },
+        {
+          "term": "crying",
+          "cldr": true
+        },
+        {
+          "term": "sad",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "😭",
+      "name": "loudly crying face",
+      "category": "Smileys & Emotion",
+      "keywords": [
+        {
+          "term": "sobbing",
+          "cldr": false
+        },
+        {
+          "term": "weeping",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "🥹",
+      "name": "face holding back tears",
+      "category": "Smileys & Emotion",
+      "keywords": [
+        {
+          "term": "holding back tears",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "😴",
+      "name": "sleeping face",
+      "category": "Smileys & Emotion",
+      "keywords": [
+        {
+          "term": "sleep",
+          "cldr": true
+        },
+        {
+          "term": "sleeping",
+          "cldr": true
+        },
+        {
+          "term": "asleep",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "😌",
+      "name": "relieved face",
+      "category": "Smileys & Emotion",
+      "keywords": [
+        {
+          "term": "relief",
+          "cldr": true
+        },
+        {
+          "term": "relieved",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🫂",
+      "name": "people hugging",
+      "category": "People & Body",
+      "keywords": [
+        {
+          "term": "hug",
+          "cldr": true
+        },
+        {
+          "term": "embrace",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "💋",
+      "name": "kiss mark",
+      "category": "Smileys & Emotion",
+      "keywords": [
+        {
+          "term": "kiss",
+          "cldr": true
+        },
+        {
+          "term": "kiss mark",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🫶",
+      "name": "heart hands",
+      "category": "People & Body",
+      "keywords": [
+        {
+          "term": "heart hands",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🌧️",
+      "name": "cloud with rain",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "rain",
+          "cldr": true
+        },
+        {
+          "term": "rainy",
+          "cldr": false
+        },
+        {
+          "term": "rainfall",
+          "cldr": false
+        },
+        {
+          "term": "cloud with rain",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "☔",
+      "name": "umbrella with rain drops",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "rain",
+          "cldr": true
+        },
+        {
+          "term": "umbrella",
+          "cldr": true
+        },
+        {
+          "term": "raindrop",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "⛈️",
+      "name": "cloud with lightning and rain",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "thunderstorm",
+          "cldr": true
+        },
+        {
+          "term": "thunder",
+          "cldr": true
+        },
+        {
+          "term": "storm",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "⚡",
+      "name": "high voltage",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "lightning",
+          "cldr": true
+        },
+        {
+          "term": "lightning bolt",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "☀️",
+      "name": "sun",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "sun",
+          "cldr": true
+        },
+        {
+          "term": "sunshine",
+          "cldr": false
+        },
+        {
+          "term": "sunlight",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "🌤️",
+      "name": "sun behind small cloud",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "sun behind cloud",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "🌈",
+      "name": "rainbow",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "rainbow",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "❄️",
+      "name": "snowflake",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "snow",
+          "cldr": true
+        },
+        {
+          "term": "snowflake",
+          "cldr": true
+        },
+        {
+          "term": "snowfall",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "⛄",
+      "name": "snowman without snow",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "snowman",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🌬️",
+      "name": "wind face",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "wind",
+          "cldr": true
+        },
+        {
+          "term": "wind face",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🌀",
+      "name": "cyclone",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "cyclone",
+          "cldr": true
+        },
+        {
+          "term": "whirlwind",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "🌪️",
+      "name": "tornado",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "tornado",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🌫️",
+      "name": "fog",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "fog",
+          "cldr": true
+        },
+        {
+          "term": "foggy",
+          "cldr": false
+        },
+        {
+          "term": "mist",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "☁️",
+      "name": "cloud",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "cloud",
+          "cldr": true
+        },
+        {
+          "term": "cloudy",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "💧",
+      "name": "droplet",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "droplet",
+          "cldr": true
+        },
+        {
+          "term": "water drop",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "🌊",
+      "name": "water wave",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "wave",
+          "cldr": true
+        },
+        {
+          "term": "ocean",
+          "cldr": true
+        },
+        {
+          "term": "sea",
+          "cldr": false
+        },
+        {
+          "term": "ocean wave",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "🏝️",
+      "name": "desert island",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "desert island",
+          "cldr": true
+        },
+        {
+          "term": "island",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🏖️",
+      "name": "beach with umbrella",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "beach",
+          "cldr": true
+        },
+        {
+          "term": "shore",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "🏔️",
+      "name": "snow-capped mountain",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "snow capped mountain",
+          "cldr": true
+        },
+        {
+          "term": "mountain",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🌋",
+      "name": "volcano",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "volcano",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🏜️",
+      "name": "desert",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "desert",
+          "cldr": true
+        },
+        {
+          "term": "sand dunes",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "🗻",
+      "name": "mount fuji",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "mount fuji",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🌙",
+      "name": "crescent moon",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "moon",
+          "cldr": true
+        },
+        {
+          "term": "crescent moon",
+          "cldr": true
+        },
+        {
+          "term": "moonlight",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "🌕",
+      "name": "full moon",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "full moon",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🌑",
+      "name": "new moon",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "new moon",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🌒",
+      "name": "waxing crescent moon",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "waxing crescent moon",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "⭐",
+      "name": "star",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "star",
+          "cldr": true
+        },
+        {
+          "term": "starlight",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "🌟",
+      "name": "glowing star",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "star",
+          "cldr": true
+        },
+        {
+          "term": "shining star",
+          "cldr": false
+        },
+        {
+          "term": "glowing star",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🌠",
+      "name": "shooting star",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "shooting star",
+          "cldr": true
+        },
+        {
+          "term": "falling star",
+          "cldr": false
+        },
+        {
+          "term": "meteor",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "✨",
+      "name": "sparkles",
+      "category": "Activities",
+      "keywords": [
+        {
+          "term": "sparkle",
+          "cldr": true
+        },
+        {
+          "term": "sparkles",
+          "cldr": true
+        },
+        {
+          "term": "stardust",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "🌌",
+      "name": "milky way",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "milky way",
+          "cldr": true
+        },
+        {
+          "term": "galaxy",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "🪐",
+      "name": "ringed planet",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "ringed planet",
+          "cldr": true
+        },
+        {
+          "term": "saturn",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🌍",
+      "name": "globe showing Europe-Africa",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "planet earth",
+          "cldr": false
+        },
+        {
+          "term": "world",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🌅",
+      "name": "sunrise",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "sunrise",
+          "cldr": true
+        },
+        {
+          "term": "dawn",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "🌇",
+      "name": "sunset",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "sunset",
+          "cldr": true
+        },
+        {
+          "term": "dusk",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🌃",
+      "name": "night with stars",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "night sky",
+          "cldr": false
+        },
+        {
+          "term": "nighttime",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "🔥",
+      "name": "fire",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "flame",
+          "cldr": true
+        },
+        {
+          "term": "fire",
+          "cldr": true
+        },
+        {
+          "term": "burning",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "🕯️",
+      "name": "candle",
+      "category": "Objects",
+      "keywords": [
+        {
+          "term": "candle",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "💡",
+      "name": "light bulb",
+      "category": "Objects",
+      "keywords": [
+        {
+          "term": "light bulb",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🏮",
+      "name": "red paper lantern",
+      "category": "Objects",
+      "keywords": [
+        {
+          "term": "lantern",
+          "cldr": true
+        },
+        {
+          "term": "paper lantern",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "🪔",
+      "name": "diya lamp",
+      "category": "Objects",
+      "keywords": [
+        {
+          "term": "oil lamp",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "🌹",
+      "name": "rose",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "rose",
+          "cldr": true
+        },
+        {
+          "term": "red rose",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "🌻",
+      "name": "sunflower",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "sunflower",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🌷",
+      "name": "tulip",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "tulip",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🌸",
+      "name": "cherry blossom",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "cherry blossom",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🌼",
+      "name": "blossom",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "blossom",
+          "cldr": true
+        },
+        {
+          "term": "flower",
+          "cldr": true
+        },
+        {
+          "term": "daisy",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "🥀",
+      "name": "wilted flower",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "wilted flower",
+          "cldr": true
+        },
+        {
+          "term": "wilted rose",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "💐",
+      "name": "bouquet",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "bouquet",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🌱",
+      "name": "seedling",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "seedling",
+          "cldr": true
+        },
+        {
+          "term": "sprout",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🍂",
+      "name": "fallen leaf",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "fallen leaf",
+          "cldr": true
+        },
+        {
+          "term": "autumn leaves",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "🍁",
+      "name": "maple leaf",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "maple leaf",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🍃",
+      "name": "leaf fluttering in wind",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "leaf fluttering in wind",
+          "cldr": true
+        },
+        {
+          "term": "leaves",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "🌿",
+      "name": "herb",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "herb",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🌲",
+      "name": "evergreen tree",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "evergreen tree",
+          "cldr": true
+        },
+        {
+          "term": "pine tree",
+          "cldr": false
+        },
+        {
+          "term": "forest",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🌳",
+      "name": "deciduous tree",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "tree",
+          "cldr": true
+        },
+        {
+          "term": "deciduous tree",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🌴",
+      "name": "palm tree",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "palm tree",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🌵",
+      "name": "cactus",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "cactus",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🍄",
+      "name": "mushroom",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "mushroom",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🪷",
+      "name": "lotus",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "lotus",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🍀",
+      "name": "four leaf clover",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "four leaf clover",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🦋",
+      "name": "butterfly",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "butterfly",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🐝",
+      "name": "honeybee",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "bee",
+          "cldr": true
+        },
+        {
+          "term": "honeybee",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🐦",
+      "name": "bird",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "bird",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🕊️",
+      "name": "dove",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "dove",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🦉",
+      "name": "owl",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "owl",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🦅",
+      "name": "eagle",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "eagle",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🦢",
+      "name": "swan",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "swan",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🦜",
+      "name": "parrot",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "parrot",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🐺",
+      "name": "wolf",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "wolf",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🦊",
+      "name": "fox",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "fox",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🐈",
+      "name": "cat",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "cat",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🐕",
+      "name": "dog",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "dog",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🐾",
+      "name": "paw prints",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "paw prints",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🐇",
+      "name": "rabbit",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "rabbit",
+          "cldr": true
+        },
+        {
+          "term": "bunny",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🦌",
+      "name": "deer",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "deer",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🐎",
+      "name": "horse",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "horse",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🦄",
+      "name": "unicorn",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "unicorn",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🐋",
+      "name": "whale",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "whale",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🐬",
+      "name": "dolphin",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "dolphin",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🐚",
+      "name": "spiral shell",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "shell",
+          "cldr": true
+        },
+        {
+          "term": "seashell",
+          "cldr": false
+        },
+        {
+          "term": "spiral shell",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🐢",
+      "name": "turtle",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "turtle",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🐠",
+      "name": "tropical fish",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "tropical fish",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🦭",
+      "name": "seal",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "seal",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🎵",
+      "name": "musical note",
+      "category": "Objects",
+      "keywords": [
+        {
+          "term": "music",
+          "cldr": true
+        },
+        {
+          "term": "melody",
+          "cldr": false
+        },
+        {
+          "term": "musical note",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🎶",
+      "name": "musical notes",
+      "category": "Objects",
+      "keywords": [
+        {
+          "term": "music",
+          "cldr": true
+        },
+        {
+          "term": "song",
+          "cldr": false
+        },
+        {
+          "term": "musical notes",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🎤",
+      "name": "microphone",
+      "category": "Objects",
+      "keywords": [
+        {
+          "term": "microphone",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🎸",
+      "name": "guitar",
+      "category": "Objects",
+      "keywords": [
+        {
+          "term": "guitar",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🎹",
+      "name": "musical keyboard",
+      "category": "Objects",
+      "keywords": [
+        {
+          "term": "piano",
+          "cldr": true
+        },
+        {
+          "term": "musical keyboard",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🎻",
+      "name": "violin",
+      "category": "Objects",
+      "keywords": [
+        {
+          "term": "violin",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🥁",
+      "name": "drum",
+      "category": "Objects",
+      "keywords": [
+        {
+          "term": "drum",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🎷",
+      "name": "saxophone",
+      "category": "Objects",
+      "keywords": [
+        {
+          "term": "saxophone",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🎺",
+      "name": "trumpet",
+      "category": "Objects",
+      "keywords": [
+        {
+          "term": "trumpet",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🎧",
+      "name": "headphone",
+      "category": "Objects",
+      "keywords": [
+        {
+          "term": "headphones",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "💃",
+      "name": "woman dancing",
+      "category": "People & Body",
+      "keywords": [
+        {
+          "term": "woman dancing",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🩰",
+      "name": "ballet shoes",
+      "category": "Objects",
+      "keywords": [
+        {
+          "term": "ballet",
+          "cldr": true
+        },
+        {
+          "term": "ballet shoes",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🎭",
+      "name": "performing arts",
+      "category": "Activities",
+      "keywords": [
+        {
+          "term": "theater masks",
+          "cldr": false
+        },
+        {
+          "term": "performing arts",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🎨",
+      "name": "artist palette",
+      "category": "Activities",
+      "keywords": [
+        {
+          "term": "art palette",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "🎬",
+      "name": "clapper board",
+      "category": "Objects",
+      "keywords": [
+        {
+          "term": "clapper board",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🎪",
+      "name": "circus tent",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "circus tent",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🎆",
+      "name": "fireworks",
+      "category": "Activities",
+      "keywords": [
+        {
+          "term": "fireworks",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🎇",
+      "name": "sparkler",
+      "category": "Activities",
+      "keywords": [
+        {
+          "term": "sparkler",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🎈",
+      "name": "balloon",
+      "category": "Activities",
+      "keywords": [
+        {
+          "term": "balloon",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🎉",
+      "name": "party popper",
+      "category": "Activities",
+      "keywords": [
+        {
+          "term": "celebration",
+          "cldr": true
+        },
+        {
+          "term": "party popper",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🎁",
+      "name": "wrapped gift",
+      "category": "Activities",
+      "keywords": [
+        {
+          "term": "wrapped gift",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🏠",
+      "name": "house",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "house",
+          "cldr": true
+        },
+        {
+          "term": "home",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🌉",
+      "name": "bridge at night",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "bridge at night",
+          "cldr": true
+        },
+        {
+          "term": "bridge",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🏙️",
+      "name": "cityscape",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "cityscape",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🏰",
+      "name": "castle",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "castle",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🗼",
+      "name": "Tokyo tower",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "tokyo tower",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "⛺",
+      "name": "tent",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "tent",
+          "cldr": true
+        },
+        {
+          "term": "camping",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "⚓",
+      "name": "anchor",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "anchor",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "⛵",
+      "name": "sailboat",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "sailboat",
+          "cldr": true
+        },
+        {
+          "term": "sailing",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🚢",
+      "name": "ship",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "ship",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🚂",
+      "name": "locomotive",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "locomotive",
+          "cldr": true
+        },
+        {
+          "term": "steam engine",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "🚆",
+      "name": "train",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "train",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🚲",
+      "name": "bicycle",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "bicycle",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "✈️",
+      "name": "airplane",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "airplane",
+          "cldr": true
+        },
+        {
+          "term": "plane",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🚀",
+      "name": "rocket",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "rocket",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "👩‍🚀",
+      "name": "woman astronaut",
+      "category": "People & Body",
+      "keywords": [
+        {
+          "term": "woman astronaut",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🧭",
+      "name": "compass",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "compass",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🗺️",
+      "name": "world map",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "world map",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🛣️",
+      "name": "motorway",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "motorway",
+          "cldr": true
+        },
+        {
+          "term": "highway",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🔑",
+      "name": "key",
+      "category": "Objects",
+      "keywords": [
+        {
+          "term": "key",
+          "cldr": true
+        },
+        {
+          "term": "door key",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "🔒",
+      "name": "locked",
+      "category": "Objects",
+      "keywords": [
+        {
+          "term": "lock",
+          "cldr": true
+        },
+        {
+          "term": "padlock",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "🚪",
+      "name": "door",
+      "category": "Objects",
+      "keywords": [
+        {
+          "term": "door",
+          "cldr": true
+        },
+        {
+          "term": "doorway",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "🪞",
+      "name": "mirror",
+      "category": "Objects",
+      "keywords": [
+        {
+          "term": "mirror",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🔔",
+      "name": "bell",
+      "category": "Objects",
+      "keywords": [
+        {
+          "term": "bell",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "⏳",
+      "name": "hourglass not done",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "hourglass",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "⏰",
+      "name": "alarm clock",
+      "category": "Travel & Places",
+      "keywords": [
+        {
+          "term": "alarm clock",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "📖",
+      "name": "open book",
+      "category": "Objects",
+      "keywords": [
+        {
+          "term": "book",
+          "cldr": true
+        },
+        {
+          "term": "open book",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "✉️",
+      "name": "envelope",
+      "category": "Objects",
+      "keywords": [
+        {
+          "term": "envelope",
+          "cldr": true
+        },
+        {
+          "term": "love letter",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "💌",
+      "name": "love letter",
+      "category": "Smileys & Emotion",
+      "keywords": [
+        {
+          "term": "love letter",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "📷",
+      "name": "camera",
+      "category": "Objects",
+      "keywords": [
+        {
+          "term": "camera",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "📻",
+      "name": "radio",
+      "category": "Objects",
+      "keywords": [
+        {
+          "term": "radio",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🖼️",
+      "name": "framed picture",
+      "category": "Activities",
+      "keywords": [
+        {
+          "term": "framed picture",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "☕",
+      "name": "hot beverage",
+      "category": "Food & Drink",
+      "keywords": [
+        {
+          "term": "coffee",
+          "cldr": true
+        },
+        {
+          "term": "hot beverage",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🫖",
+      "name": "teapot",
+      "category": "Food & Drink",
+      "keywords": [
+        {
+          "term": "teapot",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🍵",
+      "name": "teacup without handle",
+      "category": "Food & Drink",
+      "keywords": [
+        {
+          "term": "tea",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🍎",
+      "name": "red apple",
+      "category": "Food & Drink",
+      "keywords": [
+        {
+          "term": "apple",
+          "cldr": true
+        },
+        {
+          "term": "red apple",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🍓",
+      "name": "strawberry",
+      "category": "Food & Drink",
+      "keywords": [
+        {
+          "term": "strawberry",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🍒",
+      "name": "cherries",
+      "category": "Food & Drink",
+      "keywords": [
+        {
+          "term": "cherry",
+          "cldr": true
+        },
+        {
+          "term": "cherries",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🍋",
+      "name": "lemon",
+      "category": "Food & Drink",
+      "keywords": [
+        {
+          "term": "lemon",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🍊",
+      "name": "tangerine",
+      "category": "Food & Drink",
+      "keywords": [
+        {
+          "term": "orange",
+          "cldr": true
+        },
+        {
+          "term": "tangerine",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🍯",
+      "name": "honey pot",
+      "category": "Food & Drink",
+      "keywords": [
+        {
+          "term": "honey",
+          "cldr": true
+        },
+        {
+          "term": "honey pot",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🍦",
+      "name": "soft ice cream",
+      "category": "Food & Drink",
+      "keywords": [
+        {
+          "term": "ice cream",
+          "cldr": false
+        },
+        {
+          "term": "soft ice cream",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🍰",
+      "name": "shortcake",
+      "category": "Food & Drink",
+      "keywords": [
+        {
+          "term": "cake",
+          "cldr": true
+        },
+        {
+          "term": "shortcake",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "💎",
+      "name": "gem stone",
+      "category": "Objects",
+      "keywords": [
+        {
+          "term": "diamond",
+          "cldr": true
+        },
+        {
+          "term": "gem stone",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "👑",
+      "name": "crown",
+      "category": "Objects",
+      "keywords": [
+        {
+          "term": "crown",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "💍",
+      "name": "ring",
+      "category": "Objects",
+      "keywords": [
+        {
+          "term": "wedding ring",
+          "cldr": false
+        }
+      ]
+    },
+    {
+      "emoji": "🪶",
+      "name": "feather",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "feather",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🪽",
+      "name": "wing",
+      "category": "Animals & Nature",
+      "keywords": [
+        {
+          "term": "wing",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🫧",
+      "name": "bubbles",
+      "category": "Objects",
+      "keywords": [
+        {
+          "term": "bubble",
+          "cldr": true
+        },
+        {
+          "term": "bubbles",
+          "cldr": true
+        }
+      ]
+    },
+    {
+      "emoji": "🪁",
+      "name": "kite",
+      "category": "Activities",
+      "keywords": [
+        {
+          "term": "kite",
+          "cldr": true
+        }
+      ]
+    }
+  ]
+}
