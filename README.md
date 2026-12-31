@@ -47,12 +47,14 @@ The sidebar has eleven categories. The studios hold the detailed visual controls
 
 ![Lyrics Studio showing Fisheye Visual, the original Paper Harbour lyrics and text controls](docs/readme/lyrics-studio.png)
 
-Search or filter styles, favourite the ones you’ll actually use, then tune each style’s main effect. Set font, size, weight, letter and line spacing, alignment, opacity, lyric and active-word colours, vertical placement, animation speed and frame limit. Emoji frequency comes in **Off**, **Low**, **Medium** and **High**, for every level of enthusiasm about putting a small moon next to the word “moon.”
+Search or filter styles, favourite the ones you’ll actually use, then tune each style’s main effect. Set font, size, weight, letter and line spacing, alignment, opacity, lyric and active-word colours, vertical placement, animation speed and frame limit. Visual, Fisheye Visual, Butter and Slot Machine share **Icons for matched words**. Leave it on to show repeated matches. Other styles offer emoji frequency in **Off**, **Low**, **Medium** and **High**, for every level of enthusiasm about putting a small moon next to the word “moon.”
 
 - **Kinetic Type** includes Ship, Fisheye, Visual, Fisheye Visual, Wall, Butter, Slot Machine and Silk.
 - **Motion Scenes** includes Codestyle, Codestyle Visual, Branches, Web and Constellation.
 - **Magnetic** includes Record and Magnetic Rose.
 - **Native Design** includes Conversation, Transactions, Map and Notifications.
+
+**Fisheye**, **Visual** and **Fisheye Visual** keep the previous, current and next lines in view and highlight the sung word. Fisheye bends the outer lines. **Wall** puts you inside a rotating cube of lyrics. Use **Cube depth** to bring more of the side walls into view. **Butter** builds a phrase one word at a time, and **Slot Machine** drops three words at a time. For the closest sync, use enhanced LRC. With line timestamps alone, these six styles estimate the timing of each word.
 
 Live lyrics use **LRCLIB** automatically. Lyricz sends its public project URL and track metadata. To work offline, disable lookup in **Lyrics sources** and import a UTF-8 **LRC** or **TXT** file up to 256 KiB. Enhanced LRC supplies word timing, standard LRC supplies line timing, and plain text stays untimed. Use **Timing calibration** to fix early or late cues globally or for the current track. A positive offset moves lyrics earlier. There’s also a demo option for visual windows when no track is playing.
 

@@ -23,6 +23,7 @@ import { configureLyrics } from "../platform/lyrics";
 import { LyricsControls, LyricsDiagnostics } from "./LyricsControls";
 import { LyricsPreview } from "./LiveLyrics";
 import { useLyrics } from "./useLyrics";
+import { wordFrequency } from "./lyricAppearance";
 import { ArtworkStudio } from "./artwork/Studio";
 import { LyricsStudio } from "./Studios";
 import { Choices, Color, Panel, Range, Toggle } from "./ui";
@@ -109,6 +110,7 @@ export function App() {
       globalOffsetMs: settings.lyrics.offset,
       appearance: {
         ...settings.lyrics,
+        frequency: wordFrequency(settings.lyrics),
         amount: settings.lyrics.amounts[settings.lyrics.style] ?? 60,
         reduced: settings.motion === "Reduced",
       },

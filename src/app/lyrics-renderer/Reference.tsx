@@ -1,3 +1,5 @@
+import { KineticStage } from "./KineticStage";
+import { kineticStyles } from "./kinetic";
 import { useStageOptions } from "./options";
 import { routes } from "./routes";
 import { particles } from "./particles";
@@ -177,33 +179,6 @@ function Stage({
             Math.max(1, graphemes(piece.dataset.copy ?? "").length),
           )
         : [];
-    // Paused effects are scrubbed by the shared playback position, including on seek.
-    const reels =
-      design === "slot-machine" && !reduced
-        ? pieces.map((piece) => {
-            const effect = piece.animate(
-              [
-                {
-                  transform: "perspective(4em) translateY(-80%) rotateX(68deg)",
-                  opacity: 0.36,
-                },
-                {
-                  transform: "perspective(4em) translateY(12%) rotateX(-14deg)",
-                  opacity: 1,
-                  offset: 0.68,
-                },
-                {
-                  transform: "perspective(4em) translateY(-3%) rotateX(4deg)",
-                  offset: 0.88,
-                },
-                { transform: "none", opacity: 1 },
-              ],
-              { duration: 1000, fill: "both" },
-            );
-            effect.pause();
-            return effect;
-          })
-        : [];
     const drifting = [
       "visual",
       "fisheye-visual",
@@ -277,19 +252,6 @@ function Stage({
               "--typed",
               String(Math.ceil(reveal * lengths[i]) / lengths[i]),
             );
-          if (reels[i]) {
-            const stagger = Math.min(220, i * 54);
-            const entrance = ((frame.position - start - stagger) * speed) / 38;
-            const spin =
-              focus === i && frame.wordProgress != null
-                ? Math.min(1, frame.wordProgress * 2)
-                : 1;
-            reels[i].currentTime = Math.min(
-              1000,
-              Math.max(0, entrance),
-              1000 * (1 - ((1 - spin) * amount) / 110),
-            );
-          }
           const distance =
             i -
             (focus < 0
@@ -375,7 +337,6 @@ function Stage({
     document.addEventListener("visibilitychange", resume);
     return () => {
       stop?.();
-      reels.forEach((effect) => effect.cancel());
       observer.disconnect();
       document.removeEventListener("visibilitychange", resume);
     };
@@ -513,7 +474,11 @@ export const renderers = new Map<string, Renderer>(
         render: (props) =>
           props.current &&
           props.document.timing !== "none" &&
-          (definition.id === "ship" || definition.id === "constellation") ? (
+          kineticStyles.includes(definition.id) ? (
+            <KineticStage {...props} design={definition.id} />
+          ) : props.current &&
+            props.document.timing !== "none" &&
+            (definition.id === "ship" || definition.id === "constellation") ? (
             <WordStage {...props} sky={definition.id === "constellation"} />
           ) : (
             <Stage {...props} design={definition.id} />

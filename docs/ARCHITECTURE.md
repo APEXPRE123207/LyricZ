@@ -67,27 +67,27 @@ Original interpretations of the user-supplied combined brief and the existing ca
 
 Settings store a partial map of per-style amounts (10–100, default 60). Only the selected style and its amount are needed by the Rust Appearance relay. An unknown style falls back to Reference. The Studio preview follows the selected live style. Inline annotations are grouped with their token before transforms. The overlay drops neighboring lines in compact mode. Untimed documents use shared plain text. The existing palette, artwork and separate lighting paths remain in place.
 
-| Phase | Style                       | Layout and control                                   |
-| ----- | --------------------------- | ---------------------------------------------------- |
-| 5B    | Ship                        | Perspective entrance and receding neighbors, depth   |
-| 5B    | Fisheye                     | Arched tokens, curvature                             |
-| 5B    | Visual                      | Crossing ribbons, height                             |
-| 5B    | Fisheye Visual              | Inverse arch and orbit ellipses, lens depth          |
-| 5B    | Wall                        | Outlined poster rows, active scale                   |
-| 5B    | Butter                      | Soft squash and rise, halo size                      |
-| 5B    | Slot Machine                | Masked mechanical rolls, travel                      |
-| 5B    | Silk                        | Italic wave with opposing neighbors, amplitude       |
-| 5C    | Codestyle                   | Editor gutter, contrast                              |
-| 5C    | Codestyle Visual            | Editor with synthetic trace bars, density            |
-| 5C    | Branches                    | Curved stem and offshoots, twig count                |
-| 5C    | Web                         | Connected central capsule, connections               |
-| 5C    | Constellation               | Offset lines with star paths, star count             |
-| 5D    | Record                      | Rotating vinyl beside lyrics, grooves                |
-| 5D    | Magnetic Rose               | Rotating overlapping field, petal count              |
-| 5D    | Native Design               | Tinted panel and selection rail, tint                |
-| 5D    | Native Design Money         | Directional ticker and cue number, horizontal travel |
-| 5D    | Native Design Map           | Dashed route and marker, waypoint count              |
-| 5D    | Native Design Notifications | Stacked in-app cards, inset                          |
+| Phase | Style                       | Layout and control                                    |
+| ----- | --------------------------- | ----------------------------------------------------- |
+| 5B    | Ship                        | Perspective entrance and receding neighbors, depth    |
+| 5B    | Fisheye                     | Opposing arcs around a flat line, curvature           |
+| 5B    | Visual                      | Centered line stack with icons, focus depth           |
+| 5B    | Fisheye Visual              | Opposing arcs with inline icons, lens depth           |
+| 5B    | Wall                        | Six inward-facing lyric panels, cube depth            |
+| 5B    | Butter                      | Sequential word reveals with a light sweep, soft glow |
+| 5B    | Slot Machine                | Three staggered reels with a changing icon, travel    |
+| 5B    | Silk                        | Italic wave with opposing neighbors, amplitude        |
+| 5C    | Codestyle                   | Editor gutter, contrast                               |
+| 5C    | Codestyle Visual            | Editor with synthetic trace bars, density             |
+| 5C    | Branches                    | Curved stem and offshoots, twig count                 |
+| 5C    | Web                         | Connected central capsule, connections                |
+| 5C    | Constellation               | Offset lines with star paths, star count              |
+| 5D    | Record                      | Rotating vinyl beside lyrics, grooves                 |
+| 5D    | Magnetic Rose               | Rotating overlapping field, petal count               |
+| 5D    | Native Design               | Tinted panel and selection rail, tint                 |
+| 5D    | Native Design Money         | Directional ticker and cue number, horizontal travel  |
+| 5D    | Native Design Map           | Dashed route and marker, waypoint count               |
+| 5D    | Native Design Notifications | Stacked in-app cards, inset                           |
 
 Scene point generation is deterministic and capped at 32. These small scenes use SVG to avoid a second animation scheduler. The Native designs use no financial, map, notification or lock-screen services.
 
@@ -147,3 +147,7 @@ The desktop shell uses a shared finish stylesheet, original SVG mark, responsive
 Lighting uses a carried deadline to avoid resetting its cadence on every late animation callback. The diagnostics spectrum and numeric labels have different update limits. Hidden pages unmount their subscriptions. Separate WebViews remain necessary for distinct monitor placement and hit testing. React's root failure handler requests emergency dismissal on the controller and interactive surfaces. Native global dismissal stays independent of React.
 
 Replaced serde_yaml_ng with serde-saphyr using only deserialize, and moved bundled rusqlite to 0.44. NSIS packages the Windows x64 binary for the current user and downloads a WebView2 bootstrapper if required. The original SVG is the icon source. Tauri uses its multi-resolution ICO for the binary, installer, uninstaller and tray. Keep the app identifier stable across installs. Release designation 0.1.0 RC retains the existing 0.1.0 file version.
+
+### Kinetic lyric timing
+
+KineticStage projects the shared playback clock onto word cues. Line-only sources use weighted interpolation. Wall maps groups of up to six words onto the inner faces of a CSS 3D cube. Playback drives seeded quarter turns so seeks reproduce the same view. Neighboring panels wrap at song boundaries. Reduced motion uses a flat stack. Butter reveals each word at its cue and recenters the growing phrase. Slot Machine offsets each letter within its reel. Fisheye and Visual styles show the previous, current and next lines, with word-level emphasis. Reduced motion uses unsplit words and skips animated transforms. Matched icons can repeat in Visual, Fisheye Visual, Butter and Slot Machine, with limits of 32 annotations per line and 4096 per song.

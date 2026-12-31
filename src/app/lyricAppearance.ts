@@ -2,7 +2,21 @@ export const frequencies = ["Off", "Low", "Medium", "High"] as const;
 export const alignments = ["Start", "Center", "End"] as const;
 export const colorModes = ["Album", "Custom"] as const;
 
-export type EmojiFrequency = "off" | "low" | "medium" | "high";
+export type EmojiFrequency = "off" | "low" | "medium" | "high" | "every";
+export function iconStyle(style: string) {
+  return ["Visual", "Fisheye Visual", "Butter", "Slot Machine"].includes(style);
+}
+export function wordFrequency(value: {
+  style: string;
+  styleIcons: boolean;
+  frequency: EmojiFrequency;
+}): EmojiFrequency {
+  return iconStyle(value.style)
+    ? value.styleIcons
+      ? "every"
+      : "off"
+    : value.frequency;
+}
 export type Alignment = "start" | "center" | "end";
 export type LyricColorMode = "album" | "custom";
 

@@ -463,3 +463,25 @@ Settings schema 11 enables online lyrics with the public Lyricz project URL. The
 - Headless Edge screenshots from node src-tauri/target/style-review/check.mjs showed the initial gradient mask was ignored. After correction, gradient-11070 and plain-11070 showed a local halo, dark edges, stars, a larger word area and visible lighting. desktop-11050 exercised the separate edge renderer.
 - node src-tauri/target/style-review/motion.mjs injected a canvas gradient failure and dispatched contextrestored during synthetic line playback. Across 852 callbacks over 5.91 seconds, three lines appeared with no missing labels, scrollbars or uncaught errors. The intermittent native white screen was not reproduced. Live Spotify timing, real WebView2 context loss and desktop overlay stacking on Windows remain unverified.
 - `cargo build --release --locked --offline --manifest-path src-tauri/Cargo.toml --features tauri/custom-protocol --quiet` passed. Output is src-tauri/target/release/lyricz.exe.
+
+## 2026-12-31 ? Six kinetic lyric styles
+
+- `npm.cmd test` passed 78 tests, including reverse seeks, timed and estimated word positions, lens curvature, and independent icon preferences. `npm.cmd run check` passed formatting, ESLint, TypeScript and the Vite production build.
+- `cargo test --offline --locked --manifest-path src-tauri/Cargo.toml --quiet` passed 51 tests including repeated emoji matches. The initial Rust format check flagged a long expression. After `rustfmt --edition 2021 src-tauri/src/lyrics/emoji.rs`, `cargo fmt --manifest-path src-tauri/Cargo.toml --check` passed.
+- `node src-tauri/target/style-review/six.mjs 4570 6150 7480` rendered the six demo styles in Edge. Checked focus, opposite curves, icons, the wall, sweep and staggered drops. `node src-tauri/target/style-review/compact.mjs 4570` showed all six in reduced motion.
+- `node src-tauri/target/style-review/preview.mjs` generated the animated fixture. After fixing a quoting error in the temporary harness, `node src-tauri/target/style-review/motion6.mjs` sampled 753 frames with changing states in all six styles, zero empty stages, page overflow or uncaught errors. Live Spotify, native overlay playback and full Verci animation cycles remain unverified.
+- `cargo build --release --locked --offline --manifest-path src-tauri/Cargo.toml --features tauri/custom-protocol --quiet` passed. Node verified both current dist/assets filenames (index-AI3mqNgl.js and index-DdfuVP7p.css) in src-tauri/target/release/lyricz.exe.
+
+## Kinetic motion follow-up
+
+- Computer Use opened Verci and showed successive main-menu preview frames for Fisheye, Visual, Fisheye Visual, Wall, Butter and Slot Machine. These samples informed the motion and layout. Exact timing, live Spotify sync and native overlay playback were not measured.
+- `npm.cmd test` passed 80 tests including poster wrapping and reel staggering. `npm.cmd run check` initially reported a missing memo dependency for the Wall start index. Added it before the final build.
+- In src-tauri/target/style-review, `node six.mjs 4570 6220`, `node long.mjs 5660` and `node compact.mjs 4570` provided Edge snapshots of the reel cascade, two-line Butter layout and compact reduced-motion rendering. `node preview.mjs` and `node motion6.mjs` exercised the demo across 513 frames. All six styles changed with zero missing stages, page overflow or uncaught errors.
+- Final `npm.cmd run check` passed without warnings. `cargo build --release --locked --offline --manifest-path src-tauri/Cargo.toml --features tauri/custom-protocol --quiet` passed. Node confirmed index-DY46sN6S.css and index-wWoaY23S.js in the optimized executable.
+
+## Three-line stacks, cube interior and progressive Butter
+
+- Checked Butter in the running Verci preview. Successive frames showed partial letter entrances and earlier words remaining in the phrase.
+- `npm.cmd test` passed 82 tests, including line grouping, progressive reveal, cube boundaries and repeatable turns. `npm.cmd run check` passed formatting, lint, TypeScript and the production build.
+- Project-local Edge checks under src-tauri/target/style-review used `node six.mjs 5570 8275`, `node long.mjs 6650` and `node compact.mjs 4570`. Reviewed three full lines, a mid-turn cube, an incomplete two-line phrase and reduced motion. `node preview.mjs` regenerated the animated preview. `node motion6.mjs` sampled 468 frames with no missing stages, page overflow or uncaught errors. Live Spotify and the native display were not tested.
+- `cargo build --release --locked --offline --manifest-path src-tauri/Cargo.toml --features tauri/custom-protocol --quiet` passed. Confirmed the executable references index-CxlRjXs6.css and index-C_z2V3cF.js.

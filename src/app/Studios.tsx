@@ -6,6 +6,8 @@ import { useState, type ReactNode } from "react";
 import { lyricStyles } from "./catalogue";
 import {
   alignments,
+  iconStyle,
+  wordFrequency,
   frequencies,
   colorModes as lyricColorModes,
   type Alignment,
@@ -78,6 +80,7 @@ export function LyricsStudio({
                 <Demo
                   appearance={{
                     ...value,
+                    frequency: wordFrequency(value),
                     amount: value.amounts[value.style] ?? 60,
                     reduced: motion === "Reduced",
                   }}
@@ -132,14 +135,22 @@ export function LyricsStudio({
           </Panel>
         </div>
         <Panel title="Text and motion" className="controls">
-          <Select
-            label="Emoji frequency"
-            options={frequencies}
-            value={frequency}
-            onChange={(name) =>
-              patch({ frequency: name.toLowerCase() as EmojiFrequency })
-            }
-          />
+          {iconStyle(value.style) ? (
+            <Toggle
+              label="Icons for matched words"
+              checked={value.styleIcons}
+              onChange={(styleIcons) => patch({ styleIcons })}
+            />
+          ) : (
+            <Select
+              label="Emoji frequency"
+              options={frequencies}
+              value={frequency}
+              onChange={(name) =>
+                patch({ frequency: name.toLowerCase() as EmojiFrequency })
+              }
+            />
+          )}
           <Select
             label="Font"
             value={value.font}

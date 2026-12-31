@@ -86,11 +86,13 @@ export function symbols(
       })
       .slice(
         0,
-        frequency === "high"
-          ? 2
-          : frequency === "medium" || (frequency === "low" && line.id % 2)
-            ? 1
-            : 0,
+        frequency === "every"
+          ? 32
+          : frequency === "high"
+            ? 2
+            : frequency === "medium" || (frequency === "low" && line.id % 2)
+              ? 1
+              : 0,
       );
   });
 }

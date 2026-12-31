@@ -46,6 +46,7 @@ export type Settings = {
   scale: number;
   enabled: Record<Module, boolean>;
   lyrics: Omit<Appearance, "font" | "reduced" | "amount" | "style"> & {
+    styleIcons: boolean;
     amounts: Partial<Record<(typeof lyricStyles)[number], number>>;
     style: (typeof lyricStyles)[number];
     font: (typeof fonts)[number];
@@ -78,6 +79,7 @@ export function defaultSettings(): Settings {
       opacity: 100,
       speed: 100,
       frequency: defaultAppearance.frequency,
+      styleIcons: true,
       weight: defaultAppearance.weight,
       letterSpacing: defaultAppearance.letterSpacing,
       lineSpacing: defaultAppearance.lineSpacing,
@@ -178,6 +180,7 @@ export function validateSettings(value: unknown): Settings {
       style: choice(lyrics.style, lyricStyles, defaults.lyrics.style),
       font: choice(lyrics.font, fonts, defaults.lyrics.font),
       size: Math.round(number(lyrics.size, 16, 72, defaults.lyrics.size)),
+      styleIcons: bool(lyrics.styleIcons, true),
       frequency: choice(
         lyrics.frequency,
         ["off", "low", "medium", "high"],

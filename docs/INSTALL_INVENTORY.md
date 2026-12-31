@@ -105,3 +105,9 @@ Shared Cargo home now also caches rusqlite 0.44, libsqlite3-sys 0.41 and serde-s
 The immersive artwork layout check used a temporary Edge profile and HTML fixture in src-tauri/target/phase10. The rebuilt executable is at src-tauri/target/release/lyricz.exe.
 
 The playback polish pass uses project-local src-tauri/target/style-review/ for the Edge profile, synthetic visual fixture, screenshots and separate optimized release build. This keeps the running src-tauri/target/release/lyricz.exe intact. No new dependencies or global tools.
+
+The six-style check generated the standalone Lyricz-animations.html preview, six-*.png snapshots, scripts and a profile6 Edge test profile under project-local src-tauri/target/style-review/. It reused the existing Edge installation, frontend dependencies, dist/ and src-tauri/target/release/. No new dependencies.
+
+The follow-up check reused the same project-local style-review directory for long.mjs, long.html and long-5660.png. No shared tools or dependencies changed.
+
+Cube and three-line checks reused src-tauri/target/style-review/ for project-local snapshots (six-4310, six-5570, six-8275 and long-6650), the animated preview and Edge profile. No new dependencies.

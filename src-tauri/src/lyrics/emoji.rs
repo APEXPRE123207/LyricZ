@@ -19,6 +19,7 @@ pub enum Frequency {
     Low,
     Medium,
     High,
+    Every,
 }
 
 #[derive(Deserialize)]
@@ -398,6 +399,21 @@ pub fn annotate(document: &Document, frequency: Frequency) -> Vec<Annotation> {
         let (words, mut found) = phrase_matches(line);
         let threshold = if frequency == Frequency::Low { 80 } else { 73 };
         found.retain(|item| item.score >= threshold);
+        if frequency == Frequency::Every {
+            // The visual styles use the icon as part of the word itself.
+            // Keep repeated matches in reading order within a bounded payload.
+            result.extend(
+                found
+                    .iter()
+                    .take(32)
+                    .filter_map(|item| annotation(line, item)),
+            );
+            if result.len() >= 4096 {
+                result.truncate(4096);
+                break;
+            }
+            continue;
+        }
         if found.is_empty() {
             continue;
         }
@@ -410,7 +426,7 @@ pub fn annotate(document: &Document, frequency: Frequency) -> Vec<Annotation> {
             Frequency::Low => 6,
             Frequency::Medium => 2,
             Frequency::High => 1,
-            Frequency::Off => 0,
+            Frequency::Off | Frequency::Every => 0,
         };
         let limit = if frequency == Frequency::High {
             (words / 3).clamp(1, 3)
@@ -513,6 +529,12 @@ mod tests {
             text,
         )
         .unwrap()
+    }
+
+    #[test]
+    fn visual_icons_allow_repeated_words_and_lines() {
+        let doc = document("rain rain rain rain\nrain rain rain rain");
+        assert_eq!(annotate(&doc, Frequency::Every).len(), 8);
     }
 
     #[test]

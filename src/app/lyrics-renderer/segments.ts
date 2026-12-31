@@ -18,7 +18,7 @@ export function groupAnnotations(annotations: readonly Annotation[]) {
     )
       continue;
     const items = groups.get(annotation.lineId) ?? [];
-    if (items.length < 3) items.push(annotation);
+    if (items.length < 32) items.push(annotation);
     groups.set(annotation.lineId, items);
   }
   return groups;
