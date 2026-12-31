@@ -681,3 +681,86 @@
 .stage-browser .choices button {
   font-size: 0.77rem;
 }
+
+.production:is([data-design="record"], [data-design="magnetic-rose"]):has(
+    .mag-word
+  ) {
+  display: flex;
+  height: var(--stage);
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  position: relative;
+  isolation: isolate;
+}
+.production:is([data-design="record"], [data-design="magnetic-rose"]):has(
+    .mag-word
+  )
+  .lyric-neighbor {
+  display: none;
+}
+.production:is([data-design="record"], [data-design="magnetic-rose"]):has(
+    .mag-word
+  )
+  .lyric-current {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  margin: 0;
+  width: min(92%, max(calc(var(--stage) * 0.78), 6.1em));
+  text-align: center;
+  line-height: 1.21;
+  font-size: 0.84em;
+  text-wrap: balance;
+  transform: none;
+  opacity: 1;
+  color: var(--lyric-color);
+  padding: 0;
+  text-shadow: none;
+}
+.production[data-magnetic="ready"] .mag-word {
+  opacity: 0;
+}
+.production:is([data-design="record"], [data-design="magnetic-rose"]):has(
+    .mag-word
+  ):not([data-magnetic])
+  .lyric-current {
+  width: 100%;
+  margin: 0;
+}
+
+.production[data-magnetic="ready"] .mag-word[data-wrap],
+.production[data-magnetic="ready"] .mag-word[data-formed] {
+  opacity: 1;
+}
+.production:is([data-design="record"], [data-design="magnetic-rose"]):not(
+    [data-magnetic]
+  )
+  .lyric-field {
+  visibility: hidden;
+}
+
+.production[data-design="magnetic-rose"][data-magnetic="ready"] .lyric-current {
+  translate: 0 calc(var(--stage) * -0.14);
+}
+.production[data-magnetic="ready"] .mag-word[data-formed] {
+  text-shadow:
+    0 0.03em 0.14em #030612,
+    0 0 0.42em #020416;
+}
+.production[data-magnetic="ready"] .mag-word[data-sung] {
+  color: var(--lyric-highlight);
+  text-shadow:
+    0 0.03em 0.15em #020416,
+    0 0 0.48em var(--lyric-accent);
+}
+
+.production[data-magnetic="ready"] .mag-word:not([data-formed]) + .lyric-emoji {
+  visibility: hidden;
+}
+.production[data-magnetic="ready"] .mag-word[data-sung] {
+  text-shadow:
+    0 0.04em 0.16em #000c,
+    0 0 0.25em color-mix(in srgb, var(--lyric-accent) 64%, transparent);
+}

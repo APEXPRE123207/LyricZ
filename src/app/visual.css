@@ -406,7 +406,7 @@
   width: var(--disc);
   height: var(--disc);
   margin: 0;
-  inset: var(--center) auto auto 50%;
+  inset: var(--center) auto auto var(--cover-x, 50%);
   translate: -50% -50%;
 }
 .presentation.mode-lyrics:not([data-cover="none"]) .live-lyrics {
@@ -444,7 +444,7 @@
 /* Keep the monitor perimeter clear for edge lighting. */
 .presentation[data-gradient="true"] .visual-backdrop {
   mask-image: radial-gradient(
-    ellipse closest-side at 50% var(--center, 50%),
+    ellipse closest-side at var(--cover-x, 50%) var(--center, 50%),
     #000 17%,
     rgba(0, 0, 0, 0.55) 48%,
     transparent 94%
@@ -507,4 +507,36 @@
 }
 .presentation.mode-lyrics[data-sky="true"] .visual-dimmer {
   background-image: none;
+}
+
+/* Give the cube its own vanishing point and dissolve the outer edges. */
+.presentation.mode-lyrics:not([data-cover="none"])
+  .kinetic[data-design="wall"]:has([data-layout]) {
+  max-width: min(100%, 59dvh);
+  margin-inline: auto;
+  mask-image: radial-gradient(
+    ellipse closest-side,
+    black 56%,
+    transparent 100%
+  );
+}
+@media (min-aspect-ratio: 5/4) and (min-width: 720px) {
+  .presentation.mode-lyrics:not([data-cover="none"]):has(
+      .kinetic[data-design="wall"] [data-layout]
+    ) {
+    --cover-x: 25%;
+    --center: 45%;
+    --disc: min(33vw, 51dvh);
+  }
+  .presentation.mode-lyrics:not([data-cover="none"])
+    .live-lyrics:has(.kinetic[data-design="wall"] [data-layout]) {
+    left: 44%;
+    top: 11%;
+    width: 53%;
+    height: 68dvh;
+  }
+  .presentation.mode-lyrics:not([data-cover="none"])
+    .kinetic[data-design="wall"]:has([data-layout]) {
+    max-width: 100%;
+  }
 }

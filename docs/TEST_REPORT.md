@@ -485,3 +485,18 @@ Settings schema 11 enables online lyrics with the public Lyricz project URL. The
 - `npm.cmd test` passed 82 tests, including line grouping, progressive reveal, cube boundaries and repeatable turns. `npm.cmd run check` passed formatting, lint, TypeScript and the production build.
 - Project-local Edge checks under src-tauri/target/style-review used `node six.mjs 5570 8275`, `node long.mjs 6650` and `node compact.mjs 4570`. Reviewed three full lines, a mid-turn cube, an incomplete two-line phrase and reduced motion. `node preview.mjs` regenerated the animated preview. `node motion6.mjs` sampled 468 frames with no missing stages, page overflow or uncaught errors. Live Spotify and the native display were not tested.
 - `cargo build --release --locked --offline --manifest-path src-tauri/Cargo.toml --features tauri/custom-protocol --quiet` passed. Confirmed the executable references index-CxlRjXs6.css and index-C_z2V3cF.js.
+
+## Butter descenders, immersive Wall and magnetic styles
+
+- `npm.cmd test` passed 82 tests. `npm.cmd run check` passed Prettier, ESLint, TypeScript and the Vite production build.
+- Edge fixtures under src-tauri/target/style-review used original demo text and synthetic artwork. `node cubecover.mjs gradient-5570` showed the side-by-side layout at 1080 × 608. `node portrait.mjs gradient-5570` showed the centered stacked layout at 700 × 900. Checked album glow and fading cube edges.
+- `node mag.mjs 6120`, `node mag-long.mjs 7630` and `node mag-compact.mjs 6620` showed single and double lines with visible descenders, particle travel, readable settled words and the restored compact canvas. The compact run logged an Edge profile access warning but exited successfully and produced the inspected screenshot.
+- `node mag-preview.mjs` generated the standalone preview. `node mag-motion.mjs` sampled 852 frames with both WebGL fields present, zero detected errors or viewport overflow and zero through four completed words in each field. Real Spotify, WebView2 display and physical monitor behavior remain unverified.
+- `cargo build --release --locked --offline --manifest-path src-tauri/Cargo.toml --features tauri/custom-protocol --quiet` passed. Verified index-B7JjYLFf.js and index-dksJ2ajI.css in src-tauri/target/release/lyricz.exe.
+
+### Record, Magnetic Rose and four Native Design styles
+
+- Compared successive frames of Record, Magnetic Rose and Native Design in Verci on Windows. Money, Map and Notifications were absent from the available previews. Used the supplied descriptions for those three.
+- `node --test tests/native-scenes.test.mjs` passed 2 tests. `npm.cmd test` passed 84 tests. `npm.cmd run check` passed formatting, ESLint, TypeScript and Vite.
+- Local Edge fixtures in src-tauri/target/style-review/ used synthetic lyrics. Inspected the six scenes with `node native.mjs 15300` and compact layout with `node native-small.mjs 14700`. Generated Lyricz-scenes.html with `node native-preview.mjs`. The final `node scenes-motion.mjs` run sampled 833 frames, three cues, pointer input and zero through four formed words in both WebGL fields. No detected errors, missing fields or viewport overflow. Live Spotify and actual WebView2 playback remain untested.
+- `cargo build --release --locked --offline --manifest-path src-tauri/Cargo.toml --features tauri/custom-protocol --quiet` passed. Confirmed index-DBJ-ZVbS.css and index-FM0-nYZa.js are embedded in src-tauri/target/release/lyricz.exe.

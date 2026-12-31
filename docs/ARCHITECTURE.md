@@ -83,11 +83,11 @@ Settings store a partial map of per-style amounts (10–100, default 60). Only t
 | 5C    | Web                         | Connected central capsule, connections                |
 | 5C    | Constellation               | Offset lines with star paths, star count              |
 | 5D    | Record                      | Rotating vinyl beside lyrics, grooves                 |
-| 5D    | Magnetic Rose               | Rotating overlapping field, petal count               |
-| 5D    | Native Design               | Tinted panel and selection rail, tint                 |
-| 5D    | Native Design Money         | Directional ticker and cue number, horizontal travel  |
-| 5D    | Native Design Map           | Dashed route and marker, waypoint count               |
-| 5D    | Native Design Notifications | Stacked in-app cards, inset                           |
+| 5D    | Magnetic Rose               | Swaying stem, leaf and petal particles, density       |
+| 5D    | Native Design               | Message thread with a bubble per line                 |
+| 5D    | Native Design Money         | Simulated payment per line, entry travel              |
+| 5D    | Native Design Map           | Offline waterfront walk and numbered pin              |
+| 5D    | Native Design Notifications | In-app clock and playback ring, stacked alerts        |
 
 Scene point generation is deterministic and capped at 32. These small scenes use SVG to avoid a second animation scheduler. The Native designs use no financial, map, notification or lock-screen services.
 
@@ -97,7 +97,8 @@ This section supersedes the earlier all-DOM and SVG scene descriptions. The styl
 
 - LiveLyrics samples the existing playback anchor, offsets and lyrics index. Demo uses the same sampleFrame function with a looping synthetic anchor. Each mounted demo starts at its own cue. The original fixture and its deterministic annotation examples are separate from the Rust provider and emoji engine.
 - The scene layout estimates available space using viewport dimensions, grapheme clusters and wider scripts. Reference groups token fragments around annotations. React changes the cue at boundaries. The animation loop reads the current playback position and writes transforms, highlights and timed reveal fractions directly. The slot reels use paused Web Animations with playback-controlled currentTime. Hidden and offscreen stages stop requesting frames. Paused and reduced scenes paint their sampled pose and stop.
-- Canvas 2D anchors branches, radial strands, star paths and routes to word or card bounds. The street plan is drawn locally and cached per canvas. Record and Magnetic Rose use WebGL2 points with deterministic angular sampling, a glyph mask from measured words, reusable typed arrays, shader programs and vertex buffers scoped to each canvas. Particle count depends on area and intensity and is capped at 20,000. The DOM remains visible if WebGL2 is unavailable. The rose accepts optional pointer movement.
+- Canvas 2D anchors branches, radial strands, star paths and routes to word or card bounds. The street plan is drawn locally and cached per canvas. Record and Magnetic Rose use WebGL2 points with deterministic angular sampling, a glyph mask from measured words, reusable typed arrays, shader programs and vertex buffers scoped to each canvas. Particle count depends on area and intensity and is capped at 20,000. The DOM remains visible if WebGL2 is unavailable. The shader reads the start and end of each word from the glyph mask vertices. Dots travel from spinning grooves or a swaying bloom into the sung word while some remain to preserve the silhouette. Reduced motion uses static text. Both shapes part around the pointer and replenish as the words settle.
+- NativeStage derives the visible history from the current lyric index so seeking also rewinds the conversation, simulated payments and notification stack. The clock uses local time. These displays run entirely inside the renderer without payment services or OS notifications. The map uses an original schematic of the San Francisco waterfront in walk.ts. It needs no network, map key or user location and is intended for illustration only.
 - Existing preferences still reach the Rust backend through configureLyrics. The new visual-only settings use validated browser storage under lyricz.stage.v1, storage events between WebViews and a same-window subscription. Restore defaults resets these too. No schema or provider migration.
 - VITE_STYLE_AUDIT=phase5e selects the synthetic comparison entry for development. VITE_PROFILE_5E=yes selects a single Record timing probe in that entry. Leave both unset for normal builds. The release renderer does not require the audit entry or any test fixtures beyond Paper Harbour.
 

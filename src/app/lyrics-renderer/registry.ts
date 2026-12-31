@@ -7,7 +7,7 @@ export const controls: Record<
   Record: "Grooves",
   "Magnetic Rose": "Particle density",
   "Native Design": "Scroll distance",
-  "Native Design Money": "Ticker travel",
+  "Native Design Money": "Payment travel",
   "Native Design Map": "Camera travel",
   "Native Design Notifications": "Stack travel",
   Codestyle: "Cursor strength",

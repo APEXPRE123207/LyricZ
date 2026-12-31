@@ -111,3 +111,7 @@ The six-style check generated the standalone Lyricz-animations.html preview, six
 The follow-up check reused the same project-local style-review directory for long.mjs, long.html and long-5660.png. No shared tools or dependencies changed.
 
 Cube and three-line checks reused src-tauri/target/style-review/ for project-local snapshots (six-4310, six-5570, six-8275 and long-6650), the animated preview and Edge profile. No new dependencies.
+
+The magnetic and cover review reused the project-local src-tauri/target/style-review/ directory and test profiles for mag*.mjs, cubecover.mjs, portrait.mjs, HTML fixtures (including Magnetic-preview.html) and PNG snapshots. Existing dist/ and src-tauri/target/release/ outputs were regenerated. No new dependencies or shared tools.
+
+- Native and magnetic style review reused project-local src-tauri/target/style-review/ for native*.mjs, scenes-motion.mjs, native*.png, mini-*.png, Lyricz-scenes.html and the Edge test profile (profile6). Rebuilt dist/ and src-tauri/target/release/ in place. No new packages or shared tools.

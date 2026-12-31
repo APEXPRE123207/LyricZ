@@ -1,3 +1,5 @@
+import { NativeStage } from "./NativeStage";
+import { wordScore } from "./wordPath";
 import { KineticStage } from "./KineticStage";
 import { kineticStyles } from "./kinetic";
 import { useStageOptions } from "./options";
@@ -108,7 +110,18 @@ function Stage({
   const options = useStageOptions();
   const { speed, amount } = appearance;
   const particle = design === "record" || design === "magnetic-rose";
-  const network = ["web", "branches", "native-design-map"].includes(design);
+  const score = useMemo(
+    () =>
+      particle && current
+        ? wordScore(
+            current,
+            next?.startMs,
+            annotations.get(current.id) ?? empty,
+          )
+        : [],
+    [particle, current, next, annotations],
+  );
+  const network = ["web", "branches"].includes(design);
   const accent =
     appearance.colorMode === "custom" ? options.active : palette?.accent;
   const field = useRef<
@@ -130,15 +143,29 @@ function Stage({
       height = Math.max(1, Math.round(Math.min(980, viewport.height * 0.74)));
     if (c.width !== width) c.width = width;
     if (c.height !== height) c.height = height;
+    const host = c.parentElement!;
+    if (particle && !reduced) host.dataset.magnetic = "ready";
     field.current = particle
-      ? particles(c, current.text, amount, design === "magnetic-rose")
+      ? !reduced
+        ? particles(c, score, amount, design === "magnetic-rose", speed)
+        : undefined
       : routes(c, design, amount);
+    if (!field.current) delete host.dataset.magnetic;
+    function fallback() {
+      delete host.dataset.magnetic;
+    }
+    if (particle) c.addEventListener("webglcontextlost", fallback);
     return () => {
+      c.removeEventListener("webglcontextlost", fallback);
+      delete host.dataset.magnetic;
       field.current?.dispose();
       field.current = undefined;
     };
   }, [
     current,
+    score,
+    speed,
+    reduced,
     design,
     amount,
     viewport,
@@ -215,61 +242,51 @@ function Stage({
         focus,
         reduced ? null : frame.wordProgress,
       );
-      if (
-        particle &&
-        frame.position - start > 0 &&
-        element.style.getPropertyValue("--travel") === "0" &&
-        frame.position - start > 1000 &&
-        (frame.wordProgress ?? 1) > 0.28
-      ) {
-        element.style.setProperty("--cue-word-opacity", "1");
-        return running;
-      }
-      if (!particle)
-        pieces.forEach((piece, i) => {
-          const span = frame.wordProgress ?? (phase * pieces.length) % 1;
-          const order = focus < 0 ? phase * pieces.length : focus + span;
-          const reveal =
-            reduced || (frame.lineProgress === null && focus < 0)
-              ? 1
-              : Math.min(1, Math.max(0, order - i));
+      if (particle) return running;
+      pieces.forEach((piece, i) => {
+        const span = frame.wordProgress ?? (phase * pieces.length) % 1;
+        const order = focus < 0 ? phase * pieces.length : focus + span;
+        const reveal =
+          reduced || (frame.lineProgress === null && focus < 0)
+            ? 1
+            : Math.min(1, Math.max(0, order - i));
 
-          piece.style.setProperty("--reveal", String(reveal));
-          const arrival = wordArrival(
-            frame.position,
-            start,
-            starts[i],
-            i,
-            pieces.length,
-            speed,
-            reduced,
-          );
-          const entry = arrival.toFixed(3);
-          if (piece.style.getPropertyValue("--arrival") !== entry)
-            piece.style.setProperty("--arrival", entry);
-          if (design === "wall" || design.startsWith("codestyle"))
-            piece.style.setProperty(
-              "--typed",
-              String(Math.ceil(reveal * lengths[i]) / lengths[i]),
-            );
-          const distance =
-            i -
-            (focus < 0
-              ? phase * (pieces.length - 1)
-              : focus + (frame.wordProgress ?? 0) - 0.5);
+        piece.style.setProperty("--reveal", String(reveal));
+        const arrival = wordArrival(
+          frame.position,
+          start,
+          starts[i],
+          i,
+          pieces.length,
+          speed,
+          reduced,
+        );
+        const entry = arrival.toFixed(3);
+        if (piece.style.getPropertyValue("--arrival") !== entry)
+          piece.style.setProperty("--arrival", entry);
+        if (design === "wall" || design.startsWith("codestyle"))
           piece.style.setProperty(
-            "--lens",
-            (reduced ? 0 : Math.exp(-distance * distance)).toFixed(3),
+            "--typed",
+            String(Math.ceil(reveal * lengths[i]) / lengths[i]),
           );
-          if (
-            piece.classList.contains("lyric-emoji-anchor") ||
-            ["visual", "fisheye-visual", "butter", "silk"].includes(design)
-          )
-            piece.style.setProperty(
-              "--sway",
-              String(reduced ? 0 : Math.sin(time * 2 + i)),
-            );
-        });
+        const distance =
+          i -
+          (focus < 0
+            ? phase * (pieces.length - 1)
+            : focus + (frame.wordProgress ?? 0) - 0.5);
+        piece.style.setProperty(
+          "--lens",
+          (reduced ? 0 : Math.exp(-distance * distance)).toFixed(3),
+        );
+        if (
+          piece.classList.contains("lyric-emoji-anchor") ||
+          ["visual", "fisheye-visual", "butter", "silk"].includes(design)
+        )
+          piece.style.setProperty(
+            "--sway",
+            String(reduced ? 0 : Math.sin(time * 2 + i)),
+          );
+      });
       const progress = transitionProgress(
         frame.position,
         start,
@@ -277,19 +294,6 @@ function Stage({
         reduced,
         design === "butter" || design === "silk" ? 620 : 350,
       );
-      if (design === "native-design") {
-        const p = transitionProgress(
-          frame.position,
-          start,
-          speed,
-          reduced,
-          400,
-        );
-        element.style.setProperty(
-          "--pop",
-          String((1 - p) ** 2 * Math.cos(p * 4.6)),
-        );
-      }
       element.style.setProperty("--travel", String((1 - progress) ** 2));
       const motion = lineMotion(progress);
       const entrance = previous ? motion.enter : trackMotion(progress);
@@ -344,6 +348,7 @@ function Stage({
     design,
     current,
     previous,
+    score,
     sample,
     reduced,
     speed,
@@ -390,11 +395,6 @@ function Stage({
     return timingAvailable ? null : (
       <p className="lyric-gap">Waiting for playback timing</p>
     );
-  const chat = design === "native-design";
-  const row = chat ? lyrics.lines.indexOf(current) : 0;
-  const history =
-    chat && !compact ? lyrics.lines.slice(Math.max(0, row - 2), row) : [];
-
   return (
     <div
       ref={root}
@@ -406,7 +406,14 @@ function Stage({
             (compact ? 0 : (options.vertical * (viewport.height || 0)) / 100) +
             "px",
           "--power": reduced ? 0 : amount / 100,
-          "--fit": layout.font + "px",
+          "--fit":
+            (particle && !reduced
+              ? Math.min(
+                  layout.font * 1.5,
+                  layout.height * 0.15,
+                  appearance.size * 1.65,
+                )
+              : layout.font) + "px",
           "--stage": layout.height + "px",
         } as CSSProperties
       }
@@ -414,7 +421,7 @@ function Stage({
       aria-label="Synced lyrics"
       data-density={density(compact, viewport)}
     >
-      {particle || network ? (
+      {particle && reduced ? null : particle || network ? (
         <canvas aria-hidden="true" className="lyric-field" />
       ) : (
         <Decor
@@ -423,38 +430,30 @@ function Stage({
           cue={reduced ? 0 : (current?.id ?? 0)}
         />
       )}
-      {chat ? (
-        history.map((line, i) =>
-          line.gap ? null : (
-            <p
-              key={line.id}
-              className="lyric-neighbor"
-              data-right={Math.floor((row - history.length + i) / 2) % 2 === 1}
-              dir="auto"
-            >
-              {text(line)}
-            </p>
-          ),
-        )
-      ) : (
-        <p data-row="//" className="lyric-neighbor lyric-previous" dir="auto">
-          {previous && !previous.gap && text(previous)}
-        </p>
-      )}
+      <p data-row="//" className="lyric-neighbor lyric-previous" dir="auto">
+        {previous && !previous.gap && text(previous)}
+      </p>
       <p
         data-row={String(current.id).padStart(2, "0") + " \u203a"}
-        data-right={chat ? Math.floor(row / 2) % 2 === 1 : undefined}
         className="lyric-current"
         dir="auto"
         key={current.id}
       >
-        {text(current, activeWord)}
+        {particle && !reduced
+          ? score.map((word, i) => (
+              <span key={i}>
+                {i > 0 ? " " : ""}
+                <span className="mag-word">{word.text}</span>
+                {word.emoji && (
+                  <span className="lyric-emoji">{word.emoji}</span>
+                )}
+              </span>
+            ))
+          : text(current, activeWord)}
       </p>
-      {!chat && (
-        <p data-row="+" className="lyric-neighbor lyric-next" dir="auto">
-          {next && !next.gap && text(next)}
-        </p>
-      )}
+      <p data-row="+" className="lyric-neighbor lyric-next" dir="auto">
+        {next && !next.gap && text(next)}
+      </p>
     </div>
   );
 }
@@ -474,7 +473,11 @@ export const renderers = new Map<string, Renderer>(
         render: (props) =>
           props.current &&
           props.document.timing !== "none" &&
-          kineticStyles.includes(definition.id) ? (
+          definition.id.startsWith("native-design") ? (
+            <NativeStage {...props} design={definition.id} />
+          ) : props.current &&
+            props.document.timing !== "none" &&
+            kineticStyles.includes(definition.id) ? (
             <KineticStage {...props} design={definition.id} />
           ) : props.current &&
             props.document.timing !== "none" &&

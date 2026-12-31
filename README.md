@@ -51,8 +51,12 @@ Search or filter styles, favourite the ones you’ll actually use, then tune eac
 
 - **Kinetic Type** includes Ship, Fisheye, Visual, Fisheye Visual, Wall, Butter, Slot Machine and Silk.
 - **Motion Scenes** includes Codestyle, Codestyle Visual, Branches, Web and Constellation.
-- **Magnetic** includes Record and Magnetic Rose.
-- **Native Design** includes Conversation, Transactions, Map and Notifications.
+- **Magnetic** turns spinning vinyl dots or swaying rose petals into words as they’re sung. Move the pointer across either shape to part the dots. Tune **Grooves** for Record or **Particle density** for Magnetic Rose. Reduced motion gives you static lyrics.
+- **Native Design** gives every lyric line a place in the story.
+  - **Conversation** reveals words in blue and charcoal chat bubbles.
+  - **Transactions** turns each line into a simulated payment on Windows. One pretend dollar per word. Finally, a chorus that pays rent.
+  - **Map** takes a walk along an illustrated San Francisco waterfront, dropping a pin for each line. Works offline without a map key.
+  - **Notifications** stacks lyrics under a clock and playback ring. Everything stays inside Lyricz, so your actual inbox gets a break.
 
 **Fisheye**, **Visual** and **Fisheye Visual** keep the previous, current and next lines in view and highlight the sung word. Fisheye bends the outer lines. **Wall** puts you inside a rotating cube of lyrics. Use **Cube depth** to bring more of the side walls into view. **Butter** builds a phrase one word at a time, and **Slot Machine** drops three words at a time. For the closest sync, use enhanced LRC. With line timestamps alone, these six styles estimate the timing of each word.
 

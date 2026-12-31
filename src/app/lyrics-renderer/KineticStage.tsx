@@ -61,7 +61,11 @@ export function KineticStage({
   const last = Math.min(words.length, end + 8);
   const h = viewport.height || 240,
     w = viewport.width || 480;
-  const font = Math.min(size * 1.35, h / (slot || butter ? 3 : 4.6), w * 0.14);
+  const font = Math.min(
+    size * 1.35,
+    h / (butter ? 4.45 : slot ? 3 : 4.6),
+    w * 0.14,
+  );
   const rows = useMemo(() => {
     if (!wall && !butter && !slot) {
       const i = lines.findIndex((l) => l.index === start);

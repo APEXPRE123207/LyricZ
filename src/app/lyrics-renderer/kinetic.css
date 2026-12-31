@@ -36,6 +36,10 @@
   text-transform: uppercase;
 }
 .kinetic[data-design="butter"] .kin-label i {
+  /* Extend the gradient paint box below the baseline without changing the advances. */
+  padding: 0.16em 0.09em 0.28em;
+  margin: -0.16em -0.09em -0.28em;
+  line-height: 1.32;
   background: linear-gradient(
       108deg,
       currentColor 39%,
