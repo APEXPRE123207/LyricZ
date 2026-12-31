@@ -16,8 +16,10 @@ Online lyrics use LRCLIB automatically when a compatible player reports a track.
 
 ### Type collection
 
-- Ship, Fisheye, Visual, Fisheye Visual, Wall, Butter, Slot Machine and Silk use perspective, lens distortion, ribbons, poster type and phrase motion.
-- Codestyle, Codestyle Visual, Branches, Web and Constellation trace cues through text or connected structures.
+- Ship stacks short phrases and lifts each word as it arrives. Adjust Perspective to change the tilt.
+- Constellation draws a line to each new word. A star sparkles when the line arrives.
+- Fisheye, Visual, Fisheye Visual, Wall, Butter, Slot Machine and Silk use lens distortion, ribbons, poster type and phrase motion.
+- Codestyle, Codestyle Visual, Branches and Web trace cues through text or connected structures.
 - Record and Magnetic Rose form words from particles.
 - Conversation, Transactions, Map and Notifications place cues in moving message or route scenes.
 
