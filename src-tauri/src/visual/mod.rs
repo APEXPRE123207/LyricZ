@@ -21,6 +21,7 @@ pub struct View {
     displays: Vec<Display>,
     visibility: Visibility,
     fullscreen: bool,
+    inline_lighting: bool,
     save_revision: u64,
     shortcut: bool,
     suppressed: bool,
@@ -220,10 +221,21 @@ impl Runtime {
         }
     }
 
+    fn inline_lighting(&self) -> bool {
+        matches!((self.desired(0), self.desired(2)),
+            (Some(stage), Some(edge)) if stage.fullscreen && stage.bounds == edge.bounds)
+    }
+
     fn apply_windows(&mut self, app: &AppHandle) {
         self.view.error = None;
         for (role, name) in ROLES.iter().enumerate() {
-            let desired = self.desired(role);
+            // Fullscreen windows can occlude even a topmost transparent overlay.
+            // Paint the rim in the presentation on that monitor only.
+            let desired = if role == 2 && self.inline_lighting() {
+                None
+            } else {
+                self.desired(role)
+            };
             if desired.is_none() && self.view.visibility.active() && self.view.displays.is_empty() {
                 self.view.error = Some("No Windows displays are available".into());
             }
@@ -262,6 +274,7 @@ impl Runtime {
             }
         }
         self.view.fullscreen = self.fullscreen() && self.layouts[0].is_some();
+        self.view.inline_lighting = self.inline_lighting();
     }
 
     fn save_lyrics(&mut self, app: &AppHandle) {
@@ -379,6 +392,9 @@ fn create_or_update(
     if fresh || start_edit {
         if transparent && !layout.editing {
             show_passive(&window)?;
+            // SetWindowPos shows the HWND without activating it. Also show
+            // the WebView2 controller created under the initially hidden HWND.
+            window.as_ref().show()?;
         } else {
             window.show()?;
         }
@@ -684,6 +700,17 @@ mod tests {
             );
         }
         assert!(runtime.desired(2).is_some());
+        assert!(!runtime.inline_lighting());
+        runtime.view.visibility.presentation = true;
+        runtime.view.config.fullscreen = true;
+        assert!(runtime.inline_lighting());
+        let mut other = runtime.view.displays[0].clone();
+        other.id = "secondary".into();
+        other.primary = false;
+        other.bounds.x = 1920;
+        runtime.view.displays.push(other);
+        runtime.view.config.lighting_monitor = Some("secondary".into());
+        assert!(!runtime.inline_lighting());
         assert_eq!(
             ROLES.len(),
             ROLES.iter().collect::<std::collections::HashSet<_>>().len()

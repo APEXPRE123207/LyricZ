@@ -14,6 +14,22 @@
 .bg-layer {
   background: #060608;
 }
+.bg-layer > .bg-art {
+  width: min(54vw, 53dvh, 32rem);
+  height: auto;
+  aspect-ratio: 1;
+  margin: auto;
+  border-radius: 16px;
+  overflow: visible;
+  background: #161519;
+  box-shadow:
+    0 0 3.5rem color-mix(in srgb, var(--album-halo) 54%, transparent),
+    0 0 8rem color-mix(in srgb, var(--album-halo) 32%, transparent);
+}
+.bg-art > .art-engine {
+  overflow: hidden;
+  border-radius: inherit;
+}
 .bg-art canvas {
   object-position: var(--art-pos);
 }

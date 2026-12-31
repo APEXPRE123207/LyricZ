@@ -23,7 +23,8 @@ import { emptyCue, sameCue, sampleFrame } from "./lyrics-renderer/timeline";
 
 export const statuses: Record<string, string> = {
   noTrack: "Play a track to show lyrics",
-  offline: "Online lookup is off. Import an LRC or text file.",
+  offline:
+    "Enable LRCLIB in Lyrics Studio → Lyrics sources, or import an LRC or TXT file.",
   loading: "Looking up lyrics…",
   searching: "Searching LRCLIB…",
   missing: "No lyrics available for this recording",
@@ -104,7 +105,7 @@ function Scene({
 
   useEffect(() => {
     const element = host.current?.closest(
-      ".floating-lyrics, .presentation, .lyrics-preview .sample",
+      ".presentation[data-sky=true] .live-lyrics, .presentation[data-cover]:not([data-cover=none]) .live-lyrics, .floating-lyrics, .presentation, .lyrics-preview .sample",
     );
     if (!element) return;
     const observer = new ResizeObserver(([entry]) => {
@@ -119,7 +120,7 @@ function Scene({
     });
     observer.observe(element);
     return () => observer.disconnect();
-  }, []);
+  }, [appearance.style]);
 
   useEffect(() => {
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
@@ -227,7 +228,9 @@ export function LyricsPreview({
     <div className="live-lyrics">
       <p className="lyric-status">
         {current
-          ? (statuses[state.status] ?? "Lyrics unavailable")
+          ? state.status === "offline" && state.error
+            ? state.error
+            : (statuses[state.status] ?? "Lyrics unavailable")
           : lyrics.error || "Play a track to show lyrics"}
       </p>
     </div>

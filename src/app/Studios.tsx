@@ -1,5 +1,6 @@
 import { useStageOptions, updateStage, rates } from "./lyrics-renderer/options";
 import { Demo } from "./Demo";
+import { NightSky } from "./lyrics-renderer/NightSky";
 import { label } from "./lyrics-renderer/fixture";
 import { useState, type ReactNode } from "react";
 import { lyricStyles } from "./catalogue";
@@ -70,6 +71,9 @@ export function LyricsStudio({
               </button>
             </div>
             <div className="sample">
+              {value.style === "Constellation" && (
+                <NightSky density={value.amounts.Constellation ?? 60} />
+              )}
               {demo ? (
                 <Demo
                   appearance={{
@@ -105,6 +109,12 @@ export function LyricsStudio({
                 patch({ amounts: { ...value.amounts, [value.style]: amount } })
               }
             />
+            {value.style === "Constellation" && (
+              <p className="media-note">
+                More stars fill the night sky and brighten the sparkle at each
+                word.
+              </p>
+            )}
             <Choices
               label="Lyric categories"
               values={groups}

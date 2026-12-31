@@ -8,6 +8,7 @@ import {
 import { lyricGroups } from "../src/app/catalogue.ts";
 import { lyricsIndex } from "../src/app/lyricTiming.ts";
 import {
+  wordArrival,
   interpolate,
   interpolateMotion,
   lineMotion,
@@ -250,4 +251,14 @@ test("small and invalid floating viewports preserve space for the current line",
   for (const width of [0, -1, NaN, Infinity, 250])
     assert.equal(density(true, { width, height: 200 }), "compact");
   assert.equal(density(true, { width: 500, height: 180 }), "normal");
+});
+
+test("word entrances follow real timestamps, rewind, and bound line-only staggering", () => {
+  const arrival = (t) => wordArrival(t, 1000, 1600, 1, 2, 100, false);
+  assert.equal(arrival(1599), 0);
+  assert.ok(arrival(1700) > 0 && arrival(1700) < 1);
+  assert.equal(arrival(1820), 1);
+  assert.equal(arrival(1200), 0);
+  assert.equal(wordArrival(1640, 1000, null, 39, 40, 100, false), 1);
+  assert.equal(wordArrival(1000, 1000, 1700, 1, 2, 100, true), 1);
 });

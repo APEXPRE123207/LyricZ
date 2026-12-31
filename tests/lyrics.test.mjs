@@ -58,14 +58,14 @@ test("paused clock remains still, playback rate resumes projection and offsets a
   assert.equal(currentCue(indexed, position("playing", 300)).word, 1);
 });
 
-test("version 3 migrates artwork settings and calibration with online lookup off", () => {
+test("version 3 migrates artwork settings and calibration with default lyrics lookup", () => {
   const old = defaultSettings();
   delete old.lyricsOnline;
   old.visual.mode = "lyrics";
   old.lyrics.offset = -650;
   const v4 = decodeSettings(JSON.stringify({ version: 3, settings: old }));
   assert.match(v4.notice, /Migrated/);
-  assert.deepEqual(v4.settings.lyricsOnline, { enabled: false, contact: "" });
+  assert.deepEqual(v4.settings.lyricsOnline, defaultSettings().lyricsOnline);
   assert.equal(v4.settings.lyrics.offset, -650);
   assert.equal(v4.settings.visual.mode, "lyrics");
 });

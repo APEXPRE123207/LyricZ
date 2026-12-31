@@ -101,3 +101,7 @@ Enabled Tauri tray-icon and declared windows-sys 0.61.2 directly from the existi
 Project-local source recovery archive and verification outputs are in src-tauri/target/phase10, including isolated WebView2 folders, a debug SQLite file, captures, timing and installer logs. Release SQLite uses existing per-user storage. Rebuilt dist, Cargo debug and release outputs, NSIS scripts and src-tauri/target/release/bundle/nsis. The Tauri icon command wrote staging images under target/phase10/brand. Keep src-tauri/icons/lyricz.svg, lyricz.ico, src-tauri/licenses, sample/Phase-10 and release/Lyricz-0.1.0-RC.
 
 Shared Cargo home now also caches rusqlite 0.44, libsqlite3-sys 0.41 and serde-saphyr 3.2 with transitive dependencies. Tauri downloaded and hash-checked NSIS 3.13 and nsis-tauri-utils 0.6.1 into %LOCALAPPDATA%/tauri/NSIS-3.13 and NSIS-plugins. These are shared bundler caches. No system PATH changes. The temporary installer test path was src-tauri/target/phase10/install.
+
+The immersive artwork layout check used a temporary Edge profile and HTML fixture in src-tauri/target/phase10. The rebuilt executable is at src-tauri/target/release/lyricz.exe.
+
+The playback polish pass uses project-local src-tauri/target/style-review/ for the Edge profile, synthetic visual fixture, screenshots and separate optimized release build. This keeps the running src-tauri/target/release/lyricz.exe intact. No new dependencies or global tools.

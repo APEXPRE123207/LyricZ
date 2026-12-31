@@ -26,7 +26,8 @@ import {
   type Lighting,
 } from "./lighting/model.ts";
 import { initial, validateArt, type Art } from "./artwork/model.ts";
-export const schemaVersion = 10;
+export const schemaVersion = 11;
+export const lyricsProjectUrl = "https://github.com/APEXPRE123207/LyricZ";
 export const themes = ["Dark", "Light", "System"] as const;
 export const motionModes = ["System", "Reduced"] as const;
 export const fonts = ["System sans", "Georgia", "Consolas"] as const;
@@ -61,7 +62,7 @@ export function defaultSettings(): Settings {
     desktop: preferences(null),
     theme: "Dark",
     audio: { ...audioDefaults },
-    lyricsOnline: { enabled: false, contact: "" },
+    lyricsOnline: { enabled: true, contact: lyricsProjectUrl },
     visual: defaultVisual(),
     players: { preferred: null, whitelist: [] },
     accent: "#b6ee87",
@@ -144,11 +145,11 @@ export function validateSettings(value: unknown): Settings {
     visual: validateVisual(data.visual),
     audio: audioPreferences(record(data.audio)),
     lyricsOnline: {
-      enabled: bool(online.enabled, false),
+      enabled: bool(online.enabled, defaults.lyricsOnline.enabled),
       contact:
         typeof online.contact === "string" && online.contact.length <= 200
-          ? online.contact.trim()
-          : "",
+          ? online.contact.trim() || lyricsProjectUrl
+          : lyricsProjectUrl,
     },
     players: {
       preferred: validId(players.preferred) ? players.preferred : null,
@@ -254,6 +255,7 @@ export function decodeSettings(raw: string | null): {
         envelope.version !== 7 &&
         envelope.version !== 8 &&
         envelope.version !== 9 &&
+        envelope.version !== 10 &&
         envelope.version !== schemaVersion) ||
       !envelope.settings ||
       typeof envelope.settings !== "object" ||
@@ -263,6 +265,15 @@ export function decodeSettings(raw: string | null): {
     }
     const settings = validateSettings(envelope.settings);
     const stored = record(envelope.settings);
+    const oldLookup = record(stored.lyricsOnline);
+    if (
+      Number(envelope.version) < 11 &&
+      oldLookup.enabled === false &&
+      !oldLookup.contact
+    ) {
+      // The old default left both fields unset. Migrate that pair once.
+      settings.lyricsOnline.enabled = true;
+    }
     if (Number(envelope.version) < 10) settings.desktop.power = "Custom";
     if (Number(envelope.version) < 7) {
       const g = settings.visual.gradient;

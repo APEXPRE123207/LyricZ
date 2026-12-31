@@ -44,6 +44,9 @@
   height: 100dvh;
   overflow: hidden;
 }
+:root[data-surface="presentation"] {
+  background: #030510;
+}
 
 .presentation {
   position: relative;
@@ -58,6 +61,9 @@
   overflow: auto;
   background: #060608;
   text-align: center;
+}
+.presentation.mode-lyrics {
+  overflow: clip;
 }
 .presentation-header {
   position: absolute;
@@ -335,9 +341,12 @@
 }
 .standalone-cover {
   position: relative;
-  width: min(78vw, 65vh);
+  width: min(54vw, 53dvh, 32rem);
   aspect-ratio: 1;
-  overflow: hidden;
+  border-radius: 16px;
+  box-shadow:
+    0 0 3.5rem color-mix(in srgb, var(--art-glow) 54%, transparent),
+    0 0 8rem color-mix(in srgb, var(--art-glow) 32%, transparent);
 }
 
 .light-left,
@@ -380,4 +389,122 @@
     top: 1rem;
     align-self: start;
   }
+}
+
+/* Keep the album out of the reading area. Both layers share one stage. */
+.presentation:not([data-cover="none"]) {
+  --disc: min(54vw, 53dvh, 32rem);
+  --center: 50%;
+}
+.presentation.mode-lyrics:not([data-cover="none"]):has(.live-lyrics) {
+  --disc: min(48vw, 36dvh, 29rem);
+  --center: 27%;
+}
+.presentation:not([data-cover="none"])
+  :is(.standalone-cover, .bg-layer > .bg-art) {
+  position: absolute;
+  width: var(--disc);
+  height: var(--disc);
+  margin: 0;
+  inset: var(--center) auto auto 50%;
+  translate: -50% -50%;
+}
+.presentation.mode-lyrics:not([data-cover="none"]) .live-lyrics {
+  position: absolute;
+  top: 47%;
+  height: 34dvh;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  background: none;
+}
+.presentation.mode-lyrics:not([data-cover="none"]) .visual-dimmer {
+  background-image: none;
+}
+.presentation.mode-lyrics:not([data-cover="none"]) .presentation-track {
+  bottom: min(10vh, 4.7rem);
+}
+@keyframes album-arrival {
+  from {
+    scale: 0.64;
+  }
+  65% {
+    scale: 1.015;
+  }
+  to {
+    scale: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .presentation[data-reduced="false"] :is(.standalone-cover, .bg-art) {
+    animation: album-arrival 980ms cubic-bezier(0.22, 0.76, 0.24, 1) both;
+  }
+}
+
+/* Keep the monitor perimeter clear for edge lighting. */
+.presentation[data-gradient="true"] .visual-backdrop {
+  mask-image: radial-gradient(
+    ellipse closest-side at 50% var(--center, 50%),
+    #000 17%,
+    rgba(0, 0, 0, 0.55) 48%,
+    transparent 94%
+  );
+}
+.presentation > .light-field {
+  position: fixed;
+  z-index: 5;
+}
+.night-sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 78% 22%, #40387155, transparent 45%),
+    radial-gradient(ellipse at 17% 75%, #17516a44, transparent 42%),
+    linear-gradient(154deg, #020510 16%, #0d1936 46%, #161335 53%, #050716 75%);
+}
+.presentation > .night-sky {
+  z-index: -2;
+}
+.lyrics-preview .sample:has(.night-sky) {
+  isolation: isolate;
+}
+.lyrics-preview .night-sky {
+  z-index: -1;
+}
+.presentation[data-sky="true"]
+  .bg-layer:is(
+    [data-source="Album artwork"],
+    [data-source="Animated artwork"]
+  ) {
+  background: transparent;
+}
+.presentation[data-sky="true"] .bg-layer[data-source="Solid colour"] {
+  opacity: 0.28;
+}
+.presentation.mode-lyrics[data-sky="true"] .live-lyrics {
+  position: absolute;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  width: 96%;
+  height: 78dvh;
+  top: 6%;
+  background: none;
+}
+.presentation.mode-lyrics[data-sky="true"]:not([data-cover="none"]):has(
+    .live-lyrics
+  ) {
+  --disc: min(32vw, 23dvh, 22rem);
+  --center: 15%;
+}
+.presentation.mode-lyrics[data-sky="true"]:not([data-cover="none"])
+  .live-lyrics {
+  top: 27%;
+  height: 56dvh;
+}
+.presentation.mode-lyrics[data-sky="true"] .visual-dimmer {
+  background-image: none;
 }

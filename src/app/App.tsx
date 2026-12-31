@@ -361,6 +361,9 @@ export function App() {
                     }))
                   }
                 >
+                  {visualManager.error && (
+                    <p role="alert">{visualManager.error}</p>
+                  )}
                   {desktop && <LightingOverlayControls {...visualEditor} />}
                 </LightingStudio>
               </>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { isDesktop } from "../platform/desktop";
+import { playbackAnchor } from "./playbackClock";
 import {
   getMedia,
   listenMedia,
@@ -19,7 +20,11 @@ export function useMedia(preferences?: PlayerPreferences) {
     let closed = false;
     function update(snapshot: MediaSnapshot) {
       if (closed) return;
-      const receivedAt = performance.now();
+      const receivedAt = playbackAnchor(
+        performance.now(),
+        Date.now(),
+        snapshot.sampledAtMs,
+      );
       setMedia((previous) =>
         previous && previous.snapshot.revision >= snapshot.revision
           ? previous

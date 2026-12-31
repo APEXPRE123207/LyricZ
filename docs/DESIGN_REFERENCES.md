@@ -41,3 +41,13 @@ Priorities in order — put playback before utilities, widen the cramped stage, 
 ## Phase 10 distribution
 
 Used the [Tauri Windows installer guide](https://v2.tauri.app/distribute/windows-installer/) and the local generated NSIS script to check per-user scope, shortcut creation and data removal flags. WebView binding license from the [upstream project](https://github.com/wravery/webview2-rs). Cargo metadata and the Windows normal dependency tree supplied versions for the included notices.
+
+## Playback polish
+
+Reviewed silent frame samples of the three local recordings. The opening of example.mp4 informed the square cover entrance and halo. The map and conversation sequence in example1.mp4 informed route travel, grouped replies, the fading outline and the 400 ms bubble pivot. The December 27 recording informed the short directional word trail and emphasis. References stay local. Conversation sides are a visual grouping, not speaker identification.
+
+Read the [Codrops typography](https://tympanus.net/codrops/2026/11/10/kinetic-typography-gsap/), [particle](https://tympanus.net/codrops/2019/01/17/interactive-particles-with-three-js/) and [pixel distortion](https://tympanus.net/codrops/2022/01/12/pixel-distortion-effect-with-three-js/) discussions. Applied staggered entrances, curved particle paths and restrained displacement using the existing playback clock and WebGL2 renderer. No third-party animation code, assets or dependencies were added. Instagram video playback was unavailable.
+
+## Ship and Constellation
+
+Sampled broken-lyrics-showcase.mp4, including 3.65-4.45 seconds. Ship used an overshooting perspective stack. The [Instagram reference](https://www.instagram.com/reel/Df_IgoNvtPX/) exposed a thumbnail with a small stacked text block. Playback was inaccessible. Ship now balances a short phrase in place and lifts each word on the playback clock. Constellation uses seeded distant points, a traveling light and a starburst at arrival. Real timestamps take priority. For line-only lyrics, word lengths guide the animation within each cue. No new libraries.

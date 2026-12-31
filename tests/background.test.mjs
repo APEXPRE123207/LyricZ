@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  coverPlacement,
   asset,
   defaults,
   resolve,
@@ -115,4 +116,16 @@ test("saved global default follows profile selection and can be removed", () => 
     resolve({ ...scene, global: null }, null).source,
     "Animated artwork",
   );
+});
+
+test("immersive scenes retain one album while honoring custom media and module opt-out", () => {
+  for (const mode of ["lyrics", "artwork"]) {
+    for (const source of [undefined, "Solid colour", "Album gradient"])
+      assert.equal(coverPlacement(mode, source, true), "foreground");
+    assert.equal(coverPlacement(mode, "Animated artwork", true), "scene");
+    assert.equal(coverPlacement(mode, "Album artwork", false), "none");
+    assert.equal(coverPlacement(mode, "Transparent", true), "none");
+  }
+  assert.equal(coverPlacement("lyrics", "Local video", true), "none");
+  assert.equal(coverPlacement("artwork", "Local video", true), "foreground");
 });

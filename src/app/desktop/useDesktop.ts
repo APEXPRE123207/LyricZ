@@ -239,7 +239,7 @@ export function useDesktop(
             : s.visual.mode === "minimal"
               ? ("lyrics" as const)
               : s.visual.mode,
-        fullscreen: id !== "mini" && s.visual.fullscreen,
+        fullscreen: id === "immersive",
       };
       if (
         id === "immersive" &&

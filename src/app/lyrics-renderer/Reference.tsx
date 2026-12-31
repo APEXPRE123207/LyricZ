@@ -5,6 +5,7 @@ import { density, stageLayout } from "./scene";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import type { Annotation, Line } from "../../platform/lyrics";
 import {
+  wordArrival,
   lineMotion,
   runAnimation,
   trackMotion,
@@ -14,6 +15,7 @@ import {
 import { segmentLine, graphemes } from "./segments";
 import type { CSSProperties } from "react";
 import { Decor } from "./Decor";
+import { WordStage } from "./WordStage";
 import { productionStyles, referenceStyle } from "./registry";
 import type { Renderer, RendererProps } from "./types";
 
@@ -60,6 +62,7 @@ function Text({
       <span
         key={segment.key}
         style={vars}
+        data-token={segment.tokenIndex}
         data-copy={vars ? segment.text : undefined}
         className={`${vars ? "piece " : ""}${segment.emoji ? "lyric-emoji-anchor" : ""}${selected ? " word-current" : ""}`}
       >
@@ -103,17 +106,17 @@ function Stage({
   const options = useStageOptions();
   const { speed, amount } = appearance;
   const particle = design === "record" || design === "magnetic-rose";
-  const network = [
-    "web",
-    "branches",
-    "constellation",
-    "native-design-map",
-  ].includes(design);
+  const network = ["web", "branches", "native-design-map"].includes(design);
   const accent =
     appearance.colorMode === "custom" ? options.active : palette?.accent;
   const field = useRef<
     | {
-        draw: (t: number, p: number, focus: number) => void;
+        draw: (
+          t: number,
+          p: number,
+          focus: number,
+          wordProgress?: number | null,
+        ) => void;
         dispose: () => void;
       }
     | undefined
@@ -165,6 +168,9 @@ function Stage({
               : 31
             : 15;
     const focus = pieces.findIndex((p) => p.classList.contains("word-current"));
+    const starts = pieces.map(
+      (p) => current.tokens[Number(p.dataset.token)]?.startMs,
+    );
     const lengths =
       design === "wall" || design.startsWith("codestyle")
         ? pieces.map((piece) =>
@@ -228,7 +234,12 @@ function Stage({
         );
       if (drifting)
         element.style.setProperty("--drift", String(Math.sin(time * 1.6)));
-      field.current?.draw(time, phase, focus);
+      field.current?.draw(
+        time,
+        phase,
+        focus,
+        reduced ? null : frame.wordProgress,
+      );
       if (
         particle &&
         frame.position - start > 0 &&
@@ -247,13 +258,20 @@ function Stage({
             reduced || (frame.lineProgress === null && focus < 0)
               ? 1
               : Math.min(1, Math.max(0, order - i));
-          if (
-            network ||
-            design === "ship" ||
-            design === "butter" ||
-            design === "silk"
-          )
-            piece.style.setProperty("--reveal", String(reveal));
+
+          piece.style.setProperty("--reveal", String(reveal));
+          const arrival = wordArrival(
+            frame.position,
+            start,
+            starts[i],
+            i,
+            pieces.length,
+            speed,
+            reduced,
+          );
+          const entry = arrival.toFixed(3);
+          if (piece.style.getPropertyValue("--arrival") !== entry)
+            piece.style.setProperty("--arrival", entry);
           if (design === "wall" || design.startsWith("codestyle"))
             piece.style.setProperty(
               "--typed",
@@ -283,7 +301,7 @@ function Stage({
           );
           if (
             piece.classList.contains("lyric-emoji-anchor") ||
-            ["visual", "butter", "silk"].includes(design)
+            ["visual", "fisheye-visual", "butter", "silk"].includes(design)
           )
             piece.style.setProperty(
               "--sway",
@@ -297,6 +315,19 @@ function Stage({
         reduced,
         design === "butter" || design === "silk" ? 620 : 350,
       );
+      if (design === "native-design") {
+        const p = transitionProgress(
+          frame.position,
+          start,
+          speed,
+          reduced,
+          400,
+        );
+        element.style.setProperty(
+          "--pop",
+          String((1 - p) ** 2 * Math.cos(p * 4.6)),
+        );
+      }
       element.style.setProperty("--travel", String((1 - progress) ** 2));
       const motion = lineMotion(progress);
       const entrance = previous ? motion.enter : trackMotion(progress);
@@ -394,11 +425,19 @@ function Stage({
     );
   }
 
+  if (!current)
+    return timingAvailable ? null : (
+      <p className="lyric-gap">Waiting for playback timing</p>
+    );
+  const chat = design === "native-design";
+  const row = chat ? lyrics.lines.indexOf(current) : 0;
+  const history =
+    chat && !compact ? lyrics.lines.slice(Math.max(0, row - 2), row) : [];
+
   return (
     <div
       ref={root}
       data-design={design}
-
       data-long={(current?.text.length ?? 0) > 55}
       style={
         {
@@ -423,30 +462,38 @@ function Stage({
           cue={reduced ? 0 : (current?.id ?? 0)}
         />
       )}
-      <p data-row="//" className="lyric-neighbor lyric-previous" dir="auto">
-        {previous && !previous.gap && text(previous)}
-      </p>
-      {current ? (
-        <p
-          data-row={String(current.id).padStart(2, "0") + " ›"}
-          className="lyric-current"
-          dir="auto"
-          key={current.id}
-        >
-          {text(current, activeWord)}
-        </p>
+      {chat ? (
+        history.map((line, i) =>
+          line.gap ? null : (
+            <p
+              key={line.id}
+              className="lyric-neighbor"
+              data-right={Math.floor((row - history.length + i) / 2) % 2 === 1}
+              dir="auto"
+            >
+              {text(line)}
+            </p>
+          ),
+        )
       ) : (
-        <p className="lyric-gap">
-          {!timingAvailable
-            ? "Waiting for playback timing"
-            : next
-              ? "Instrumental gap"
-              : "Lyrics complete"}
+        <p data-row="//" className="lyric-neighbor lyric-previous" dir="auto">
+          {previous && !previous.gap && text(previous)}
         </p>
       )}
-      <p data-row="+" className="lyric-neighbor lyric-next" dir="auto">
-        {next && !next.gap && text(next)}
+      <p
+        data-row={String(current.id).padStart(2, "0") + " \u203a"}
+        data-right={chat ? Math.floor(row / 2) % 2 === 1 : undefined}
+        className="lyric-current"
+        dir="auto"
+        key={current.id}
+      >
+        {text(current, activeWord)}
       </p>
+      {!chat && (
+        <p data-row="+" className="lyric-neighbor lyric-next" dir="auto">
+          {next && !next.gap && text(next)}
+        </p>
+      )}
     </div>
   );
 }
@@ -463,7 +510,14 @@ export const renderers = new Map<string, Renderer>(
       definition.displayName,
       {
         definition,
-        render: (props) => <Stage {...props} design={definition.id} />,
+        render: (props) =>
+          props.current &&
+          props.document.timing !== "none" &&
+          (definition.id === "ship" || definition.id === "constellation") ? (
+            <WordStage {...props} sky={definition.id === "constellation"} />
+          ) : (
+            <Stage {...props} design={definition.id} />
+          ),
       },
     ]),
 );

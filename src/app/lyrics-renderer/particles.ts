@@ -6,21 +6,30 @@ uniform vec2 motion,bend;
 out float tint;
 void main(){
 float i=float(gl_VertexID),r=point.z;
-float a=i*2.399963+scene.x*motion.x*.095;
+// Keep angular velocity independent of screen resolution.
+float a=i*2.399963+scene.x*.46;
 float radius=.18+.82*floor(r*motion.y*-1.)/max(1.,-motion.y);
-vec2 home=vec2(cos(a),sin(a))*radius;
+float groove=sin(a*3.-scene.x*2.+radius*8.);
+vec2 home=vec2(cos(a),sin(a))*radius*(1.+.012*groove);
 if(motion.y>0.){
-float petal=abs(cos(3.5*a+.28*sin(scene.x)));
-float reach=.08+pow(petal,.43)*(.18+.74*r);
-float twist=a+.20*r+.09*sin(scene.x+r*4.);
+float petal=abs(cos(3.5*a+.28*sin(scene.x)+.66*r));
+float reach=.05+pow(petal,.52)*(.18+.74*r);
+float twist=a+.84*r+.15*sin(scene.x+r*4.);
 home=reach*vec2(cos(twist),sin(twist));
+home*=.95+.05*sin(scene.x*2.2-r*3.);
 }
-home+=bend*.28*length(home);float mixRate=smoothstep(.12*r,.88+.12*r,scene.y);
+home+=bend*.28*length(home);
+// A restrained outer layer keeps the silhouette moving during long cues.
+bool satellite = gl_VertexID % 7 == 0;
+float mixRate=satellite ? 0. : smoothstep(.24*r,.76+.24*r,scene.y);
+float arc=mixRate*(1.-mixRate);
+vec2 tangent=vec2(-home.y,home.x);
 vec2 dst=mix(home*scene.zw,point.xy,mixRate);
-dst+=vec2(cos(a*2.+scene.x),sin(a*3.+scene.x))*(motion.y>0.?.32:.19)*mixRate*(1.-mixRate);
+dst+=tangent*scene.zw*arc*(motion.y>0.?1.8:1.35);
 gl_Position=vec4(dst,0.,1.);
-gl_PointSize=motion.x*(1.+.6*sin(i*31.));
+gl_PointSize=motion.x*(1.+.46*sin(i*31.)+.7*arc);
 tint=.52+.42*cos(2.*a+.5*scene.x)+.2*mixRate;
+if(satellite)tint*=.65;
 }`;
 const fragment = `#version 300 es
 precision mediump float;
@@ -169,7 +178,7 @@ export function particles(
   );
   return {
     draw(time: number, p: number) {
-      const m = Math.min(1, Math.max(0, (0.415 - Math.abs(0.5 - p)) * 4.7));
+      const m = Math.min(1, Math.max(0, (0.46 - Math.abs(0.5 - p)) * 4.3));
       const radius = Math.min(w, h) * 0.93;
       gl.uniform2f(bend, px, py);
       gl.clear(gl.COLOR_BUFFER_BIT);

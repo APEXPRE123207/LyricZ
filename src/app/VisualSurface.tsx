@@ -1,10 +1,12 @@
 import { renderKey, native } from "./desktop/useDesktop";
 import { Backdrop } from "./background/Backdrop";
+import { coverPlacement, resolve } from "./background/model";
 import { playbackPosition } from "./playbackClock";
 import { pendingCover } from "./artwork/model";
 import { Light } from "./lighting/Light";
 import { decodeSettings, settingsKey } from "./settings";
 import { useStageOptions } from "./lyrics-renderer/options";
+import { NightSky } from "./lyrics-renderer/NightSky";
 import {
   useCallback,
   useEffect,
@@ -115,10 +117,12 @@ function Progress({ media }: { media: LiveMedia }) {
 function Presentation({
   config,
   fullscreen,
+  inlineLighting,
   act,
 }: {
   config: VisualConfig;
   fullscreen: boolean;
+  inlineLighting: boolean;
   act: (action: VisualAction) => void;
 }) {
   const { media } = useMedia();
@@ -126,7 +130,19 @@ function Presentation({
   const artId = snapshot?.artworkId ?? null;
   const settings = useSurfaceSettings();
   const useBackdrop = settings.scene.enabled && config.mode !== "minimal";
-  const standalone = config.mode === "artwork" && !useBackdrop;
+  const source = useBackdrop
+    ? resolve(settings.scene, snapshot?.track).source
+    : undefined;
+  const sky =
+    config.mode === "lyrics" &&
+    settings.enabled.Lyrics &&
+    settings.lyrics.style === "Constellation";
+  const placement = coverPlacement(
+    config.mode,
+    source,
+    settings.enabled.Artwork,
+  );
+  const standalone = placement === "foreground";
   const v = settings.artwork;
   const cover = settings.enabled.Artwork && (
     <div
@@ -233,7 +249,15 @@ function Presentation({
   return (
     <main
       className={`presentation mode-${config.mode}`}
-      data-reduced={config.reduced}
+      data-cover={placement}
+      data-sky={sky}
+      data-gradient={source === "Album gradient"}
+      data-reduced={
+        config.reduced ||
+        settings.motion === "Reduced" ||
+        v.reduced ||
+        settings.scene.reduced
+      }
       onPointerMove={wake}
       data-awake={visible}
       style={
@@ -244,11 +268,15 @@ function Presentation({
         } as CSSProperties
       }
     >
+      {sky && (
+        <NightSky density={settings.lyrics.amounts.Constellation ?? 60} />
+      )}
       {useBackdrop && (
         <Backdrop
           settings={settings}
           snapshot={snapshot}
           appearance={config.background}
+          foregroundCover={standalone}
           reduced={config.reduced || settings.motion === "Reduced"}
         />
       )}
@@ -317,6 +345,16 @@ function Presentation({
       )}
       {fullscreen && (
         <span className="presentation-key">Esc exits fullscreen</span>
+      )}
+      {inlineLighting && (
+        <Light
+          settings={settings.lighting}
+          edges={config.gradient.edges}
+          reduced={config.reduced || settings.motion === "Reduced"}
+          playback={snapshot?.active != null ? snapshot.playback : "missing"}
+          album={artId != null ? snapshot?.palette.stops : undefined}
+          audio={settings.audio.enabled && settings.audio.mode === "system"}
+        />
       )}
     </main>
   );
@@ -424,6 +462,11 @@ export function VisualSurface({ role }: { role: SurfaceRole }) {
       />
     );
   return (
-    <Presentation config={view.config} fullscreen={view.fullscreen} act={act} />
+    <Presentation
+      config={view.config}
+      fullscreen={view.fullscreen}
+      inlineLighting={view.inlineLighting}
+      act={act}
+    />
   );
 }

@@ -69,6 +69,25 @@ test("current schema round-trips preferences", () => {
   assert.equal(decodeSettings(encoded).notice, "Loaded local preferences");
 });
 
+test("old empty lyrics setup migrates once and an opt-out stays off", () => {
+  const old = defaultSettings();
+  old.lyricsOnline = { enabled: false, contact: "" };
+  const migrate = () =>
+    decodeSettings(JSON.stringify({ version: 10, settings: old })).settings;
+  const settings = migrate();
+  assert.deepEqual(settings.lyricsOnline, {
+    enabled: true,
+    contact: "https://github.com/APEXPRE123207/LyricZ",
+  });
+  settings.lyricsOnline.enabled = false;
+  assert.equal(
+    decodeSettings(encodeSettings(settings)).settings.lyricsOnline.enabled,
+    false,
+  );
+  old.lyricsOnline.contact = "https://example.com/project";
+  assert.deepEqual(migrate().lyricsOnline, old.lyricsOnline);
+});
+
 test("module toggles preserve all other preferences", () => {
   const initial = defaultSettings();
   const changed = setModule(

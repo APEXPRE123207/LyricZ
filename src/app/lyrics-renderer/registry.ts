@@ -14,7 +14,7 @@ export const controls: Record<
   "Codestyle Visual": "Trace density",
   Branches: "Twigs",
   Web: "Connections",
-  Constellation: "Stars",
+  Constellation: "Star density",
   Ship: "Perspective",
   Fisheye: "Curvature",
   Visual: "Ribbon height",

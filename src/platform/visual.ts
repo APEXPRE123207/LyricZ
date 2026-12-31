@@ -42,6 +42,7 @@ export type VisualView = {
     editing: boolean;
   };
   fullscreen: boolean;
+  inlineLighting: boolean;
   saveRevision: number;
   shortcut: boolean;
   error: string | null;

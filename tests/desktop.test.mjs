@@ -80,6 +80,7 @@ test("portable presets exclude private references and device identifiers", () =>
 });
 test("invalid imports are rejected and consent is local", () => {
   const s = defaultSettings();
+  s.lyricsOnline.enabled = false;
   const remote = defaultSettings();
   remote.audio.enabled = true;
   remote.lyricsOnline.enabled = true;

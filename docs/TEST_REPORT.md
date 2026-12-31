@@ -421,3 +421,45 @@ NOT TESTED in this run — physical multi-monitor and mixed DPI changes, hot unp
 5. Explicit Quit returned 0. No surviving test WebViews or Lyricz processes. Native uninstaller /S returned 0 and removed the test installation, shortcuts and uninstall entry without the data removal flag. Cleared the new test-only install-location key after checking its exact value. Startup was absent. No clean-machine, cross-version or missing-WebView2 scenario was exercised.
 
 Computer Use worked during the initial review, redesigned interface inspection and global Hide All check. After resuming, the native pipe returned “The system cannot find the file specified. (os error 2)” including after reset. Installed UI assertions used local WebView2 instrumentation. No direct notification icon verification. The gallery identifies the shared menu capture as a Phase 9 archive. Current Windows sign-in, sleep, display, Bluetooth, physical click-through and live streaming checks retain the 10B limitations. No public publication or code signing. The standalone build still uses the OS WebView runtime and per-user data, so no portable mode is claimed.
+
+## LRCLIB search fallback
+
+Lyricz uses Windows media sessions for Spotify playback metadata. When an opted-in LRCLIB lookup returns no structured search candidates, it retries with a combined artist and title query. Automatic selection still requires the existing recording checks.
+
+`cargo fmt --manifest-path src-tauri/Cargo.toml --check` passed. `cargo test --manifest-path src-tauri/Cargo.toml --locked --offline lyrics::` passed 21 tests. Live Spotify-to-LRCLIB lookup was not tested.
+
+## Immersive artwork and lyrics setup
+
+The Immersive shortcut opens fullscreen. Album artwork sources render a centered cover with a palette-derived glow. LRCLIB stays opt-in. Enabling it supplies the project homepage if the contact field is empty.
+
+`npm.cmd run check` and `npm.cmd test` passed (67 tests). `cargo build --release --locked --offline --manifest-path src-tauri/Cargo.toml --features tauri/custom-protocol` passed. A headless Edge layout fixture using the production background CSS confirmed square dimensions, centering and an active shadow. The existing Lyricz instance was left running. Native fullscreen and live lyrics lookup were not retested with this build.
+
+## Automatic LRCLIB setup
+
+Settings schema 11 enables online lyrics with the public Lyricz project URL. The previous disabled setting with an empty contact migrates to this default. An opt-out saved in schema 11 survives reload and configuration import. Existing custom contacts are preserved.
+
+`npm.cmd run check` and `npm.cmd test` passed, including all 68 frontend tests. Both LRCLIB v2 search forms returned HTTP 200 with the built-in user agent on synthetic queries. Live track matching and synchronization were not exercised.
+
+## Playback polish and cover visibility
+
+- `npm.cmd test` passed 70 tests including bounded entrance timing, seeking and cover placement. `npm.cmd run check` passed formatting, lint, TypeScript and the production build. `git diff --check` passed.
+- `cargo fmt --manifest-path src-tauri/Cargo.toml --check` emitted no differences. `cargo test --offline --locked --manifest-path src-tauri/Cargo.toml --quiet` passed 50 tests.
+- Sampled frames from all three local reference videos without audio. Headless Edge fixtures checked text bounds and reduced motion for ten kinetic and console styles. A synthetic canvas test sampled Map, Branches, Web, Constellation, Record and Magnetic Rose at 5%, 48% and 92%. All reproduced the middle frame after seeking back. Both particle programs returned zero WebGL errors.
+- `node src-tauri/target/style-review/check.mjs art-1 art-4 lyrics-8100 lyrics-9750 album-10400` rendered the ten artwork and nineteen lyric styles at two times plus a conversation example. Inspected the resulting grids. A simulated Windows JPEG with a visible title initially produced blank album scenes in Edge. Removed the extra frame gate and kept the first artwork buffer visible. Rechecked `live-lyrics live-gap live-cover` with the same script. The cover and halo appeared in each and timed gaps showed no lyric text. One Edge process timed out after writing its screenshot. The repeat completed normally. The solid background test also showed the cover.
+- The running app was left untouched. Computer Use returned an unrelated visible surface for the Lyricz window. Native Spotify thumbnail recovery, multi-monitor presentation and sustained hardware performance are unverified.
+- `cargo build --release --locked --offline --manifest-path src-tauri/Cargo.toml --target-dir src-tauri/target/style-review --features tauri/custom-protocol` passed. The final optimized executable is 16,652,800 bytes.
+
+## Ship and Constellation playback
+
+- Sampled frames of broken-lyrics-showcase.mp4. The lower scrollbar appeared at 4, 9.33 and 12 seconds. No audio synchronization measurement.
+- npm.cmd test passed 74 tests covering both whitespace conventions, emoji, word timing, seeded positions and seekable connector progress. The first run caught missing style and density attributes. Restored both and retained the original tests.
+- node src-tauri/target/style-review/check.mjs ship-10450 sky-9940 sky-10070 rendered synthetic word-timed screenshots in Edge. Confirmed stacked phrases and the connector just before and after a destination sparkle.
+- node src-tauri/target/style-review/motion.mjs ran synthetic line-timed playback at 1280 by 720 in headless Edge. Ship recorded 856 animation callbacks over 5983 ms and Constellation 863 over 5969 ms. Both had a 7 ms p95 callback interval and zero scrollbar or missing-label samples. These are browser callbacks, not measured GPU presentations. Live Spotify and native display timing remain unverified.
+- After correcting Markdown formatting, `npm.cmd run check` and `cargo build --release --locked --offline --manifest-path src-tauri/Cargo.toml --target-dir src-tauri/target/style-review --features tauri/custom-protocol` passed.
+
+## Night sky, lighting and clock correction
+
+- npm.cmd test passed 75 tests including playback projection for delayed snapshots. npm.cmd run check passed. cargo fmt --manifest-path src-tauri/Cargo.toml --check and cargo test --offline --locked --manifest-path src-tauri/Cargo.toml --quiet passed (50 tests), including same-display versus second-display lighting routing.
+- Headless Edge screenshots from node src-tauri/target/style-review/check.mjs showed the initial gradient mask was ignored. After correction, gradient-11070 and plain-11070 showed a local halo, dark edges, stars, a larger word area and visible lighting. desktop-11050 exercised the separate edge renderer.
+- node src-tauri/target/style-review/motion.mjs injected a canvas gradient failure and dispatched contextrestored during synthetic line playback. Across 852 callbacks over 5.91 seconds, three lines appeared with no missing labels, scrollbars or uncaught errors. The intermittent native white screen was not reproduced. Live Spotify timing, real WebView2 context loss and desktop overlay stacking on Windows remain unverified.
+- `cargo build --release --locked --offline --manifest-path src-tauri/Cargo.toml --features tauri/custom-protocol --quiet` passed. Output is src-tauri/target/release/lyricz.exe.

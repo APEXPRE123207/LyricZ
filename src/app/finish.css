@@ -332,18 +332,11 @@
 }
 
 /* All motion here follows the cue clock, including reverse seeks. */
-.production[data-design="ship"] .lyric-current {
-  transform-style: preserve-3d;
-  perspective: 11em;
-}
-.production[data-design="ship"] .piece {
-  translate: 0 0 calc((var(--lens) - 0.5) * var(--power) * 0.7em);
-  opacity: calc(0.58 + 0.42 * var(--reveal));
-}
 .production:is([data-design="fisheye"], [data-design="fisheye-visual"]) .piece {
-  scale: calc(1 - 0.1 * var(--arc) * var(--power))
-    calc(1 + 0.32 * var(--lens) * var(--power));
-  rotate: y calc(var(--tilt) * var(--power) * -30deg);
+  scale: calc(1 - 0.08 * var(--arc) * var(--power))
+    calc(1 + 0.18 * var(--lens) * var(--power));
+  rotate: y calc(var(--tilt) * var(--power) * (-26deg - 25deg * var(--trail)));
+  translate: 0 calc(var(--approach) * 0.22em);
 }
 .production[data-design="visual"] .scenery {
   stroke-dasharray: 90 12;
@@ -354,8 +347,9 @@
   font-weight: 850;
 }
 .production[data-design="butter"] .piece {
-  scale: calc(1 + 0.055 * var(--lens)) calc(1 - 0.15 * var(--lift));
-  rotate: calc(var(--lift) * var(--wave) * 9deg);
+  scale: calc(1 + 0.075 * var(--trail))
+    calc(1 - 0.18 * var(--approach) - 0.07 * var(--trail));
+  rotate: calc(var(--approach) * var(--wave) * 9deg);
 }
 .production[data-design="slot-machine"] .piece {
   border-block: 1px solid #ffffff33;
@@ -366,13 +360,11 @@
     #06061f55
   );
   border-radius: 0.12em;
+  box-shadow: inset 0 calc(-0.065em * var(--lens)) var(--ink);
 }
 .production[data-design="silk"] .lyric-current {
   scale: calc(1.04 - 0.12 * var(--lift));
   text-shadow: 0 0.1em 0.42em #020314aa;
-}
-.production[data-design^="codestyle"] .word-current {
-  box-shadow: inset 0 -0.08em var(--ink);
 }
 .production[data-design="codestyle-visual"] .scenery {
   stroke-dasharray: 9 5;
@@ -403,6 +395,15 @@
   scale: none;
   translate: none;
 }
+.live-lyrics[data-motion="reduced"] .production .piece {
+  opacity: 1;
+  mask-image: none;
+}
+.production[data-long="true"] .lyric-current .piece {
+  rotate: none;
+  scale: none;
+  translate: none;
+}
 
 .mode-lyrics:has(.live-lyrics) .visual-dimmer {
   background-image: radial-gradient(
@@ -415,9 +416,4 @@
   text-shadow:
     0 1px 4px #000,
     0 3px 12px #0009;
-}
-.mode-lyrics
-  .production[data-design="constellation"]
-  .piece:not(.word-current) {
-  opacity: max(0.64, var(--reveal));
 }

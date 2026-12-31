@@ -2,6 +2,7 @@ import { useState } from "react";
 import { isDesktop } from "../platform/desktop";
 import { editLyrics, type Edit, type LyricsState } from "../platform/lyrics";
 import { statuses } from "./LiveLyrics";
+import { lyricsProjectUrl } from "./settings";
 import { Panel, Range, Toggle } from "./ui";
 import type { LiveLyrics } from "./useLyrics";
 
@@ -73,11 +74,20 @@ export function LyricsControls({
         <Toggle
           label="Enable online lookup with LRCLIB"
           checked={online.enabled}
-          onChange={(enabled) => changeOnline({ ...online, enabled })}
+          onChange={(enabled) =>
+            changeOnline({
+              ...online,
+              enabled,
+              contact:
+                enabled && !online.contact.trim()
+                  ? lyricsProjectUrl
+                  : online.contact,
+            })
+          }
         />
         <p className="media-note">
-          Online lookup sends track metadata to LRCLIB. A project homepage or
-          contact email identifies the client.
+          Online lookup sends track metadata to LRCLIB. Lyricz uses its project
+          homepage to identify requests by default. You can edit it below.
         </p>
         {online.enabled && (
           <label className="field">
@@ -90,7 +100,7 @@ export function LyricsControls({
               onBlur={(event) =>
                 changeOnline({
                   ...online,
-                  contact: event.currentTarget.value.trim(),
+                  contact: event.currentTarget.value.trim() || lyricsProjectUrl,
                 })
               }
               onKeyDown={(event) => {

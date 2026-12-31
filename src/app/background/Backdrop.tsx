@@ -24,6 +24,7 @@ import { animate, grain } from "./motion";
 import "./background.css";
 
 type Props = {
+  foregroundCover?: boolean;
   settings: Settings;
   appearance: Background;
   snapshot?: MediaSnapshot;
@@ -123,10 +124,7 @@ function Layer({
     }
     if (art) {
       void loadCover(cover).then(() => {
-        if (!cancelled)
-          requestAnimationFrame(() => {
-            if (!cancelled) ready();
-          });
+        if (!cancelled) ready();
       });
     } else if (key === "")
       queueMicrotask(() => {
@@ -197,7 +195,7 @@ function Layer({
         />
       )}
       {c.source === "Local image" && <img alt="" style={style} />}
-      {art && settings.enabled.Artwork && (
+      {art && settings.enabled.Artwork && !item.foregroundCover && (
         <div
           className="bg-art"
           style={
@@ -206,6 +204,7 @@ function Layer({
               transformOrigin: pos,
               opacity: a.opacity / 100,
               "--art-pos": pos,
+              "--album-halo": colors[1] ?? "#7760bb",
             } as CSSProperties
           }
         >
@@ -334,7 +333,12 @@ export function Backdrop(props: Props) {
               ? "loading"
               : "ready"
         }
-        style={{ filter, opacity: b.opacity / 100 }}
+        style={{
+          filter: art
+            ? `saturate(${b.saturation}%) contrast(${v.contrast}%) brightness(${v.brightness}%)`
+            : filter,
+          opacity: art ? 1 : b.opacity / 100,
+        }}
       >
         {[...(back && back.id !== id ? [back] : []), item].map((layer) => {
           const active = layer.id === id;
@@ -343,7 +347,9 @@ export function Backdrop(props: Props) {
               key={layer.id}
               className="bg-buffer"
               style={{
-                opacity: active && pending ? 0 : 1,
+                // Never hide the first cover behind a second animation frame.
+                // Keep a previous scene visible while its replacement decodes.
+                opacity: active && pending && (back || !art) ? 0 : 1,
                 animation:
                   !pending && previous && ms
                     ? (active
@@ -368,7 +374,9 @@ export function Backdrop(props: Props) {
         className="visual-dimmer"
         style={
           {
-            backgroundColor: "rgb(0 0 0 / " + b.dim / 100 + ")",
+            backgroundColor: art
+              ? "transparent"
+              : "rgb(0 0 0 / " + b.dim / 100 + ")",
             "--reading-shade": readingShade(
               choice.source === "Solid colour" ? [choice.color] : colors,
               b.dim,

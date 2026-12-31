@@ -53,6 +53,16 @@ export function LightingStudio({
             checked={visible}
             onChange={toggle}
           />
+          {visible && !settings.visual.gradient.edges.some(Boolean) && (
+            <p className="media-note">
+              All edges are off. Choose at least one under Display and edges.
+            </p>
+          )}
+          {visible && (!v.opacity || !v.brightness) && (
+            <p className="media-note">
+              Raise brightness and opacity to see desktop lighting.
+            </p>
+          )}
           <div className="light-preview">
             <Light
               preview

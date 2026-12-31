@@ -1,6 +1,28 @@
 const plans = new WeakMap<HTMLCanvasElement, HTMLCanvasElement>();
 type Point = { x: number; y: number };
 const tau = Math.PI * 2;
+// Sample the street bends once per cue. Both the painted trail and the
+// location marker use the same distance, including around tight turns.
+function itinerary(points: Point[]) {
+  const stops = [{ ...points[0], distance: 0 }];
+  let distance = 0;
+  for (let i = 1; i < points.length; i++) {
+    const a = points[i - 1],
+      b = points[i];
+    for (let j = 1; j <= 48; j++) {
+      const u = j / 48;
+      const x = a.x + (b.x - a.x) * (u + 0.042 * Math.sin(tau * u));
+      const y =
+        a.y +
+        (b.y - a.y) * u * u * (3 - 2 * u) +
+        Math.sin(tau * u) ** 3 * (b.x - a.x) * 0.072;
+      const last = stops[stops.length - 1];
+      distance += Math.hypot(x - last.x, y - last.y);
+      stops.push({ x, y, distance });
+    }
+  }
+  return { stops, distance };
+}
 export function routes(
   canvas: HTMLCanvasElement,
   design: string,
@@ -37,11 +59,7 @@ export function routes(
         bounds.height,
     };
   });
-  const stars = Array.from({ length: 50 + amount * 2 }, (_, i) => ({
-    x: w * ((i * 0.618034) % 1),
-    y: h * (((i * 73) % 151) / 151),
-    r: 1 + (i % 4),
-  }));
+  const plan = map && points.length > 1 ? itinerary(points) : undefined;
   const width = Math.max(1, Math.min(w, h) / 440);
   function dot(x: number, y: number, r: number, alpha: number, color = accent) {
     ctx!.globalAlpha = alpha;
@@ -118,44 +136,55 @@ export function routes(
   const origin: Point = { x: w * 0.5, y: h * 0.5 };
   return {
     dispose() {},
-    draw(t: number, p: number, focus: number) {
+    draw(t: number, p: number, focus: number, wordProgress?: number | null) {
       ctx.clearRect(0, 0, w, h);
       ctx.globalAlpha = 1;
+      const target =
+        focus >= 0
+          ? focus
+          : Math.min(points.length - 1, Math.floor(p * points.length));
+      const progress =
+        wordProgress ??
+        (focus >= 0 ? 1 : Math.min(1, p * points.length - target));
+      const pulse = Math.sin(Math.PI * progress);
       if (streets) {
         ctx.drawImage(
           streets,
-          -w * (0.12 + (0.14 * p * amount) / 85),
-          -h * (0.34 - (0.13 * p * amount) / 85),
+          -w * (0.2 + 0.0008 * amount * Math.sin(t * 0.31)),
+          -h * (0.3 + 0.0008 * amount * Math.cos(t * 0.31)),
         );
         ctx.lineCap = "round";
-        for (let i = 1; i < points.length; i++) {
-          const a = points[i - 1],
-            b = points[i];
+        ctx.lineJoin = "round";
+        if (plan) {
+          const { stops, distance } = plan;
+          const travel = p * distance;
           ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.bezierCurveTo(b.x, a.y, a.x, b.y, b.x, b.y);
+          for (const stop of stops) ctx.lineTo(stop.x, stop.y);
           stroke(0.76, 8, "#102b45");
-          stroke(0.26, 4);
-          const u =
-            points.length === 2
-              ? p
-              : i === 1
-                ? Math.min(1, p * 2)
-                : Math.max(0, p * 2 - 1);
-          ctx.setLineDash([
-            Math.max(0.01, u * Math.hypot(b.x - a.x, b.y - a.y) * 1.23),
-            w + h,
-          ]);
-          stroke(0.96, 4);
-          ctx.setLineDash([]);
-          if (points.length > 2 && (p < 0.5 ? i !== 1 : i !== 2)) continue;
-          dot(
-            a.x + (b.x - a.x) * (3 * u - 6 * u * u + 4 * u ** 3),
-            a.y + (b.y - a.y) * u * u * (3 - 2 * u),
-            6,
-            1,
-            "white",
-          );
+          stroke(0.36, 4);
+          ctx.beginPath();
+          ctx.moveTo(stops[0].x, stops[0].y);
+          let j = 1;
+          for (; j < stops.length - 1 && stops[j].distance < travel; j++)
+            ctx.lineTo(stops[j].x, stops[j].y);
+          const a = stops[j - 1],
+            b = stops[j];
+          const f =
+            (travel - a.distance) / Math.max(0.001, b.distance - a.distance);
+          const x = a.x + f * (b.x - a.x),
+            y = a.y + f * (b.y - a.y);
+          ctx.lineTo(x, y);
+          stroke(0.22, 11);
+          stroke(1, 4.5);
+          for (const stop of points) dot(stop.x, stop.y, 4, 1, "white");
+          const end = stops[stops.length - 1];
+          dot(end.x, end.y, 7, 1, "#ff605a");
+          dot(end.x, end.y, 3, 1, "white");
+          const wave = (t * 0.85) % 1;
+          dot(x, y, 12 + wave * 20, 0.36 * (1 - wave));
+          dot(x, y, 9, 1, "white");
+          dot(x, y, 6.5, 1, "#247fff");
+          return;
         }
       } else if (web) {
         const count = 10 + Math.round(amount * 0.1);
@@ -171,47 +200,85 @@ export function routes(
         }
         for (let ring = 0; ring < 8; ring++) {
           const radius =
-            (ring + p) * 0.09 * (1 + 0.05 * Math.sin(t * 2 + ring));
+            (ring + 1) * 0.085 * (1 + 0.035 * Math.sin(t * 2 + ring));
+          const ripple = Math.exp(-((progress * 8 - ring) ** 2) * 0.55);
           ctx.beginPath();
           for (let j = 0; j <= count; j++) {
             const angle = (j * tau) / count + t * 0.06;
             const x = w * (0.5 + radius * Math.cos(angle)),
               y = h * (0.5 + radius * Math.sin(angle));
-            ctx.lineTo(x, y);
+            if (!j) ctx.moveTo(x, y);
+            else {
+              const mid = angle - Math.PI / count;
+              const tension = radius * (0.84 + 0.08 * ripple);
+              ctx.quadraticCurveTo(
+                w * (0.5 + tension * Math.cos(mid)),
+                h * (0.5 + tension * Math.sin(mid)),
+                x,
+                y,
+              );
+            }
             if (j % 3 === 0) dotOnPath(x, y);
           }
-          stroke(0.42 * (1 - radius), 0.9);
+          stroke((0.32 + 0.48 * ripple) * (1 - radius), 0.9 + ripple);
         }
-      } else if (!tree) {
-        stars.forEach(({ x, y, r }, i) => {
-          dot(
-            (x + t * r * 3) % w,
-            y + r * Math.sin(i + t),
-            r * 0.5,
-            0.42 + 0.31 * Math.sin(i + t * 1.3),
-            i % 4 ? "white" : accent,
-          );
-        });
       }
       points.forEach(({ x, y }, i) => {
-        const active = i === (map ? 1 : focus),
-          level = active ? 1 : 0.53;
+        const active = i === target,
+          level = active ? 1 : i < target ? 0.67 : 0.32;
         if (tree) {
           const sign = i % 2 ? 1 : -1;
           const trunk = h * (0.5 + 0.38 * sign);
+          const base = w * 0.03,
+            control = x * 0.43;
+          const sampleX = (u: number) =>
+            base * (1 - u) ** 3 +
+            3 * control * u * (1 - u) ** 2 +
+            x * u * u * (3 - 2 * u);
+          const sampleY = (u: number) => trunk + (y - trunk) * u ** 3;
+          const growth = active
+            ? 0.4 + 0.6 * (1 - (1 - progress) ** 3)
+            : i < target
+              ? 1
+              : 0.4;
           ctx.beginPath();
-          ctx.moveTo(w * 0.03, trunk);
-          ctx.bezierCurveTo(x * 0.43, trunk, x, trunk, x, y);
-          stroke(active ? 0.92 : 0.42, active ? 2.6 : 1.45);
+          ctx.moveTo(base, trunk);
+          ctx.bezierCurveTo(control, trunk, x, trunk, x, y);
+          stroke(0.16, 1.2);
+          ctx.beginPath();
+          ctx.moveTo(base, trunk);
+          ctx.bezierCurveTo(
+            base + (control - base) * growth,
+            trunk,
+            base * (1 - growth) ** 2 +
+              2 * control * (1 - growth) * growth +
+              x * growth ** 2,
+            trunk,
+            sampleX(growth),
+            sampleY(growth),
+          );
+          stroke(level * 0.88, active ? 2.6 : 1.45);
           for (let k = 1; k <= 3 + amount / 25; k++) {
-            const u = k * 0.074,
-              tx = x + Math.sin(k * 73 + i) * w * 0.055,
-              ty = y + (trunk - y) * (u + 0.24) + Math.sin(t + i) * 5;
-            line(x, y + (trunk - y) * u, tx, ty, 0.38);
+            const u = 0.97 - k * 0.065;
+            if (u >= growth) continue;
+            const reach = Math.min(1, (growth - u) * 9);
+            const ax = sampleX(u),
+              ay = sampleY(u);
+            const tx =
+                ax +
+                (k % 2 ? 1 : -1) *
+                  reach *
+                  (0.026 + 0.012 * Math.sin(k * 73 + i + t)) *
+                  w,
+              ty = ay + reach * (sign * h * 0.07 + Math.sin(t + i) * 5);
+            ctx.beginPath();
+            ctx.moveTo(ax, ay);
+            ctx.quadraticCurveTo(tx, ay, tx, ty);
+            stroke(level * 0.75);
             dot(
               tx,
               ty,
-              2.4 + (active ? 1.4 : 0),
+              reach * (2.4 + (active ? 1.4 : 0)),
               0.58 + 0.32 * Math.sin(t * 3 + k),
             );
           }
@@ -219,20 +286,26 @@ export function routes(
           const a = points[i - 1] ?? origin;
           line(a.x, a.y, x, y, level, 1.2);
           if (active) {
-            const u = (t * 1.4) % 1;
-            dot(a.x + (x - a.x) * u, a.y + (y - a.y) * u, 3, 0.92, "white");
+            const u = 1 - (1 - progress) ** 3;
+            for (let j = 7; j >= 0; j--) {
+              const d = Math.max(0, u - j * 0.028);
+              dot(
+                a.x + (x - a.x) * d,
+                a.y + (y - a.y) * d,
+                3.7 - j * 0.36,
+                (1 - j / 8) * 0.92,
+                "white",
+              );
+            }
           }
           if (web) line(x, y, w * 0.5, h * 0.5, 0.52);
-          else {
-            const sx = x + w * 0.048 * Math.sin(i * 2 + t * 0.25),
-              sy = y + (i % 2 ? 1 : -1) * h * 0.21;
-            line(x, y, sx, sy, 0.6);
-            dot(sx, sy, 2, 0.92, "white");
-            line(sx - 6, sy, sx + 6, sy, 0.64);
-            line(sx, sy - 6, sx, sy + 6, 0.64);
-          }
         }
-        dot(x, y, (active ? 14 : 8) + Math.sin(t * 3 + i) * 3, 0.15);
+        dot(
+          x,
+          y,
+          (active ? 14 + pulse * 8 : 8) + Math.sin(t * 3 + i) * 3,
+          0.15,
+        );
         dot(x, y, active ? 6 : 3.5, level);
         dot(x, y, 2, 0.9, "white");
       });

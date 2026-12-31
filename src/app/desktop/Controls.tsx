@@ -312,8 +312,8 @@ export function Welcome({ ui }: { ui: Desktop }) {
               player.
             </p>
             <p>
-              Local lyrics work offline. Online lookup sends track metadata to
-              LRCLIB only when you enable it in Lyrics Studio.
+              Online lyrics uses LRCLIB and sends track metadata. Turn it off in
+              Lyrics Studio to use local lyrics only.
             </p>
             <Toggle
               label="Analyze system playback"

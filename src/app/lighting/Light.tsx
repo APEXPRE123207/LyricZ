@@ -87,7 +87,10 @@ function mount(host: HTMLDivElement, initial: Input) {
   function switchToCanvas() {
     renderer?.dispose();
     renderer = undefined;
+    const { width, height } = canvas;
     canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
     host.replaceChildren(canvas);
     output = fallback(canvas);
     host.dataset.backend = "canvas";

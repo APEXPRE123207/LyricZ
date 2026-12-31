@@ -181,7 +181,7 @@ struct Engine {
     metadata_error: Option<String>,
     artwork_error: Option<String>,
     artwork_task: Option<JoinHandle<()>>,
-    artwork_attempted: bool,
+    artwork_attempts: u8,
     artwork_tx: mpsc::Sender<ArtworkResult>,
     artwork_slot: Arc<Semaphore>,
     wake: mpsc::Sender<()>,
@@ -324,7 +324,7 @@ impl Engine {
         if let Some(task) = self.artwork_task.take() {
             task.abort();
         }
-        self.artwork_attempted = false;
+        self.artwork_attempts = 0;
         self.snapshot.artwork_id = None;
         self.snapshot.palette = Palette::default();
         self.snapshot.artwork_status = if self.active.is_some() {
@@ -403,7 +403,12 @@ impl Engine {
             self.track_key = Some(key.clone());
         }
         self.snapshot.track = Some(track);
-        if self.snapshot.artwork_id.is_some() || self.artwork_attempted {
+        // Some players announce a track before the thumbnail stream is readable.
+        // Retry on subsequent metadata refreshes without polling or overlapping reads.
+        if self.snapshot.artwork_id.is_some()
+            || self.artwork_task.is_some()
+            || self.artwork_attempts >= 3
+        {
             return;
         }
         let hit = self
@@ -416,7 +421,7 @@ impl Engine {
         if let Some(art) = hit {
             self.set_artwork(&art);
         } else if let Ok(thumbnail) = properties.Thumbnail() {
-            self.artwork_attempted = true;
+            self.artwork_attempts += 1;
             self.snapshot.artwork_status = "Loading artwork";
             let sender = self.artwork_tx.clone();
             let generation = self.generation;
@@ -674,7 +679,7 @@ async fn serve(publisher: Publisher, mut requests: mpsc::Receiver<Request>) {
         metadata_error: None,
         artwork_error: None,
         artwork_task: None,
-        artwork_attempted: false,
+        artwork_attempts: 0,
         artwork_tx,
         artwork_slot: Arc::new(Semaphore::new(1)),
         wake,

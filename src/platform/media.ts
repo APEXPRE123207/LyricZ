@@ -33,6 +33,7 @@ export type PlaybackClock = {
 };
 export type MediaSnapshot = {
   revision: number;
+  sampledAtMs?: number;
   connected: boolean;
   sessions: PlayerSession[];
   windowsCurrent: number | null;

@@ -244,13 +244,18 @@ impl Provider for Lrclib {
                 Err(error) => return Err(error),
             }
         }
-        let results: Vec<Candidate> = self
+        let mut results: Vec<Candidate> = self
             .get(
                 "/api/v2/search",
                 &[("track_name", &track.title), ("artist_name", &track.artist)],
                 contact,
             )
             .await?;
+        // Some player metadata only matches LRCLIB's combined search.
+        if results.is_empty() {
+            let query = format!("{} {}", track.artist.trim(), track.title.trim());
+            results = self.search(&query, contact).await?;
+        }
         if results.is_empty() {
             return Err(Error::Missing);
         }

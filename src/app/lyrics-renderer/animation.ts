@@ -96,3 +96,26 @@ export function runAnimation(
     if (pending !== undefined) clock.cancel(pending);
   };
 }
+
+// Only enhanced lyrics supply authentic word starts. Line-only cues get a short
+// entrance cascade so the line is readable well before its final syllable.
+export function wordArrival(
+  position: number,
+  lineStart: number,
+  wordStart: number | null | undefined,
+  index: number,
+  count: number,
+  speed: number,
+  reduced: boolean,
+) {
+  const delay = Math.min(65, 420 / Math.max(1, count - 1)) * index;
+  return easeOutCubic(
+    transitionProgress(
+      position,
+      wordStart ?? lineStart + (delay * 100) / Math.max(1, speed),
+      speed,
+      reduced,
+      220,
+    ),
+  );
+}

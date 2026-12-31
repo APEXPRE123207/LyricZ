@@ -14,6 +14,7 @@ use tokio::sync::{mpsc, oneshot};
 #[serde(rename_all = "camelCase")]
 pub struct Snapshot {
     revision: u64,
+    sampled_at_ms: u64,
     connected: bool,
     sessions: Vec<Session>,
     windows_current: Option<u64>,
@@ -46,9 +47,14 @@ impl Publisher {
         {
             let mut shared = self.shared.lock().expect("media state lock");
             snapshot.revision = shared.snapshot.revision;
+            snapshot.sampled_at_ms = shared.snapshot.sampled_at_ms;
             if shared.snapshot == snapshot {
                 return;
             }
+            snapshot.sampled_at_ms = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap_or_default()
+                .as_millis() as u64;
             snapshot.revision += 1;
             shared.snapshot = snapshot.clone();
         }

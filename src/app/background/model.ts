@@ -245,6 +245,23 @@ export function asset(c: Choice) {
 export function fallback(c: Choice): Choice {
   return { ...c, source: "Animated artwork" };
 }
+export function coverPlacement(
+  mode: "minimal" | "lyrics" | "artwork",
+  source: Choice["source"] | undefined,
+  enabled: boolean,
+) {
+  if (!enabled || mode === "minimal" || source === "Transparent") return "none";
+  if (source === "Album artwork" || source === "Animated artwork")
+    return "scene";
+  if (
+    mode === "artwork" ||
+    !source ||
+    source === "Solid colour" ||
+    source === "Album gradient"
+  )
+    return "foreground";
+  return "none";
+}
 export function duration(v: Scene, reduced: boolean) {
   return reduced || v.reduced || v.transition === "Immediate" ? 0 : v.duration;
 }

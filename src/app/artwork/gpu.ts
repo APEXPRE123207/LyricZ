@@ -34,6 +34,8 @@ export function gpu(canvas: HTMLCanvasElement) {
   if (!g.getProgramParameter(program, g.LINK_STATUS))
     throw Error(g.getProgramInfoLog(program) ?? "Link");
   g.useProgram(program);
+  // Alpha masks keep the previous glyph or dot visible wherever quads overlap.
+  g.blendFunc(g.SRC_ALPHA, g.ONE_MINUS_SRC_ALPHA);
   const uniforms = new Map<string, WebGLUniformLocation | null>();
   const u = (name: string) => {
     if (!uniforms.has(name))
@@ -89,9 +91,10 @@ export function gpu(canvas: HTMLCanvasElement) {
       g.uniform1f(u("fade"), fade);
       g.uniform1f(u("t"), animate ? time : 0);
       g.uniform1f(u("amount"), animate ? v.intensity / 100 : 0);
-      g.uniform1f(u("beat"), pulse);
+      g.uniform1f(u("beat"), animate ? pulse : 0);
       g.uniform1f(u("age"), age);
-      g.uniform4f(u("band"), b[0], b[1], b[2], b[3]);
+      if (animate) g.uniform4f(u("band"), b[0], b[1], b[2], b[3]);
+      else g.uniform4f(u("band"), 0, 0, 0, 0);
       g.uniform4f(
         u("grade"),
         v.brightness / 100,
@@ -120,6 +123,15 @@ export function gpu(canvas: HTMLCanvasElement) {
           s === "Original" || s === "Liquid" ? 1 : grid(s, v, Math.min(w, h));
         if (s === "Point Cloud") g.enable(g.DEPTH_TEST);
         else g.disable(g.DEPTH_TEST);
+        if (
+          s === "Microdots" ||
+          s === "Codestyle" ||
+          s === "Headliner" ||
+          s === "Halftone" ||
+          s === "Point Cloud"
+        )
+          g.enable(g.BLEND);
+        else g.disable(g.BLEND);
         g.uniform1f(u("quant"), c.quantize / 100);
         g.uniform1i(u("style"), artworkStyles.indexOf(s));
         g.uniform1f(u("n"), count);

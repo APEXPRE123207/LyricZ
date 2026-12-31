@@ -12,7 +12,7 @@ Start a track in a player exposing Windows media controls. Use Settings → Medi
 
 Lyrics Studio starts with a timed example. Choose Use live lyrics for playback. Enable the separate demo option to use sample lines in visual windows without a track. Import a UTF-8 TXT or LRC file up to 256 KiB for the current track. Enhanced timestamps support word highlighting. Line timing keeps the line clock and plain text stays untimed. Calibration adjusts display time without editing the imported file. A positive offset advances the displayed cue.
 
-For optional online lookup, enable LRCLIB and enter a valid project homepage or contact email. This sends track metadata and the contact to the provider. Check ambiguous results before selecting a match. Use material you are authorized to display.
+Online lyrics use LRCLIB automatically when a compatible player reports a track. Lyricz supplies its public project URL and sends track metadata to the provider. Turn off lookup under Lyrics Studio → Lyrics sources to use local files only. Check ambiguous results before selecting a match. Use material you are authorized to display.
 
 ### Type collection
 
@@ -23,11 +23,17 @@ For optional online lookup, enable LRCLIB and enter a valid project homepage or 
 
 Search by name or filter categories. Emoji frequency is Off, Low, Medium or High. Matching uses English terms and suppresses repetition. Reduced motion limits transitions.
 
+Constellation adds a starry sky in the studio and immersive lyrics. Star density adjusts background stars and the strength of each arrival sparkle. Turn artwork off for the largest lyric area. Custom images and videos can cover the sky. Album gradient fades out around the cover to keep the edges dark.
+
+If one song is consistently late, go to Lyrics Studio → Timing calibration and apply a positive track offset. Try +200 ms first. Line-timed lyrics estimate movement between words. For more accurate word timing use an enhanced LRC for that recording.
+
 ## Lighting, artwork and backgrounds
 
 Lighting Studio offers Ambient Glow, Bass Pulse, Fluid Wave, Spectrum Edge, Orbit, Aurora, Beat Ripple and Minimal Rim. Select edges, monitor, palette and intensity. Ambient runs independently. Music Sync requires Settings → Audio analysis → system output. This includes other system sounds. It cannot isolate one player.
 
 Artwork Studio offers Original, Microdots, Codestyle, Headliner, Stitch, Pixel Art, Halftone, Point Cloud, Liquid and Mosaic. Use the offline example, or play a track with cover art. Enable Compare styles, choose a second style and drag the divider. Double-click to recentre.
+
+For the current album, turn on **Enable artwork** and leave **Use offline artwork** off. Immersive Artwork centers the cover. Immersive Lyrics places it above the words with Automatic's default artwork, album, solid or gradient backgrounds. A selected local image or video takes the stage in lyrics mode. If the player supplies no usable thumbnail, the illustrated landscape is a fallback. Timed breaks leave the lyric area clear.
 
 Choose immersive lyrics or artwork, a presentation monitor and your preferred background. Options include an album gradient, local image or muted local video. If a file moves, select it again. Transparent desktop mode uses separate floating windows. Use edit mode to move lyrics. Drag the Minimal Player by its header. The app leaves the wallpaper and lock screen unchanged.
 
