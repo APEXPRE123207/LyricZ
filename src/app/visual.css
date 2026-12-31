@@ -409,13 +409,18 @@
   inset: var(--center) auto auto var(--cover-x, 50%);
   translate: -50% -50%;
 }
-.presentation.mode-lyrics:not([data-cover="none"]) .live-lyrics {
+.presentation.mode-lyrics:not([data-cover="none"]) .live-lyrics,
+.presentation.mode-lyrics .live-lyrics[data-spatial="true"] {
   position: absolute;
-  top: 47%;
-  height: 34dvh;
+  top: 9%;
+  height: min(76dvh, calc(91dvh - 8rem));
   display: grid;
   align-items: center;
   grid-template-columns: minmax(0, 1fr);
+}
+.presentation.mode-lyrics:not([data-cover="none"]) .live-lyrics {
+  top: 47%;
+  height: 34dvh;
   background: none;
 }
 .presentation.mode-lyrics:not([data-cover="none"]) .visual-dimmer {
@@ -490,7 +495,7 @@
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
   width: 96%;
-  height: 78dvh;
+  height: min(78dvh, calc(94dvh - 8rem));
   top: 6%;
   background: none;
 }
@@ -503,7 +508,7 @@
 .presentation.mode-lyrics[data-sky="true"]:not([data-cover="none"])
   .live-lyrics {
   top: 27%;
-  height: 56dvh;
+  height: min(56dvh, calc(73dvh - 8rem));
 }
 .presentation.mode-lyrics[data-sky="true"] .visual-dimmer {
   background-image: none;
@@ -520,23 +525,29 @@
     transparent 100%
   );
 }
-@media (min-aspect-ratio: 5/4) and (min-width: 720px) {
-  .presentation.mode-lyrics:not([data-cover="none"]):has(
-      .kinetic[data-design="wall"] [data-layout]
-    ) {
-    --cover-x: 25%;
+
+/* Scenes that need depth share a taller stage alongside the sleeve. */
+.presentation.mode-lyrics:not([data-cover="none"]):has(
+    .live-lyrics[data-spatial="true"]
+  ) {
+  --disc: min(48vw, 29dvh, 26rem);
+  --center: 21%;
+  .live-lyrics {
+    top: 38%;
+    height: min(45dvh, calc(62dvh - 8rem));
+  }
+  @media (min-aspect-ratio: 5/4) and (min-width: 720px) {
+    --cover-x: 22%;
     --center: 45%;
-    --disc: min(33vw, 51dvh);
-  }
-  .presentation.mode-lyrics:not([data-cover="none"])
-    .live-lyrics:has(.kinetic[data-design="wall"] [data-layout]) {
-    left: 44%;
-    top: 11%;
-    width: 53%;
-    height: 68dvh;
-  }
-  .presentation.mode-lyrics:not([data-cover="none"])
+    --disc: min(31vw, 48dvh);
+    .live-lyrics {
+      left: 41%;
+      top: 10%;
+      width: 55%;
+      height: min(70dvh, calc(90dvh - 8rem));
+    }
     .kinetic[data-design="wall"]:has([data-layout]) {
-    max-width: 100%;
+      max-width: 100%;
+    }
   }
 }

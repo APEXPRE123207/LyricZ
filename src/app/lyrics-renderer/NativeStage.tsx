@@ -3,7 +3,7 @@ import { runAnimation, unit } from "./animation";
 import { density } from "./scene";
 import { useStageOptions } from "./options";
 import { wordScore } from "./wordPath";
-import { walkPainter } from "./walk";
+import { travelProgress, walkPainter } from "./walk";
 import type { RendererProps } from "./types";
 import "./native.css";
 
@@ -54,7 +54,7 @@ export function NativeStage({
     notice = design.endsWith("notifications");
   const w = viewport.width || 460,
     h = viewport.height || 260;
-  const height = Math.min(h * 0.88, 780);
+  const height = Math.min(h * 0.88, map ? w * 0.96 : Infinity, 780);
   const mini = height < 166 || w < 260;
   const font = Math.min(
     appearance.size * 0.85,
@@ -90,15 +90,21 @@ export function NativeStage({
     if (!el) return;
     const surface = canvas.current;
     if (surface) {
-      surface.width = Math.min(1600, Math.max(1, surface.clientWidth * 1.5));
-      surface.height = Math.min(1200, Math.max(1, surface.clientHeight * 1.5));
+      const cw = Math.round(
+        Math.min(1600, Math.max(1, surface.clientWidth * 1.5)),
+      );
+      if (surface.width !== cw) surface.width = cw;
+      const ch = Math.round(
+        Math.min(1200, Math.max(1, surface.clientHeight * 1.5)),
+      );
+      if (surface.height !== ch) surface.height = ch;
       painter.current ??= walkPainter(surface);
     }
     const labels = el.querySelectorAll<HTMLElement>(".ns-word");
     const passage = el.querySelector<HTMLElement>(".ns-current");
     if (passage) {
       passage.style.removeProperty("font-size");
-      const limit = height * (map ? 0.31 : mini ? 0.56 : 0.4);
+      const limit = height * (map ? 0.21 : mini ? 0.56 : 0.4);
       if (passage.offsetHeight > limit)
         passage.style.fontSize =
           Math.max(0.47, limit / passage.offsetHeight) + "em";
@@ -106,6 +112,13 @@ export function NativeStage({
     const clock = el.querySelector<HTMLElement>(".ns-clock");
     let clockMinute = -1;
     const duration = track?.durationMs || lines.at(-1)?.endMs || 1;
+    const span = Math.max(
+      1,
+      Math.min(
+        lines[index + 1]?.startMs ?? Infinity,
+        current!.endMs ?? lines[index + 1]?.startMs ?? start + 3200,
+      ) - start,
+    );
     let last = -Infinity,
       prior = -1;
     return runAnimation(
@@ -113,15 +126,21 @@ export function NativeStage({
         if (document.hidden) return true;
         if (
           time - last <
-          (rate === "20 FPS" ? 48 : rate === "30 FPS" ? 31 : 14)
+          (rate === "20 FPS" ? 48 : rate === "30 FPS" ? 31 : map ? 0 : 14)
         )
           return true;
         last = time;
         const frame = sample(time);
         const phase = reduced
           ? 1
-          : unit(((frame.position - start) * speed) / (map ? 73000 : 42500));
-        const eased = 1 - (1 - phase) ** 3;
+          : map
+            ? travelProgress(frame.position - start, span, speed)
+            : unit(((frame.position - start) * speed) / 42500);
+        const eased = reduced
+          ? 1
+          : map
+            ? unit((frame.position - start) / 180)
+            : 1 - (1 - phase) ** 3;
         if (phase !== prior) {
           prior = phase;
           el.style.setProperty("--enter", String(eased));
@@ -130,12 +149,7 @@ export function NativeStage({
             (1 - eased) * (0.6 + amount * 0.024) + "em",
           );
           if (surface)
-            painter.current?.(
-              index,
-              lines.length,
-              phase * phase * (3 - 2 * phase),
-              amount / 100,
-            );
+            painter.current?.(index, lines.length, phase, amount / 100);
         }
         if (clock && Math.floor(Date.now() / 60000) !== clockMinute) {
           clockMinute = Math.floor(Date.now() / 60000);
@@ -176,6 +190,7 @@ export function NativeStage({
       },
     );
   }, [
+    current,
     height,
     w,
     rate,
@@ -217,6 +232,7 @@ export function NativeStage({
       style={
         {
           height,
+          maxWidth: map ? height * 1.9 : undefined,
           fontSize: font,
           translate: "0 " + (compact ? 0 : vertical) + "%",
           "--song": progress * 360 + "deg",
@@ -273,20 +289,17 @@ export function NativeStage({
       {map && (
         <div className="ns-map">
           <canvas ref={canvas} aria-hidden="true" />
-          <div className="ns-place">
-            San Francisco <span>· Waterfront</span>
+          <div className="ns-compass" aria-hidden="true">
+            <svg viewBox="0 0 32 32">
+              <path fill="#ff596a" d="M16 3L21 16H11Z" />
+              <path fill="white" d="M16 29L11 16H21Z" />
+            </svg>
           </div>
-          <div className="ns-compass">↑</div>
           <div className="ns-stop">
             <div className="ns-pin-label ns-current" dir="auto">
               {text}
             </div>
-            <div className="ns-pin">
-              <span>{index + 1}</span>
-            </div>
-          </div>
-          <div className="ns-route">
-            WALK / {String(index + 1).padStart(2, "0")} OF {lines.length}
+            <span className="ns-pin" aria-hidden="true" />
           </div>
         </div>
       )}

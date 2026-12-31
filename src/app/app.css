@@ -190,15 +190,6 @@
   .collapsed .nav-label {
     display: none;
   }
-  .sidebar-footer {
-    margin-top: auto;
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.5rem;
-    color: var(--muted);
-    font-size: 0.73rem;
-  }
   .content {
     overflow: auto;
     scrollbar-color: var(--border) transparent;
@@ -217,11 +208,6 @@
     font-size: clamp(1.65rem, 4vw, 2.65rem);
     letter-spacing: -0.045em;
     line-height: 1.12;
-  }
-  .page-heading p {
-    margin-top: 0.48rem;
-    color: var(--muted);
-    font-size: 0.9rem;
   }
   .studio-top {
     display: grid;
@@ -334,8 +320,7 @@
     font-weight: 720;
     letter-spacing: -0.035em;
   }
-  .track p,
-  .module p {
+  .track p {
     color: var(--muted);
     font-size: 0.86rem;
     margin-top: 0.25rem;
@@ -405,27 +390,6 @@
   .style-label {
     justify-self: start;
     margin-top: 0.35rem;
-  }
-  .overview-status {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.65rem;
-    font-size: 0.81rem;
-  }
-  .overview-status > :last-child {
-    color: var(--muted);
-    margin-inline-start: auto;
-  }
-  .status-dot {
-    flex: none;
-    width: 8px;
-    height: 8px;
-    border-radius: 100%;
-    background: var(--muted);
-  }
-  .status-dot[data-ready="true"] {
-    background: #4f9f63;
   }
   .controls {
     display: grid;

@@ -7,6 +7,7 @@ uniform vec2 motion,bend;
 out vec3 dye;
 out float light;
 uniform vec3 ink;
+uniform float firstCue;
 const float tau=6.2831853;
 vec2 polar(float a){return vec2(cos(a),sin(a));}
 void main(){
@@ -19,7 +20,7 @@ void main(){
  float size=.82+.38*k;
  if(!rose){
    float band=floor(fract(v+fract(u*17.21)*.749)*-motion.y);
-   float a=t*.31+u*tau+band*2.39996;
+   float a=t*(.31+.075*k)+u*tau+band*2.39996;
    float radius=.31+.68*band/max(1.,-motion.y-1.);
    if(k<.135)radius=.055+.209*sqrt(v);
    if(k>.947)radius=.998;
@@ -49,7 +50,7 @@ void main(){
      // Overlapping cups spiral out from a tightly curled bud.
      float petal=floor(k*23.);
      float layer=sqrt((petal+.5)/23.);
-     float a=petal*2.39996+sway*.56+.09*sin(t*.9+petal);
+     float a=petal*2.39996+.19*t+sway*.56+.09*sin(t*.9+petal);
      float rim=u>.72?1.:sqrt(u/.72);
      float across=2.*v-1.;
      float reach=layer*(.17+.52*rim*(1.-.51*across*across));
@@ -63,26 +64,34 @@ void main(){
      size*=1.18;
    }
  }
- float span=max(.015,min(.265*scene.y,(point.w-point.z)*.48));
- float p=clamp((t-point.z)/span,0.,1.);
- // Replenish the grooves and petals after each word has settled.
- float refill=smoothstep(1.,2.5,(t-point.z)/span);
- float lock=fixedDot||refill>0.?0.:smoothstep(.24*v,.68+.32*v,p);
- float arc=lock*(1.-lock);
+ // Stagger each stream, drawing from the rotating field ahead of the vocal.
+ float span=max(.035,min((point.z==firstCue?.24:.48)*scene.y,(point.w-point.z)*.76));
+ float lead=min(span*.64,max(0.,point.z-firstCue));
+ float phase=(t-point.z+lead)/span;
+ float gather=smoothstep(.16*v,.82+.18*v,phase);
+ float release=smoothstep(1.+.12*k,2.16+.23*v,phase);
+ float lock=fixedDot?0.:gather*(1.-release);
+ float arc=4.*lock*(1.-lock);
  vec2 origin=home*scene.zw;
  vec2 delta=(origin-bend)/scene.zw;
  float dist=length(delta);
  origin+=delta/max(.001,dist)*(.34*(1.-smoothstep(.0,.43,dist)))*scene.zw;
- vec2 dst=mix(origin,point.xy,lock);
- dst.y+=arc*(.94*sin(i*1.7)+.33)*scene.w;
- dst.x+=arc*.48*cos(i)*scene.z;
+ // Rotate around the spindle or bloom in isotropic coordinates.
+ vec2 hub=rose?vec2(.145*sin(t*1.25)+.075*sin(t*.54),.34):vec2(0.);
+ vec2 local=origin/scene.zw-hub;
+ float a=(.32+.15*u)*tau*(release>0.?-lock:lock);
+ vec2 spin=polar(a);
+ vec2 whirl=mat2(spin.x,spin.y,-spin.y,spin.x)*local;
+ vec2 dst=mix(hub+whirl,point.xy/scene.zw,lock);
+ dst+=arc*(.04+.055*v)*polar(a+u*tau);
+ dst*=scene.zw;
  gl_Position=vec4(dst,0.,1.);
- gl_PointSize=motion.x*mix(size,1.32,lock)*(1.+arc);
+ gl_PointSize=motion.x*mix(size,1.32,lock)*(1.+.28*arc);
  dye=mix(dye,mix(ink,vec3(1.),.84),lock);
  // Hand off to crisp native text after the particles land.
  float underText=smoothstep(.09,.42,abs(home.y-(rose?.33:0.)));
- light=mix(brightness*(.32+.65*underText),1.,lock)*(1.-lock*smoothstep(.73,1.,p));
- if(!fixedDot&&refill>0.)light*=refill;
+ light=mix(brightness*(.32+.65*underText),1.,lock)*(1.-.92*lock*smoothstep(.74,1.,phase));
+
 }`;
 const fragment = `#version 300 es
 precision mediump float;
@@ -153,7 +162,7 @@ export function particles(
 
   mask.width = w;
   mask.height = h;
-  const ctx = mask.getContext("2d")!;
+  const ctx = mask.getContext("2d", { willReadFrequently: true })!;
   const box = canvas.getBoundingClientRect();
   if (!box.width || !box.height || !score.length) return;
   ctx.scale(w / box.width, h / box.height);
@@ -274,16 +283,35 @@ export function particles(
     rgb[2] / 255,
   );
   const labels = Array.from(words);
+  gl.uniform1f(
+    gl.getUniformLocation(program, "firstCue"),
+    score[0].start * 0.001,
+  );
   const field = {
     draw(time: number) {
       lastTime = time;
       for (const [i, label] of labels.entries()) {
         const elapsed = time * 1000 - score[i].start;
-        const landing = Math.min(
-          26500 / speed,
-          (score[i].end - score[i].start) * 0.48,
+        const span = Math.max(
+          35,
+          Math.min(
+            (i === 0 ? 24000 : 48000) / speed,
+            (score[i].end - score[i].start) * 0.76,
+          ),
         );
-        const formed = elapsed >= landing * 0.76;
+        const phase =
+          (elapsed + Math.min(span * 0.64, score[i].start - score[0].start)) /
+          span;
+        const formed = phase >= 0.68;
+        if (!label.dataset.wrap) {
+          const alpha = Math.min(1, Math.max(0, (phase - 0.61) / 0.33)).toFixed(
+            3,
+          );
+          if (label.dataset.alpha !== alpha) {
+            label.style.opacity = alpha;
+            label.dataset.alpha = alpha;
+          }
+        }
         const active = formed && time * 1000 < score[i].end;
         if (label.hasAttribute("data-sung") !== active)
           label.toggleAttribute("data-sung", active);
@@ -311,6 +339,10 @@ export function particles(
       gl.drawArrays(gl.POINTS, 0, used ? count : 0);
     },
     dispose() {
+      for (const label of labels) {
+        label.style.removeProperty("opacity");
+        delete label.dataset.alpha;
+      }
       if (request) cancelAnimationFrame(request);
       paragraph.style.removeProperty("font-size");
       parent.removeEventListener("pointermove", move);

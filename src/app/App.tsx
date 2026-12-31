@@ -50,27 +50,21 @@ import { AudioPanel, useAudioConfig } from "./AudioPanel";
 const pages = {
   Overview: {
     icon: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
-    description: "Playback and your visual modules in one place.",
   },
   "Lyrics Studio": {
     icon: "M3 6h18M3 12h13M3 18h8M19 15v6m-3-3h6",
-    description: "Choose a lyric style and tune its appearance and timing.",
   },
   "Lighting Studio": {
     icon: "M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2M12 7a5 5 0 1 0 .01 0",
-    description: "Set the color and response of your ambient lighting.",
   },
   "Artwork Studio": {
     icon: "M3 3h18v18H3zM3 17l6-6 4 4 3-3 5 5M15 7h1v1h-1z",
-    description: "Choose how album artwork will appear.",
   },
   Settings: {
     icon: "M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7zM13 15h4v4h-4z",
-    description: "Personalize Lyricz and manage local preferences.",
   },
   Diagnostics: {
     icon: "M2 12h5l3-8 4 16 3-8h5",
-    description: "Inspect the desktop connection and local settings.",
   },
 } as const;
 
@@ -278,13 +272,6 @@ export function App() {
               </button>
             ))}
           </nav>
-          <div className="sidebar-footer">
-            <span
-              className="status-dot"
-              data-ready={connection === "Backend connected"}
-            />
-            <span className="nav-label">{connection}</span>
-          </div>
         </aside>
         <main key={page} className="content">
           <div className="page">
@@ -297,22 +284,29 @@ export function App() {
             {ui.errors.length > 0 && (
               <small role="alert">Shortcut conflict · {ui.errors[0]}</small>
             )}
+            {page !== "Diagnostics" && connection === "Backend unavailable" && (
+              <small role="alert">
+                Desktop connection lost. Check Diagnostics.
+              </small>
+            )}
+            {page !== "Diagnostics" &&
+              (status === "Local storage write failed" ||
+                status === "Session only") && (
+                <small role="alert">
+                  Settings cannot be saved on this device.
+                </small>
+              )}
             <header className="page-heading">
               <h1>{page}</h1>
-              <p>{pages[page].description}</p>
             </header>
             {!ui.hidden && page === "Overview" && (
               <>
                 <NowPlaying media={media} />
                 <Quick ui={ui} />
                 <Overview
-                  {...{
-                    settings: visibleSettings,
-                    toggle,
-                    connection,
-                    status,
-                    media,
-                  }}
+                  settings={visibleSettings}
+                  toggle={toggle}
+                  media={media}
                 />
                 {desktop && <PresentationControls {...visualEditor} />}
               </>
@@ -592,25 +586,16 @@ export function App() {
 function Overview({
   settings,
   toggle,
-  connection,
-  status,
   media,
 }: {
   settings: Settings;
   toggle: (module: (typeof modules)[number], enabled: boolean) => void;
-  connection: string;
-  status: string;
   media?: LiveMedia;
 }) {
   const style = {
     Lyrics: styleLabel(settings.lyrics.style),
     Lighting: settings.lighting.effect,
     Artwork: settings.artwork.style,
-  };
-  const descriptions = {
-    Lyrics: "Synchronized typography",
-    Lighting: "Ambient effects",
-    Artwork: "Album visualization",
   };
   const destinations = { Lyrics: "≋", Lighting: "✧", Artwork: "▧" };
   return (
@@ -635,20 +620,11 @@ function Overview({
                 checked={settings.enabled[module]}
                 onChange={(value) => toggle(module, value)}
               />
-              <p>{descriptions[module]}</p>
               <span className="style-label">{style[module]}</span>
             </Panel>
           ))}
         </div>
       </section>
-      <Panel className="overview-status">
-        <span
-          className="status-dot"
-          data-ready={connection === "Backend connected"}
-        />
-        <strong>{connection}</strong>
-        <span>{status}</span>
-      </Panel>
     </>
   );
 }

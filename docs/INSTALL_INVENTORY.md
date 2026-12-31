@@ -115,3 +115,14 @@ Cube and three-line checks reused src-tauri/target/style-review/ for project-loc
 The magnetic and cover review reused the project-local src-tauri/target/style-review/ directory and test profiles for mag*.mjs, cubecover.mjs, portrait.mjs, HTML fixtures (including Magnetic-preview.html) and PNG snapshots. Existing dist/ and src-tauri/target/release/ outputs were regenerated. No new dependencies or shared tools.
 
 - Native and magnetic style review reused project-local src-tauri/target/style-review/ for native*.mjs, scenes-motion.mjs, native*.png, mini-*.png, Lyricz-scenes.html and the Edge test profile (profile6). Rebuilt dist/ and src-tauri/target/release/ in place. No new packages or shared tools.
+
+- The four motion styles reuse project-local src-tauri/target/style-review/ for type*.mjs, motion and long-motion HTML fixtures, Lyricz-motion.html, _motion-_.png and the existing Edge profile6. Reused dist/ and src-tauri/target/release/. No packages or global tools added.
+
+- The eight-style playback check reused the project-local Edge profile and generated flow scripts, screenshots and Lyricz-flow.html under src-tauri/target/style-review/. Existing dist/ and src-tauri/target/release/ outputs were reused. No new tools or packages.
+- The before/after timing check also wrote pace.mjs, pace-preview.mjs and Lyricz-pace.html under the same project-local style-review directory.
+
+- The editor and wider map preview reused the same local build paths and profile with journey scripts, screenshots, journey.html and Lyricz-journey.html under src-tauri/target/style-review/. No new dependencies.
+
+- Street alignment and Overview checks use the existing project-local src-tauri/target/style-review/ area for street scripts, preview HTML, screenshots and Edge profile. No new packages or tools.
+- A separate local copy of the linked executable and licenses remains in src-tauri/target/release/street-map/ from a locked executable retry. Use the later standard release/lyricz.exe.
+- Album comparisons, gallery HTML, fixture scripts, screenshots and isolated Edge profiles remain under the project-local src-tauri/target/style-review/ directory. Rebuilt dist/ and src-tauri/target/release/ using installed tools.

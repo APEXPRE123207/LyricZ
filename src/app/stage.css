@@ -361,72 +361,8 @@
   font-size: 0.38em;
   transform: translateX(calc(var(--drift) * 0.55em));
 }
-/* Console traces */
-.production[data-design^="codestyle"] {
-  padding: 0.68em;
-  background: linear-gradient(95deg, #07121cee, transparent);
-  border: 0;
-  border-radius: 0;
-  gap: 0.34em;
-}
-.production[data-design^="codestyle"] .lyric-current {
-  font-size: 0.8em;
-  background: none;
-}
-.production[data-design^="codestyle"] .piece {
-  --type-direction: to right;
-  --cursor: calc(100% * var(--typed, 1));
-  position: relative;
-  mask-image: linear-gradient(
-    var(--type-direction),
-    black var(--cursor),
-    #0005 var(--cursor)
-  );
-  text-shadow: none;
-  transform: none;
-}
-.production[data-design^="codestyle"] .piece:dir(rtl) {
-  --type-direction: to left;
-}
-.production[data-design^="codestyle"] .piece::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  inset-inline-start: max(0px, calc(var(--cursor) - 0.12em));
-  bottom: 0.04em;
-  height: 0.1em;
-  width: 0.36em;
-  background: var(--ink);
-  opacity: calc(var(--power) * var(--lens));
-  box-shadow: 0 0 0.16em var(--ink);
-}
-.production[data-design="codestyle-visual"] .piece {
-  transform: translateY(calc(var(--trail) * -0.08em));
-  text-shadow:
-    calc(var(--trail) * -0.1em) 0 0 #6affff77,
-    calc(var(--trail) * 0.1em) 0 0 #ff739d77;
-}
-.production[data-design^="codestyle"] .lyric-current:before {
-  content: attr(data-row) "  ";
-  letter-spacing: 0.03em;
-  opacity: 0.92;
-}
-.production[data-design="codestyle-visual"] {
-  padding-right: 26%;
-  transform: perspective(16em) rotateY(calc(var(--power) * 8deg));
-}
-.production[data-design="codestyle-visual"] .piece .lyric-emoji {
-  font-size: 1em;
-}
-.production[data-design="codestyle-visual"] .scenery {
-  transform: scale(calc(0.78 + 0.18 * var(--pulse)))
-    rotate(calc(var(--phase) * 60deg));
-  opacity: 0.82;
-}
 /* The canvas and word markers share a coordinate system */
 .production:is(
-  [data-design="branches"],
-  [data-design="web"],
   [data-design="native-design-map"],
   [data-design="magnetic-rose"]
 ) {
@@ -434,41 +370,9 @@
   padding: 0;
   gap: 1.24em;
 }
-.production:is(
-    [data-design="branches"],
-    [data-design="web"],
-    [data-design="native-design-map"],
-    [data-design="magnetic-rose"]
-  )
+.production:is([data-design="native-design-map"], [data-design="magnetic-rose"])
   :is(.piece, p) {
   transform: none;
-}
-.production:is([data-design="branches"], [data-design="web"]) .piece {
-  opacity: calc(0.36 + 0.64 * var(--reveal));
-}
-.production[data-design="branches"] .lyric-current {
-  text-align: center;
-}
-.production[data-design="branches"] .lyric-next {
-  text-align: end;
-}
-.production[data-design="branches"] .piece:nth-child(4n + 1) {
-  top: -0.44em;
-  position: relative;
-}
-.production[data-design="branches"] .piece:nth-child(4n + 3) {
-  top: 0.44em;
-  position: relative;
-}
-.production[data-design="web"] .lyric-current {
-  border: 0;
-  background: none;
-  padding: 0;
-}
-.production[data-design="web"] .piece {
-  position: relative;
-  top: calc(var(--wave) * 0.32em);
-  font-size: 0.9em;
 }
 .production[data-design="magnetic-rose"] .lyric-current {
   background: none;
@@ -619,12 +523,6 @@
   transform: translateY(
     calc((var(--lift) * 1.5 - var(--phase) * var(--power) * 0.5) * 1em)
   );
-}
-.production[data-design^="codestyle"] .lyric-current:before {
-  opacity: calc(0.45 + 0.55 * var(--power));
-}
-.production:is([data-design="branches"], [data-design="web"]) .word-current {
-  opacity: 1;
 }
 .production[data-long="true"] .lyric-neighbor {
   display: none;

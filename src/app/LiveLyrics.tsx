@@ -21,6 +21,16 @@ import { renderers, referenceRenderer } from "./lyrics-renderer/Reference";
 import { groupAnnotations } from "./lyrics-renderer/segments";
 import { emptyCue, sameCue, sampleFrame } from "./lyrics-renderer/timeline";
 
+const spatialStyles = new Set([
+  "Ship",
+  "Wall",
+  "Codestyle",
+  "Codestyle Visual",
+  "Branches",
+  "Web",
+  "Native Design Map",
+]);
+
 export const statuses: Record<string, string> = {
   noTrack: "Play a track to show lyrics",
   offline:
@@ -105,7 +115,7 @@ function Scene({
 
   useEffect(() => {
     const element = host.current?.closest(
-      ".presentation[data-sky=true] .live-lyrics, .presentation[data-cover]:not([data-cover=none]) .live-lyrics, .floating-lyrics, .presentation, .lyrics-preview .sample",
+      ".presentation.mode-lyrics .live-lyrics[data-spatial=true], .presentation[data-sky=true] .live-lyrics, .presentation[data-cover]:not([data-cover=none]) .live-lyrics, .floating-lyrics, .presentation, .lyrics-preview .sample",
     );
     if (!element) return;
     const observer = new ResizeObserver(([entry]) => {
@@ -169,6 +179,7 @@ function Scene({
       className={`live-lyrics${compact ? " live-lyrics-compact" : ""}`}
       style={style}
       ref={host}
+      data-spatial={spatialStyles.has(appearance.style)}
       data-motion={reduced ? "reduced" : "normal"}
     >
       <Surface

@@ -4,7 +4,14 @@ export const colorModes = ["Album", "Custom"] as const;
 
 export type EmojiFrequency = "off" | "low" | "medium" | "high" | "every";
 export function iconStyle(style: string) {
-  return ["Visual", "Fisheye Visual", "Butter", "Slot Machine"].includes(style);
+  return [
+    "Silk",
+    "Codestyle Visual",
+    "Visual",
+    "Fisheye Visual",
+    "Butter",
+    "Slot Machine",
+  ].includes(style);
 }
 export function wordFrequency(value: {
   style: string;

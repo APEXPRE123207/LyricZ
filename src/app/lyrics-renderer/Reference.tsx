@@ -3,7 +3,7 @@ import { wordScore } from "./wordPath";
 import { KineticStage } from "./KineticStage";
 import { kineticStyles } from "./kinetic";
 import { useStageOptions } from "./options";
-import { routes } from "./routes";
+import { MotionStage } from "./MotionStage";
 import { particles } from "./particles";
 import { density, stageLayout } from "./scene";
 import { useLayoutEffect, useMemo, useRef } from "react";
@@ -16,7 +16,7 @@ import {
   transitionProgress,
   wordEmphasis,
 } from "./animation";
-import { segmentLine, graphemes } from "./segments";
+import { segmentLine } from "./segments";
 import type { CSSProperties } from "react";
 import { Decor } from "./Decor";
 import { WordStage } from "./WordStage";
@@ -121,7 +121,7 @@ function Stage({
         : [],
     [particle, current, next, annotations],
   );
-  const network = ["web", "branches"].includes(design);
+
   const accent =
     appearance.colorMode === "custom" ? options.active : palette?.accent;
   const field = useRef<
@@ -145,11 +145,10 @@ function Stage({
     if (c.height !== height) c.height = height;
     const host = c.parentElement!;
     if (particle && !reduced) host.dataset.magnetic = "ready";
-    field.current = particle
-      ? !reduced
+    field.current =
+      particle && !reduced
         ? particles(c, score, amount, design === "magnetic-rose", speed)
-        : undefined
-      : routes(c, design, amount);
+        : undefined;
     if (!field.current) delete host.dataset.magnetic;
     function fallback() {
       delete host.dataset.magnetic;
@@ -191,27 +190,14 @@ function Stage({
         ? 48
         : options.rate === "30 FPS"
           ? 31
-          : particle || network
-            ? amount < 40
-              ? 48
-              : 31
+          : particle
+            ? 0
             : 15;
     const focus = pieces.findIndex((p) => p.classList.contains("word-current"));
     const starts = pieces.map(
       (p) => current.tokens[Number(p.dataset.token)]?.startMs,
     );
-    const lengths =
-      design === "wall" || design.startsWith("codestyle")
-        ? pieces.map((piece) =>
-            Math.max(1, graphemes(piece.dataset.copy ?? "").length),
-          )
-        : [];
-    const drifting = [
-      "visual",
-      "fisheye-visual",
-      "butter",
-      "codestyle-visual",
-    ].includes(design);
+    const drifting = ["visual", "fisheye-visual", "butter"].includes(design);
     function paint(now: number) {
       if (!element || document.hidden) return false;
       if (now - last < limit && now >= last) return true;
@@ -264,11 +250,6 @@ function Stage({
         const entry = arrival.toFixed(3);
         if (piece.style.getPropertyValue("--arrival") !== entry)
           piece.style.setProperty("--arrival", entry);
-        if (design === "wall" || design.startsWith("codestyle"))
-          piece.style.setProperty(
-            "--typed",
-            String(Math.ceil(reveal * lengths[i]) / lengths[i]),
-          );
         const distance =
           i -
           (focus < 0
@@ -354,7 +335,7 @@ function Stage({
     speed,
     activeWord,
     particle,
-    network,
+
     amount,
     viewport,
     appearance,
@@ -421,7 +402,7 @@ function Stage({
       aria-label="Synced lyrics"
       data-density={density(compact, viewport)}
     >
-      {particle && reduced ? null : particle || network ? (
+      {particle && reduced ? null : particle ? (
         <canvas aria-hidden="true" className="lyric-field" />
       ) : (
         <Decor
@@ -473,7 +454,26 @@ export const renderers = new Map<string, Renderer>(
         render: (props) =>
           props.current &&
           props.document.timing !== "none" &&
-          definition.id.startsWith("native-design") ? (
+          ["silk", "branches", "web", "codestyle", "codestyle-visual"].includes(
+            definition.id,
+          ) ? (
+            <MotionStage
+              {...props}
+              design={definition.id}
+              staticText={
+                props.reduced && (
+                  <Text
+                    line={props.current}
+                    annotations={
+                      props.annotations.get(props.current.id) ?? empty
+                    }
+                  />
+                )
+              }
+            />
+          ) : props.current &&
+            props.document.timing !== "none" &&
+            definition.id.startsWith("native-design") ? (
             <NativeStage {...props} design={definition.id} />
           ) : props.current &&
             props.document.timing !== "none" &&

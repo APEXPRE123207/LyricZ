@@ -10,8 +10,8 @@ export const controls: Record<
   "Native Design Money": "Payment travel",
   "Native Design Map": "Camera travel",
   "Native Design Notifications": "Stack travel",
-  Codestyle: "Cursor strength",
-  "Codestyle Visual": "Trace density",
+  Codestyle: "Type glow",
+  "Codestyle Visual": "Type glow",
   Branches: "Twigs",
   Web: "Connections",
   Constellation: "Star density",
@@ -22,7 +22,7 @@ export const controls: Record<
   Wall: "Cube depth",
   Butter: "Soft glow",
   "Slot Machine": "Reel travel",
-  Silk: "Wave height",
+  Silk: "Focus depth",
 };
 const parameters = [
   "font",

@@ -66,14 +66,6 @@
   font-size: clamp(1.65rem, 3vw, 2.25rem);
   font-weight: 650;
 }
-.page-heading p {
-  margin-top: 5px;
-  font-size: 0.855rem;
-}
-.page-heading:has(+ .desk-row) p,
-.page-heading:has(+ .now-playing) p {
-  display: none;
-}
 .panel {
   border-color: color-mix(in srgb, var(--border) 58%, transparent);
 }
@@ -365,10 +357,6 @@
 .production[data-design="silk"] .lyric-current {
   scale: calc(1.04 - 0.12 * var(--lift));
   text-shadow: 0 0.1em 0.42em #020314aa;
-}
-.production[data-design="codestyle-visual"] .scenery {
-  stroke-dasharray: 9 5;
-  stroke-dashoffset: calc(-56 * var(--phase));
 }
 .production[data-design="native-design"] .lyric-current {
   transform-origin: 10% 100%;

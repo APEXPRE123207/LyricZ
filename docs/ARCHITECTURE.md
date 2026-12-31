@@ -76,20 +76,20 @@ Settings store a partial map of per-style amounts (10–100, default 60). Only t
 | 5B    | Wall                        | Six inward-facing lyric panels, cube depth            |
 | 5B    | Butter                      | Sequential word reveals with a light sweep, soft glow |
 | 5B    | Slot Machine                | Three staggered reels with a changing icon, travel    |
-| 5B    | Silk                        | Italic wave with opposing neighbors, amplitude        |
-| 5C    | Codestyle                   | Editor gutter, contrast                               |
-| 5C    | Codestyle Visual            | Editor with synthetic trace bars, density             |
+| 5B    | Silk                        | In-place word focus with soft history, focus depth    |
+| 5C    | Codestyle                   | Timed grapheme reveal and red cursor, type glow       |
+| 5C    | Codestyle Visual            | Timed typing with matched icons, type glow            |
 | 5C    | Branches                    | Curved stem and offshoots, twig count                 |
-| 5C    | Web                         | Connected central capsule, connections                |
+| 5C    | Web                         | Animated spider and radial silk, connections          |
 | 5C    | Constellation               | Offset lines with star paths, star count              |
 | 5D    | Record                      | Rotating vinyl beside lyrics, grooves                 |
 | 5D    | Magnetic Rose               | Swaying stem, leaf and petal particles, density       |
 | 5D    | Native Design               | Message thread with a bubble per line                 |
 | 5D    | Native Design Money         | Simulated payment per line, entry travel              |
-| 5D    | Native Design Map           | Offline waterfront walk and numbered pin              |
+| 5D    | Native Design Map           | Street route and attached lyric pin, camera travel    |
 | 5D    | Native Design Notifications | In-app clock and playback ring, stacked alerts        |
 
-Scene point generation is deterministic and capped at 32. These small scenes use SVG to avoid a second animation scheduler. The Native designs use no financial, map, notification or lock-screen services.
+Scene point generation is deterministic and capped at 32. These small scenes use SVG to avoid a second animation scheduler. The Native designs use no financial, map, notification or lock-screen services. Routine connection and storage status are confined to Diagnostics. Failures remain visible elsewhere.
 
 ## Phase 5E renderer
 
@@ -97,8 +97,9 @@ This section supersedes the earlier all-DOM and SVG scene descriptions. The styl
 
 - LiveLyrics samples the existing playback anchor, offsets and lyrics index. Demo uses the same sampleFrame function with a looping synthetic anchor. Each mounted demo starts at its own cue. The original fixture and its deterministic annotation examples are separate from the Rust provider and emoji engine.
 - The scene layout estimates available space using viewport dimensions, grapheme clusters and wider scripts. Reference groups token fragments around annotations. React changes the cue at boundaries. The animation loop reads the current playback position and writes transforms, highlights and timed reveal fractions directly. The slot reels use paused Web Animations with playback-controlled currentTime. Hidden and offscreen stages stop requesting frames. Paused and reduced scenes paint their sampled pose and stop.
-- Canvas 2D anchors branches, radial strands, star paths and routes to word or card bounds. The street plan is drawn locally and cached per canvas. Record and Magnetic Rose use WebGL2 points with deterministic angular sampling, a glyph mask from measured words, reusable typed arrays, shader programs and vertex buffers scoped to each canvas. Particle count depends on area and intensity and is capped at 20,000. The DOM remains visible if WebGL2 is unavailable. The shader reads the start and end of each word from the glyph mask vertices. Dots travel from spinning grooves or a swaying bloom into the sung word while some remain to preserve the silhouette. Reduced motion uses static text. Both shapes part around the pointer and replenish as the words settle.
-- NativeStage derives the visible history from the current lyric index so seeking also rewinds the conversation, simulated payments and notification stack. The clock uses local time. These displays run entirely inside the renderer without payment services or OS notifications. The map uses an original schematic of the San Francisco waterfront in walk.ts. It needs no network, map key or user location and is intended for illustration only.
+- MotionStage samples wordScore against playback time. Silk reserves word positions and animates focus and opacity. Both code views number non-gap lines and show up to three previous rows. Codestyle reserves the untyped suffix to avoid reflow and reveals grapheme clusters beside one red cursor. Codestyle Visual uses the per-style icon switch. Branches and Web draw one node or strand per word on a resolution-capped canvas. The main line advances through each full cue while the next connection grows in advance. Cached Path2D geometry and label widths survive clock updates. Longer lines use consecutive groups sized for the viewport. Reduced motion uses a complete static pose or annotated text for long lines.
+- Canvas 2D also handles star paths and map routes. The street plan is drawn locally and cached per canvas. The map draws a continuous strip of shoreline from cached tiles. The street blocks, route vertices and marker all use the same tilted grid. Each lyric follows its pin above the end of the blue path. Progress depends on cue duration and speed. Seeking restores the same route position. Record and Magnetic Rose use WebGL2 points with deterministic angular sampling, a glyph mask from measured words, reusable typed arrays, shader programs and vertex buffers scoped to each canvas. Particle count depends on area and intensity and is capped at 20,000. The DOM remains visible if WebGL2 is unavailable. The shader reads the start and end of each word from the glyph mask vertices. Dots follow circular paths into glyphs and back around the record spindle or bloom center. The stem and leaves stay anchored. Adaptive mode follows animation frames, with explicit 20 and 30 FPS settings preserved. Reduced motion uses static text. Both shapes part around the pointer and replenish as the words settle.
+- NativeStage derives the visible history from the current lyric index so seeking also rewinds the conversation, simulated payments and notification stack. The clock uses local time. These displays run entirely inside the renderer without payment services or OS notifications. The map uses an procedural waterfront illustration inspired by San Francisco in walk.ts. It needs no network, map key or user location and is intended for illustration only.
 - Existing preferences still reach the Rust backend through configureLyrics. The new visual-only settings use validated browser storage under lyricz.stage.v1, storage events between WebViews and a same-window subscription. Restore defaults resets these too. No schema or provider migration.
 - VITE_STYLE_AUDIT=phase5e selects the synthetic comparison entry for development. VITE_PROFILE_5E=yes selects a single Record timing probe in that entry. Leave both unset for normal builds. The release renderer does not require the audit entry or any test fixtures beyond Paper Harbour.
 

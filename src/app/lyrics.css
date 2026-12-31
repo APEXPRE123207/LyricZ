@@ -280,52 +280,6 @@
   display: none;
 }
 
-[data-design^="codestyle"] {
-  text-align: start;
-  background: #090f1dd9;
-  border-radius: 0.36em;
-  padding: 0.45em 0.65em;
-  border-inline-start: 0.12em solid var(--ink);
-  font-family: Consolas, monospace;
-}
-[data-design^="codestyle"] p:before {
-  content: attr(data-row) "  ";
-  color: var(--ink);
-  opacity: var(--power);
-  font-size: 0.7em;
-  font-family: monospace;
-}
-[data-design^="codestyle"] .lyric-current {
-  background: #ffffff12;
-  transform: translateX(calc(var(--travel) * 0.5em));
-}
-[data-design="codestyle-visual"] {
-  padding-right: 24%;
-  border: 1px solid var(--ink);
-}
-[data-design="codestyle-visual"] .scenery {
-  left: 77%;
-  width: 21%;
-}
-[data-design="branches"] {
-  padding-inline: 10%;
-  text-align: start;
-}
-[data-design="branches"] .lyric-neighbor {
-  padding-inline-start: 12%;
-}
-[data-design="branches"] .lyric-current {
-  transform-origin: left;
-  transform: scale(calc(1 - var(--travel) * 0.16));
-}
-[data-design="web"] .lyric-current {
-  justify-self: center;
-  border: 1px solid var(--ink);
-  border-radius: 1em;
-  background: #0b1225de;
-  padding: 0.12em 0.55em;
-  transform: scale(calc(1 - 0.35 * var(--travel)));
-}
 [data-design="record"] {
   padding-inline-start: 28%;
   text-align: start;

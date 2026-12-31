@@ -49,13 +49,17 @@ The sidebar has eleven categories. The studios hold the detailed visual controls
 
 Search or filter styles, favourite the ones you’ll actually use, then tune each style’s main effect. Set font, size, weight, letter and line spacing, alignment, opacity, lyric and active-word colours, vertical placement, animation speed and frame limit. Visual, Fisheye Visual, Butter and Slot Machine share **Icons for matched words**. Leave it on to show repeated matches. Other styles offer emoji frequency in **Off**, **Low**, **Medium** and **High**, for every level of enthusiasm about putting a small moon next to the word “moon.”
 
-- **Kinetic Type** includes Ship, Fisheye, Visual, Fisheye Visual, Wall, Butter, Slot Machine and Silk.
-- **Motion Scenes** includes Codestyle, Codestyle Visual, Branches, Web and Constellation.
-- **Magnetic** turns spinning vinyl dots or swaying rose petals into words as they’re sung. Move the pointer across either shape to part the dots. Tune **Grooves** for Record or **Particle density** for Magnetic Rose. Reduced motion gives you static lyrics.
+- **Kinetic Type** includes Ship, Fisheye, Visual, Fisheye Visual, Wall, Butter, Slot Machine and Silk. In **Silk**, adjust **Focus depth** to change how softly each word comes into focus.
+- **Motion Scenes** gives words a path to follow.
+  - **Codestyle** types in sync in a numbered editor. The active row lights up under a blinking red cursor. Adjust **Type glow** for the late-night coding look. **Codestyle Visual** adds an icon beside each matching word when style icons are enabled.
+  - **Branches** grows a winding line with a glowing node for each word. **Twigs** controls the smaller offshoots.
+  - **Web** spins a strand per word around a moving spider. **Connections** adjusts the cross threads.
+  - **Constellation** links words across a night sky. **Star density** changes the background stars.
+- **Magnetic** sends vinyl dots and petals spiraling into the words, then back to the record or rose. Use **Adaptive** for display-paced animation. Move the pointer across either shape to part the dots. Tune **Grooves** for Record or **Particle density** for Magnetic Rose. Reduced motion gives you static lyrics.
 - **Native Design** gives every lyric line a place in the story.
   - **Conversation** reveals words in blue and charcoal chat bubbles.
   - **Transactions** turns each line into a simulated payment on Windows. One pretend dollar per word. Finally, a chorus that pays rent.
-  - **Map** takes a walk along an illustrated San Francisco waterfront, dropping a pin for each line. Works offline without a map key.
+  - **Map** follows a blue trail along an illustrated waterfront inspired by San Francisco. The route turns at intersections and the current lyric rides above the red pin. The compass and framing stay in place as you travel. Adjust **Camera travel** for a closer view and **Animation speed** for faster arrivals. Works offline without a map key.
   - **Notifications** stacks lyrics under a clock and playback ring. Everything stays inside Lyricz, so your actual inbox gets a break.
 
 **Fisheye**, **Visual** and **Fisheye Visual** keep the previous, current and next lines in view and highlight the sung word. Fisheye bends the outer lines. **Wall** puts you inside a rotating cube of lyrics. Use **Cube depth** to bring more of the side walls into view. **Butter** builds a phrase one word at a time, and **Slot Machine** drops three words at a time. For the closest sync, use enhanced LRC. With line timestamps alone, these six styles estimate the timing of each word.

@@ -65,12 +65,11 @@ export function LyricsControls({
   return (
     <>
       <Panel title="Lyrics sources" className="controls">
-        <p className="media-note" role="status">
-          {statuses[state?.status ?? "noTrack"]}
-          {state?.provider
-            ? ` · ${state.provider === "lrclib" ? "LRCLIB" : "Local file"} · ${state.timing} timing`
-            : ""}
-        </p>
+        {state && state.status !== "ready" && state.status !== "noTrack" && (
+          <p className="media-note" role="status">
+            {statuses[state.status]}
+          </p>
+        )}
         <Toggle
           label="Enable online lookup with LRCLIB"
           checked={online.enabled}

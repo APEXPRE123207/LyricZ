@@ -1,247 +1,207 @@
-// A stylized waterfront, drawn offline. The route follows the inside of the shoreline.
-const coast = [
-  [-500, 210],
-  [200, 210],
-  [410, 245],
-  [640, 315],
-  [840, 455],
-  [955, 605],
-  [1030, 815],
-  [1050, 1100],
-  [1030, 1900],
-];
-const route = [
-  [75, 255],
-  [205, 255],
-  [395, 289],
-  [619, 355],
-  [808, 492],
-  [914, 627],
-  [986, 833],
-  [1004, 1090],
-  [992, 1390],
-];
-const lengths = route.map(([x, y], i) =>
-  i ? Math.hypot(x - route[i - 1][0], y - route[i - 1][1]) : 0,
-);
-const distance = lengths.reduce((a, b) => a + b, 0);
-export function walkPoint(index: number, count: number) {
-  let remaining =
-    distance * Math.max(0, Math.min(1, index / Math.max(1, count - 1)));
-  for (let i = 1; i < route.length; i++) {
-    if (remaining <= lengths[i] || i === route.length - 1) {
-      const p = remaining / lengths[i];
-      return {
-        x: route[i - 1][0] * (1 - p) + route[i][0] * p,
-        y: route[i - 1][1] * (1 - p) + route[i][1] * p,
-      };
+// An illustrated waterfront strip. Distance always increases, including on long songs.
+const coast = (x: number) =>
+  -310 + 102 * Math.sin(x / 495) + 46 * Math.sin(x / 186);
+// Both the map tiles and the animated route use these street intersections.
+export const grid = { width: 98, height: 68, tilt: 0.17 };
+function stop(i: number) {
+  const col = i * 3;
+  const blocks = [0, 2, 1, 3, 0, 1, 3, 2, 0, 3, 1, 2];
+  const row =
+    blocks[i % blocks.length] -
+    Math.round((col * grid.width * grid.tilt) / grid.height);
+  return { col, row };
+}
+function intersection(col: number, row: number) {
+  const x = col * grid.width,
+    y = row * grid.height;
+  return { x: x - grid.tilt * y, y: y + grid.tilt * x };
+}
+// A leg runs along one avenue, turns onto a cross street and exits on the next avenue.
+export function streetLeg(i: number) {
+  const a = stop(i),
+    b = stop(i + 1);
+  const turn = a.col + 1 + (i % 2);
+  return [
+    intersection(a.col, a.row),
+    intersection(turn, a.row),
+    intersection(turn, b.row),
+    intersection(b.col, b.row),
+  ];
+}
+// Trace the exact corners up to the current distance. The same endpoint
+// drives both the canvas and the floating lyric label.
+export function traceLeg(index: number, progress: number) {
+  const points = streetLeg(index);
+  const lengths = points
+    .slice(1)
+    .map((b, j) => Math.hypot(b.x - points[j].x, b.y - points[j].y));
+  let remaining = progress * lengths.reduce((a, b) => a + b, 0);
+  const trail = [points[0]];
+  for (let j = 0; j < lengths.length; j++) {
+    const a = points[j],
+      b = points[j + 1];
+    if (remaining < lengths[j]) {
+      const p = remaining / lengths[j];
+      trail.push({ x: a.x + (b.x - a.x) * p, y: a.y + (b.y - a.y) * p });
+      break;
     }
-    remaining -= lengths[i];
+    trail.push(b);
+    remaining -= lengths[j];
   }
-  return { x: 75, y: 255 };
+  return trail;
+}
+export function walkPoint(index: number, count: number) {
+  const pos = Math.max(0, Math.min(count - 1, index)),
+    i = Math.floor(pos);
+  return traceLeg(i, pos - i).at(-1)!;
+}
+export function travelProgress(elapsed: number, span: number, speed: number) {
+  const u = Math.min(
+    1,
+    Math.max(
+      0,
+      elapsed /
+        Math.max(
+          1,
+          Math.min(span, (span * 0.94 * 100) / speed, 420000 / speed),
+        ),
+    ),
+  );
+  return u * u * (3 - 2 * u);
 }
 
-function baseMap() {
+const tileWidth = 1024,
+  tileHeight = 2048;
+// Each cached tile continues the same shoreline across its edges.
+function district(tile: number) {
   const layer = document.createElement("canvas");
-  layer.width = 2100;
-  layer.height = 2350;
+  layer.width = tileWidth;
+  layer.height = tileHeight;
   const c = layer.getContext("2d")!;
-  c.translate(500, 450);
-  const sea = c.createLinearGradient(0, 0, 1300, 1250);
-  sea.addColorStop(0, "#214669");
-  sea.addColorStop(1, "#102e50");
+  const start = tile * tileWidth,
+    end = start + tileWidth;
+  c.translate(-start, tileHeight / 2);
+  const sea = c.createLinearGradient(0, -850, 0, -120);
+  sea.addColorStop(0, "#10233e");
+  sea.addColorStop(1, "#214e72");
   c.fillStyle = sea;
-  c.fillRect(-500, -450, 2100, 2350);
-  function path(points: number[][]) {
-    c.beginPath();
-    points.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
+  c.fillRect(start, -1024, tileWidth, tileHeight);
+  for (let x = start - 128; x < end + 128; x += 64) {
+    const len = 74 + 41 * Math.cos(x * 0.021);
+    c.fillStyle = "#385069";
+    c.fillRect(x - 9, coast(x) - len, 18, len + 15);
   }
-  function road(points: number[][], color: string, width: number) {
-    path(points);
-    c.lineWidth = width;
-    c.strokeStyle = color;
-    c.stroke();
-  }
-  for (let i = 0; i < 47; i++) {
-    const p = walkPoint(i, 48),
-      q = walkPoint(i + 1, 48);
-    c.save();
-    c.translate(p.x, p.y);
-    c.rotate(Math.atan2(q.y - p.y, q.x - p.x));
-    c.fillStyle = "#364863";
-    c.fillRect(-8, -98 - (i % 5) * 11, 18, 110 + (i % 5) * 11);
-    c.restore();
-  }
+  const shore = new Path2D();
+  for (let x = start; x <= end; x += 8) shore.lineTo(x, coast(x));
+  c.lineWidth = 9;
+  c.strokeStyle = "#547392";
+  c.stroke(shore);
+  shore.lineTo(end, 1024);
+  shore.lineTo(start, 1024);
+  shore.closePath();
+  c.clip(shore);
+  c.fillStyle = "#3a485e";
+  c.fillRect(start, -1024, tileWidth, tileHeight);
   c.save();
-  path([...coast, [-500, 1900]]);
-  c.closePath();
-  c.fillStyle = "#20293f";
-  c.fill();
-  c.clip();
-  c.save();
-  c.translate(180, 280);
-  c.rotate(0.15);
-  for (let x = -720; x <= 1450; x += 88)
-    for (let y = -560; y <= 2000; y += 60) {
-      c.fillStyle = (x + y) % 7 === 0 ? "#24544d" : "#28334c";
-      c.fillRect(x + 4, y + 4, 80, 52);
-      c.fillStyle = "#313e57";
-      for (let j = 0; j < 4; j++)
-        c.fillRect(x + 8 + j * 19, y + 8, 15, 18 + ((j * 7 + y) % 20));
+  // Staggered blocks, pocket parks and avenues. Keep contrast below the route.
+  const { tilt, width, height } = grid;
+  c.transform(1, tilt, -tilt, 1, 0, 0);
+  // Convert the tile origin into global street coordinates so roads meet.
+  const gridX = start / (1 + tilt * tilt);
+  const col = Math.floor(gridX / width),
+    row = Math.floor((-gridX * tilt) / height);
+  for (let i = col - 5; i <= col + 16; i++) {
+    for (let j = row - 18; j < row + 19; j++) {
+      const x = i * width,
+        y = j * height;
+      const park = Math.sin(i * 2.81 + j * 14.77) > 0.88;
+      c.fillStyle = park ? "#205046" : "#1d2a40";
+      c.fillRect(x + 3, y + 3, width - 6, height - 6);
+      c.fillStyle = park ? "#285b4c" : "#28374d";
+      for (let b = 0; b < 3; b++)
+        c.fillRect(x + 8 + b * 26, y + 8, 22, 28 + 15 * Math.sin(i + j * b));
     }
-  for (let i = -10; i < 24; i++)
-    road(
-      [
-        [i * 88, -500],
-        [i * 88, 1800],
-      ],
-      i % 4 ? "#414e64" : "#596779",
-      i % 4 ? 3 : 6,
-    );
-  for (let j = -9; j < 31; j++)
-    road(
-      [
-        [-950, 60 * j],
-        [1550, 60 * j],
-      ],
-      j % 5 ? "#414e64" : "#596779",
-      j % 5 ? 3 : 6,
-    );
-  c.restore();
-  road(
-    [
-      [870, 530],
-      [560, 615],
-      [285, 860],
-      [-220, 1020],
-    ],
-    "#667891",
-    8,
-  );
-  road(
-    [
-      [996, 916],
-      [-90, 1675],
-    ],
-    "#937f69",
-    12,
-  );
-  road(
-    [
-      [992, 920],
-      [-90, 1679],
-    ],
-    "#d2b789",
-    3,
-  );
-  c.restore();
-  road(coast, "#7592aa", 3);
-  road(route, "#586f85", 18);
-  road(
-    [
-      [730, 1450],
-      [1110, 1280],
-      [1410, 980],
-      [1690, 950],
-    ],
-    "#8095a8",
-    10,
-  );
-  road(
-    [
-      [730, 1450],
-      [1110, 1280],
-      [1410, 980],
-      [1690, 950],
-    ],
-    "#32445e",
-    4,
-  );
-  c.font = "600 15px Segoe UI";
-  c.fillStyle = "#9fb1cb";
-  for (const [name, x, y] of [
-    ["RUSSIAN HILL", 60, 495],
-    ["NORTH BEACH", 402, 525],
-    ["CHINATOWN", 550, 757],
-    ["FINANCIAL DISTRICT", 658, 969],
-    ["SOUTH BEACH", 748, 1320],
-  ] as const)
-    c.fillText(name, x, y);
-  c.fillStyle = "#94c5df";
-  c.font = "italic 20px Georgia";
-  c.fillText("San Francisco Bay", 818, 280);
-  c.font = "600 15px Segoe UI";
-  c.fillStyle = "#e5edfa";
-  for (const [name, x, y] of [
-    ["Fisherman’s Wharf", 95, 98],
-    ["Pier 39", 485, 154],
-    ["Coit Tower", 620, 478],
-    ["Ferry Building", 1092, 860],
-    ["Bay Bridge", 1200, 1285],
-  ] as const) {
-    c.fillText(name, x, y);
-    c.beginPath();
-    c.arc(x - 12, y - 5, 4, 0, Math.PI * 2);
-    c.fill();
   }
-  c.fillStyle = "#b6d6ed";
-  c.font = "italic 16px Georgia";
-  c.fillText("The Embarcadero", 1098, 694);
-  c.fillText("San Francisco Bay", 1142, 1018);
-  c.fillStyle = "#dce7f3";
-  c.font = "600 14px Segoe UI";
-  c.fillText("Pier 23", 990, 458);
-  c.fillText("Pier 15", 1050, 552);
-  c.fillText("Aquatic Park", -108, 290);
-  c.fillText("Oracle Park", 871, 1520);
+  c.restore();
   return layer;
 }
+
 export function walkPainter(canvas: HTMLCanvasElement) {
   const c = canvas.getContext("2d");
   if (!c) return;
-  const layer = baseMap();
+  const tiles = new Map<number, HTMLCanvasElement>();
   return (index: number, total: number, p: number, travel: number) => {
     const w = canvas.width,
       h = canvas.height;
     const pos = Math.max(0, index - 1 + p);
     const here = walkPoint(pos, total);
-    const scale = Math.max(
-      w / 992,
-      h / 740,
-      Math.min(w / 680, h / 510) * (1 + travel * 0.52),
-    );
-    c.setTransform(
-      scale,
-      0,
-      0,
-      scale,
-      w / 2 - here.x * scale,
-      h * 0.61 - here.y * scale,
-    );
-    c.drawImage(layer, -500, -450);
+    const scale = w / (2180 - 560 * travel);
+    const sy = Math.max(h / 1540, Math.min(scale, h / 935));
+    // Pull back for the full journey and leave space for the trail to build.
+    const prev = walkPoint(index - 1, total),
+      next = walkPoint(index, total);
+    const camera = prev.x + (next.x - prev.x) * p;
+    const left = camera - (w * (0.37 + 0.21 * Math.min(1, pos / 3))) / scale;
+    const cx = (here.x - left) * scale;
+    const top = 100 - (h * 0.65) / sy;
+    const cy = (here.y - top) * sy;
+    const host = canvas.parentElement!;
+    host.style.setProperty("--pin-x", (cx / w) * 100 + "%");
+    host.style.setProperty("--pin-y", (cy / h) * 100 + "%");
+    const first = Math.floor(left / tileWidth),
+      last = Math.floor((left + w / scale) / tileWidth);
+    for (const key of tiles.keys())
+      if (key < first - 1 || key > last + 1) tiles.delete(key);
+    c.setTransform(scale, 0, 0, sy, -left * scale, -top * sy);
+    for (let i = first; i <= last; i++) {
+      let layer = tiles.get(i);
+      if (!layer) {
+        layer = district(i);
+        tiles.set(i, layer);
+      }
+      c.drawImage(
+        layer,
+        i * tileWidth,
+        -1024,
+        tileWidth + 0.5 / scale,
+        tileHeight,
+      );
+    }
+    c.resetTransform();
+    const start = Math.max(0, index - 11);
+    const trail = new Path2D();
+    const vertex = (pt: { x: number; y: number }) =>
+      trail.lineTo((pt.x - left) * scale, (pt.y - top) * sy);
+    for (let i = start; i < index; i++) {
+      const leg = i === index - 1 ? traceLeg(i, p) : streetLeg(i);
+      leg.forEach(vertex);
+    }
+    trail.lineTo(cx, cy);
+    const r = Math.max(2, Math.min(w, h) / 110);
     c.lineCap = "round";
     c.lineJoin = "round";
-    c.beginPath();
-    for (let j = 0; j <= 150; j++) {
-      const pt = walkPoint((pos * j) / 150, total);
-      c.lineTo(pt.x, pt.y);
-    }
-    c.strokeStyle = "#152345";
-    c.lineWidth = 10;
-    c.stroke();
-    c.strokeStyle = "#49d9ff";
-    c.lineWidth = 5;
-    c.stroke();
-    for (let i = 0; i < index; i++) {
-      const a = walkPoint(i, total);
-      c.fillStyle = "#a9f4ff";
+    c.strokeStyle = "#092752";
+    c.lineWidth = r * 2.7;
+    c.stroke(trail);
+    c.strokeStyle = "#2899ff";
+    c.lineWidth = r * 1.65;
+    c.stroke(trail);
+    c.strokeStyle = "#7cd5ff";
+    c.lineWidth = r * 0.58;
+    c.stroke(trail);
+    const dot = (x: number, y: number, radius: number, color: string) => {
+      c.fillStyle = color;
       c.beginPath();
-      c.arc(a.x, a.y, 5, 0, Math.PI * 2);
+      c.arc(x, y, radius, 0, Math.PI * 2);
       c.fill();
-      c.strokeStyle = "#155689";
-      c.lineWidth = 2;
-      c.stroke();
+    };
+    for (let i = start; i < index; i++) {
+      const a = walkPoint(i, total);
+      dot((a.x - left) * scale, (a.y - top) * sy, r * 1.35, "#d6f4ff");
+      dot((a.x - left) * scale, (a.y - top) * sy, r * 0.77, "#177ce8");
     }
-    c.setTransform(1, 0, 0, 1, 0, 0);
+    dot(cx, cy, r * 5, "#159aff35");
+    dot(cx, cy, r * 2.75, "#fff");
+    dot(cx, cy, r * 1.92, "#168dff");
   };
 }
