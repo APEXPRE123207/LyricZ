@@ -1,29 +1,68 @@
-# Lyricz
+<div align="center">
+  <img src="docs/readme/lyricz-wordmark.png" width="480" alt="Lyricz">
+  <h1>Lyricz</h1>
+  <p><strong>I wanted lyrics on my desktop. Apparently that was a whole software project.</strong></p>
+  <p>Synced lyrics, animated album covers and music-reactive lighting for Windows.<br>19 lyric styles · 10 artwork effects · 8 lighting effects · 0 subscription tiers</p>
+  <p><strong><a href="https://github.com/APEXPRE123207/LyricZ/releases/download/v0.1.0-rc.2/Lyricz_0.1.0_x64-setup.exe">↓ Download the Windows installer</a></strong></p>
+  <p><a href="https://github.com/APEXPRE123207/LyricZ/releases/download/v0.1.0-rc.2/lyricz.exe">Standalone EXE</a> · <a href="https://github.com/APEXPRE123207/LyricZ/releases/tag/v0.1.0-rc.2">Release notes</a> · <a href="https://github.com/APEXPRE123207/LyricZ/releases/download/v0.1.0-rc.2/SHA256SUMS.txt">SHA-256 checksums</a></p>
+  <p><sub>Windows x64 · RC 2 · Unsigned pre-release · Requires Microsoft Edge WebView2</sub></p>
+  <p><a href="#installation">Installation</a> · <a href="#quick-start">First song</a> · <a href="#settings-map">Settings</a> · <a href="#the-three-studios">Studios</a> · <a href="#shortcuts">Shortcuts</a> · <a href="#troubleshooting">Help</a></p>
+  <img src="docs/readme/immersive.png" width="920" alt="Immersive Lyrics playing the original Paper Harbour demo over a sunset landscape">
+</div>
 
-![Lyricz wordmark with a mint waveform and violet orbit](docs/readme/lyricz-wordmark.png)
+## Installation
 
-**Your music has a desktop now. Apparently the taskbar wasn’t giving it enough attention.**
+**Download one of these.** Installing both will not give you stereo.
 
-Lyricz brings synchronized lyrics, animated album art and audio-reactive edge lighting to Windows. Run a tiny player in the corner, float lyrics over your desktop, or use fullscreen when the chorus deserves its own monitor.
+| What you want                                    | What to download                                                                                                                                                                           |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| A regular Windows app with a Start menu shortcut | **[Lyricz_0.1.0_x64-setup.exe](https://github.com/APEXPRE123207/LyricZ/releases/download/v0.1.0-rc.2/Lyricz_0.1.0_x64-setup.exe)** · Recommended                                           |
+| Just the app, without an installer               | **[lyricz.exe](https://github.com/APEXPRE123207/LyricZ/releases/download/v0.1.0-rc.2/lyricz.exe)** · Requires [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) |
+| A new hobby involving Rust compiler output       | The source code archives on the [release page](https://github.com/APEXPRE123207/LyricZ/releases/tag/v0.1.0-rc.2). Everyone else can skip those.                                            |
 
-**Windows x64 · Evergreen WebView2 · v0.1.0-rc**
+### Install or update
 
-[Download the pre-release](https://github.com/APEXPRE123207/LyricZ/releases/tag/v0.1.0-rc) · [Quick start](#quick-start) · [Settings map](#settings-map) · [Studios](#the-three-studios) · [Shortcuts](#shortcuts) · [Troubleshooting](#troubleshooting)
+1. If Lyricz is already running, right-click its tray icon and choose **Quit Lyricz**. Closing the window can leave it lurking by the clock.
+2. Download the **setup** file above. Both builds are unsigned, so Windows may show an unknown publisher warning. Check the file before opening it. Stop if the checksum differs.
+3. Run the installer and follow the prompts. It installs for your Windows account and can download WebView2 if needed. Allow internet access for that step.
+4. Open **Lyricz** from Start. Updating from RC 1? The filename still says `0.1.0`. Use the **RC 2** link above and check the hash to tell the builds apart.
 
-![Immersive Lyrics showing the original Paper Harbour demo over a sunset landscape](docs/readme/immersive.png)
+<details>
+<summary><strong>How do I check the download?</strong></summary>
+
+Open the folder containing the download in File Explorer. Type `powershell` in the address bar and press Enter. Run the command for your file.
+
+```powershell
+Get-FileHash .\Lyricz_0.1.0_x64-setup.exe -Algorithm SHA256
+# Or, for the standalone app
+Get-FileHash .\lyricz.exe -Algorithm SHA256
+```
+
+Compare the entire hash with the matching filename in [SHA256SUMS.txt](https://github.com/APEXPRE123207/LyricZ/releases/download/v0.1.0-rc.2/SHA256SUMS.txt). Uppercase and lowercase are equivalent. A match confirms the file matches the release checksum. It does not sign the app.
+
+</details>
+
+<details>
+<summary><strong>Using the standalone EXE?</strong></summary>
+
+Save `lyricz.exe` somewhere permanent, then double-click it. It still saves preferences in your Windows profile, so carrying it on a USB stick will not magically transport your settings. Keep the [third-party notices](https://github.com/APEXPRE123207/LyricZ/releases/download/v0.1.0-rc.2/THIRD_PARTY_NOTICES.txt) and [Unicode license](https://github.com/APEXPRE123207/LyricZ/releases/download/v0.1.0-rc.2/Unicode-3.0.txt) alongside it. To update, quit from the tray and replace the old EXE.
+
+</details>
 
 ## Quick start
 
-1. Download **Lyricz_0.1.0_x64-setup.exe** from the pre-release. It installs for the current user. The installer and standalone executable are unsigned. **SHA256SUMS.txt** lists the published checksums.
-2. Open Lyricz and go to **Lyrics Studio**. The original **Paper Harbour** demo is ready to preview. It works offline, which is refreshingly uneventful.
-3. Start a song in a player that exposes Windows media controls. Check **Overview → Now playing** and choose **Use live lyrics** in Lyrics Studio.
-4. Pick a preset in **Overview**, then open **Minimal Player** or **Immersive**. For audio-reactive visuals, enable **Settings → Audio analysis** and choose **Entire system output**. Then pick **Music Sync** in Lighting Studio or **Music reactive** in Artwork Studio.
+1. **Make sure it works.** Open **Lyrics Studio** and try the offline **Paper Harbour** demo. If you see a sunset, congratulations. You now have more production value than most of my meetings.
+2. **Play your own music.** Start a song in a player that supports Windows media controls. Check **Overview → Now playing**. If a browser tab has hijacked the show, choose your player under **Settings → Media players**.
+3. **Get the words.** In **Lyrics Studio**, click **Use live lyrics** if shown. Lyricz looks up the track through [LRCLIB](https://lrclib.net/docs.txt). No Spotify developer account, API key or ritual sacrifice required. For offline use, turn off online lookup in **Lyrics sources** and import an LRC file.
+4. **Give the song a screen.** Choose a preset in **Overview**, then open **Immersive Lyrics**. Try **Map** with Artwork enabled to follow a lyric pin beside the cover on wide screens. Turn Artwork off for more map space.
+5. **Make the edges dance.** Enable **Settings → Audio analysis → Entire system output**, then **Lighting Studio → Desktop lighting → Music Sync**. For moving cover art choose **Music reactive** in Artwork Studio. Yes, the Windows notification sound is technically part of the mix.
 
-> **Too much desktop?** Press **Ctrl+Alt+Shift+H**, click **Hide all visuals** in the title bar, or use **Emergency Hide All** in the tray menu. In a presentation, **Esc** leaves fullscreen first and closes the window on the next press.
+> [!TIP]
+> **Your boss just walked in.** Press **Ctrl + Alt + Shift + H** to hide all visuals. In a fullscreen presentation, **Esc** leaves fullscreen and a second press closes the window. Explaining the spider is entirely up to you.
 
 ## Settings map
 
-The sidebar has eleven categories. The studios hold the detailed visual controls.
+Eleven categories, because apparently I had some free time. Start with **Media players** for the wrong song, **Lyrics** for the wrong words, and **Performance** if your laptop has started taxiing down the runway.
 
 | Category                    | What you can change                                                                                                                                                                                                                                                                                                                                            |
 | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -45,7 +84,9 @@ The sidebar has eleven categories. The studios hold the detailed visual controls
 
 ### Lyrics Studio
 
-![Lyrics Studio showing Fisheye Visual, the original Paper Harbour lyrics and text controls](docs/readme/lyrics-studio.png)
+For anyone who has spent ten years singing the wrong line with extraordinary confidence.
+
+<p align="center"><img src="docs/readme/lyrics-studio.png" width="920" alt="Lyrics Studio showing Fisheye Visual, the original Paper Harbour lyrics and text controls"></p>
 
 Search or filter styles, favourite the ones you’ll actually use, then tune each style’s main effect. Set font, size, weight, letter and line spacing, alignment, opacity, lyric and active-word colours, vertical placement, animation speed and frame limit. Visual, Fisheye Visual, Butter and Slot Machine share **Icons for matched words**. Leave it on to show repeated matches. Other styles offer emoji frequency in **Off**, **Low**, **Medium** and **High**, for every level of enthusiasm about putting a small moon next to the word “moon.”
 
@@ -68,7 +109,9 @@ Live lyrics use **LRCLIB** automatically. Lyricz sends its public project URL an
 
 ### Lighting Studio
 
-![Lighting Studio previewing Aurora with controls for palette, brightness and glow](docs/readme/lighting-studio.png)
+Give your monitor the glow of an expensive LED strip without crawling behind the desk and meeting the dust colony.
+
+<p align="center"><img src="docs/readme/lighting-studio.png" width="920" alt="Lighting Studio previewing Aurora with controls for palette, brightness and glow"></p>
 
 Choose **Ambient Glow**, **Bass Pulse**, **Fluid Wave**, **Spectrum Edge**, **Orbit**, **Aurora**, **Beat Ripple** or **Minimal Rim**. Turn on **Desktop lighting** and choose the monitor and edges that should glow.
 
@@ -78,13 +121,17 @@ Choose **Ambient Glow**, **Bass Pulse**, **Fluid Wave**, **Spectrum Edge**, **Or
 
 ### Artwork Studio
 
-![Artwork Studio with the original offline Solstice landscape, Liquid effect and playback controls](docs/readme/artwork-studio.png)
+You paid for all those pixels. Put them on the payroll.
+
+<p align="center"><img src="docs/readme/artwork-studio.png" width="920" alt="Artwork Studio with the original offline Solstice landscape, Liquid effect and playback controls"></p>
 
 Use the current cover or the built-in **Solstice** landscape. Try **Original**, **Microdots**, **Codestyle**, **Headliner**, **Stitch**, **Pixel Art**, **Halftone**, **Point Cloud**, **Liquid** or **Mosaic**. **Compare styles** gives you a draggable divider, a second style and an optional top-and-bottom split. Double-click the divider to centre it.
 
 Choose Static, Ambient or Music reactive, then tune quality, frame limit and reduced motion. Style-specific controls include density, element size, spacing, depth, distortion, quantization, palette and pointer interaction. Motion controls cover speed, intensity, sensitivity, bass and beat. Finish controls cover brightness, contrast, saturation, glow, scale, opacity and corner radius.
 
 ## Desktop modes and presets
+
+Choose your level of commitment, from _I still need to see Excel_ to _Excel can wait._
 
 - **Minimal Player** puts playback in a small draggable window. Use **Settings → General → Minimal Player** for pinning, compact layout and sizing.
 - **Immersive Lyrics** and **Immersive Artwork** can open fullscreen on the selected monitor. Set whether to show the clock, date, track details or transport.
@@ -107,6 +154,8 @@ Hold **Ctrl + Alt + Shift** and press the letter. Change the defaults in **Setti
 | **P**                 | Play or pause                                       |
 
 ## Troubleshooting
+
+Before you reinstall Windows, give these a shot.
 
 | Symptom                                          | What to try                                                                                                                                                                                                                                                                           |
 | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -137,3 +186,10 @@ npm run tauri -- build --bundles nsis --ci
 Find the installer under `src-tauri/target/release/bundle/nsis`. Use the Windows desktop build to validate media sessions, loopback analysis and the tray.
 
 </details>
+
+---
+
+<p align="center">
+  <strong>Made with the unwavering determination of someone who would rather build an entire desktop app than pay another monthly subscription.</strong><br>
+  <sub>Money saved so far? Unclear. Hours spent? Please stop asking.</sub>
+</p>

@@ -534,3 +534,8 @@ Settings schema 11 enables online lyrics with the public Lyricz project URL. The
 - Ran `npm.cmd test` (89 passed), `npm.cmd run check` (formatting, lint, TypeScript and Vite passed) and `cargo build --release --locked --offline --manifest-path src-tauri/Cargo.toml --features tauri/custom-protocol --quiet` (exit 0). Confirmed the release executable contains index-CXreEmMY.css and index-V5spGr8A.js.
 - In src-tauri/target/style-review/ the initial `pairs.mjs` grids showed Map compressed beneath the cover. After switching to the bundled stylesheet and waiting for artwork, inspected all 19 styles at 1280 × 720 with and without artwork using `node poster.mjs review 40123 15300` and `node accelerated.mjs gpucheck 3 15300` for WebGL particles. Generated the comparison with `node gallery.cjs`.
 - Portrait checks used `node poster.mjs narrow 42 7400 scene 720 1080` and `node poster.mjs portraitMap 4 7400 gradient 720 1080`. One scene capture had empty cover boxes. The foreground cover retry rendered correctly. Edge reported background sync warnings. These are headless snapshots with sample lyrics and artwork, not live Spotify or native WebView2 verification.
+
+## Windows RC 2 packaging
+
+- `npm.cmd run tauri -- build --bundles nsis --ci -- --locked` succeeded offline with the existing Cargo cache. Confirmed both production asset names in the optimized executable. The x64 NSIS package and executable are unsigned. No fresh install or launch was attempted during packaging.
+- Published `v0.1.0-rc.2` at `4712a1c`. Checked local hashes with `Get-FileHash` against GitHub asset digests and SHA-256 of six unauthenticated downloads. All matched. `git ls-remote origin refs/tags/v0.1.0-rc.2` confirmed the source revision.

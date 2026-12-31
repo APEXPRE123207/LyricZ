@@ -126,3 +126,4 @@ The magnetic and cover review reused the project-local src-tauri/target/style-re
 - Street alignment and Overview checks use the existing project-local src-tauri/target/style-review/ area for street scripts, preview HTML, screenshots and Edge profile. No new packages or tools.
 - A separate local copy of the linked executable and licenses remains in src-tauri/target/release/street-map/ from a locked executable retry. Use the later standard release/lyricz.exe.
 - Album comparisons, gallery HTML, fixture scripts, screenshots and isolated Edge profiles remain under the project-local src-tauri/target/style-review/ directory. Rebuilt dist/ and src-tauri/target/release/ using installed tools.
+- RC 2 packaging reused dist/ and src-tauri/target/release/ including bundle/nsis/. The project-local release/Lyricz-0.1.0-RC2/ directory holds the installer, executable, notes, notices and SHA256SUMS.txt. No new dependencies.
